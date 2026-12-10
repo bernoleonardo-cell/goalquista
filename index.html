@@ -696,6 +696,29 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         </div>
       </div>
     </sc-if>
+      <sc-if value="{{ aHd.on }}" hint-placeholder-val="{{ true }}">
+      <div class="rk-askhd" style="border-radius:14px;background:rgba(10,30,20,.38);border:1.5px solid rgba(243,234,210,.22);padding:9px 12px;display:flex;flex-direction:column;gap:7px;color:#f3ead2">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:9px;background:{{ aHd.bg }};border:2px {{ aHd.bs }} {{ aHd.bc }};box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:400 15px/1 'Alfa Slab One',serif;color:{{ aHd.fg }}">{{ aHd.n }}</span>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="font:400 18px/1.05 'Alfa Slab One',serif">{{ aHd.name }}</span>
+            <span style="font:500 12.5px/1.2 Rubik;color:#cfe0cc">{{ aHd.kind }} · {{ aHd.who }}</span>
+          </div>
+          <div style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+            <span style="font:600 12px/1 Rubik;color:#f0d48a">{{ aHd.lvlText }}</span>
+            <div aria-hidden="true" style="display:flex;gap:4px">
+              <sc-for list="{{ aHd.pips }}" as="p" hint-placeholder-count="3">
+                <span style="width:10px;height:10px;border-radius:3px;background:{{ p.bg }};border:1.5px solid #e3b341;box-sizing:border-box"></span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font:500 12.5px/1.3 Rubik">
+          <span><b aria-hidden="true" style="color:#9fd4ff">✓</b> {{ aHd.win }}</span>
+          <span><b aria-hidden="true" style="color:#ff9b7d">✕</b> {{ aHd.lose }}</span>
+        </div>
+      </div>
+      </sc-if>
       <sc-if value="{{ rTimerOn }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;align-items:center;gap:12px">
         <span class="{{ rTimerCls }}" style="font:400 36px/1 'Alfa Slab One',serif;width:46px;color:{{ rTimerColor }}">{{ rTime }}</span>
@@ -717,13 +740,11 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </sc-if>
       <sc-if value="{{ rNotWho }}" hint-placeholder-val="{{ true }}">
       <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12">
-        <span style="font:500 13px/1.3 Rubik;color:#6b5a3e">{{ rAskLabel }}</span>
         <span style="font:400 23px/1.18 'Alfa Slab One',serif;text-wrap:pretty">{{ rQ.text }}</span>
       </div>
       </sc-if>
       <sc-if value="{{ rIsWho }}" hint-placeholder-val="{{ false }}">
       <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:12px;color:#2a1d12">
-        <span style="font:500 13px/1.3 Rubik;color:#6b5a3e">{{ rAskLabel }}</span>
         <span style="font:400 30px/1 'Alfa Slab One',serif;letter-spacing:.5px">{{ t.whoAmI }}</span>
         <div style="display:flex;flex-direction:column;gap:9px">
           <sc-for list="{{ rClues }}" as="c" hint-placeholder-count="4">
@@ -2523,7 +2544,7 @@ function trUI(s) {
   return r;
 }
 // Walks the values handed to the page and puts every interface string into Italian.
-const UI_SKIP = new Set(['rQ', 'rOpts', 'rClues', 'cpuQText', 'cpuAns', 'stickerName', 'rStickerName', 'shapes', 'labels', 'labelGlyphs', 'langBtns', 'startLabel', 'tutTitle', 'tutText', 'tutNextLabel', 'tutCount', 'tutDots', 'troopTags', 'tanks', 'links', 'stars', 'scoreCells', 't', 'mpv', 'rivalLabel', 'turnText', 'shop', 'shopTitle', 'endGold', 'varLabel', 'varSub', 'exitV', 'reinforceLabel', 'reinforceSub', 'resumeV', 'rematchLabel', 'rClues']);
+const UI_SKIP = new Set(['aHd', 'rQ', 'rOpts', 'rClues', 'cpuQText', 'cpuAns', 'stickerName', 'rStickerName', 'shapes', 'labels', 'labelGlyphs', 'langBtns', 'startLabel', 'tutTitle', 'tutText', 'tutNextLabel', 'tutCount', 'tutDots', 'troopTags', 'tanks', 'links', 'stars', 'scoreCells', 't', 'mpv', 'rivalLabel', 'turnText', 'shop', 'shopTitle', 'endGold', 'varLabel', 'varSub', 'exitV', 'reinforceLabel', 'reinforceSub', 'resumeV', 'rematchLabel', 'rClues']);
 function trVals(v, key) {
   if (typeof v === 'string') return trUI(v);
   if (Array.isArray(v)) return v.map(x => trVals(x));
@@ -4031,6 +4052,32 @@ class Component extends DCLogic {
       rEndSub: rk.mpEnd ? rk.mpEnd : `${c.me} territories to ${c.cpu}, ${G.myPts.toLocaleString()} points to ${(G.cpuPts || 0).toLocaleString()}, ${G.round > MAX_ROUNDS ? 'time ran out' : `decided in round ${G.round}`}.`,
       rQ: rk.q ? qLang(rk.q, this.lang()) : { text: '', fact: '' },
       ...this.whoVals(rk, T),
+      // Header of the question screen: what you are playing for, and what a right or wrong answer does.
+      aHd: (() => {
+        if (phase !== 'ask' || !rk.target) return { on: false, pips: [] };
+        const id = rk.defend ? rk.defend.id : rk.target, G0 = rk.picked !== null && !rk.defend && !rk.kick && rk.preG ? rk.preG : rk.G, o = rk.defend ? 'me' : G0.own[id], n = G0.troops[id] || 0;
+        const lvl = rk.defend ? 3 : (rk.lvl || 1), tk = k => this.tx(k === 1 ? '1 carro' : k + ' carri', soldiers(k));
+        const mpn = rk.mp ? rk.mp.name : null, toR = mpn ? `a ${mpn}` : 'al rivale', RivIt = mpn || 'Il rivale', RivEn = mpn || 'The rival';
+        const kind = rk.defend ? this.tx('Difendi', 'Defend') : rk.kick ? this.tx('Base di partenza', 'Your base') : this.tx('Attacchi', 'Attacking');
+        const who = o === 'me' ? this.tx(`Tuo · ${tk(n)}`, `Yours · ${tk(n)}`) : o === 'cpu' ? this.tx(`${mpn ? 'Di ' + mpn : 'Del rivale'} · ${tk(n)}`, `${mpn ? mpn + '’s' : 'Rival’s'} · ${tk(n)}`) : this.tx('Libero', 'Free');
+        let win, lose;
+        if (rk.kick) { win = this.tx(`Parti da qui con ${tk(lvl)}`, `You start here with ${tk(lvl)}`); lose = this.tx('Parti lo stesso, con 1 carro', 'You still start, with 1 tank'); }
+        else if (rk.defend) { win = this.tx('Pari: resta com’era', 'Saved: it stays as it was'); lose = this.tx(`${RivIt} segna: perdi il territorio`, `${RivEn} scores: you lose it`); }
+        else if (o === 'cpu') {
+          win = lvl < n ? this.tx(`Togli ${tk(lvl)} ${toR}`, `${RivEn} loses ${tk(lvl)}`)
+            : rk.mp ? this.tx(`Tiri in porta: ${mpn} può parare`, `A shot on goal: ${mpn} can save it`)
+            : this.tx(`La conquisti con ${tk(Math.max(1, lvl - n))}`, `It is yours with ${tk(Math.max(1, lvl - n))}`);
+          lose = lvl > 1 ? this.tx(`${RivIt} guadagna ${tk(lvl - 1)}`, `${RivEn} gains ${tk(lvl - 1)}`) : this.tx('Non cambia niente', 'Nothing changes');
+        }
+        else { win = this.tx(`La prendi con ${tk(lvl)}`, `It is yours with ${tk(lvl)}`); lose = this.tx('Resta libero', 'It stays free'); }
+        const own = o === 'me' ? '#2f6bff' : o === 'cpu' ? '#e0302a' : null;
+        return {
+          on: true, kind, name: this.mpTerr(id), who, win, lose, n: own ? String(n) : '–',
+          bg: own || 'transparent', bc: own ? '#f3ead2' : 'rgba(243,234,210,.7)', bs: own ? 'solid' : 'dashed', fg: own ? '#ffffff' : '#f3ead2',
+          lvlText: this.tx(`Livello ${lvl}`, `Level ${lvl}`),
+          pips: [1, 2, 3].map(k => ({ bg: k <= lvl ? '#e3b341' : 'transparent' })),
+        };
+      })(),
       rAskLabel: rk.defend ? `Save ${name}! The rival shoots: answer a level 3 question` : rk.kick ? `Winning ${name} as your base with a level ${rk.lvl} question` : `Attacking ${name} with a level ${rk.lvl} question`,
       rSticker: !!rk.sticker, rStickerName: rk.sticker ? rk.sticker.name : '', rStickerRare: rk.sticker && rk.sticker.rare ? 'Rare sticker!' : 'New sticker', rStickerBg: rk.sticker && rk.sticker.rare ? 'linear-gradient(135deg,#ffe28a,#e3b341)' : '#f6eedb',
       // Whose turn it is, always in view.
