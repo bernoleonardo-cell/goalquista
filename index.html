@@ -805,6 +805,22 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
               </div>
             </div>
           </sc-if>
+          <sc-if value="{{ cq.on }}" hint-placeholder-val="{{ false }}">
+            <div class="rk-flip rk-conq" style="border-radius:16px;background:rgba(10,30,20,.38);border:1.5px solid rgba(243,234,210,.22);padding:12px 14px;display:flex;align-items:center;gap:14px;color:#f3ead2">
+              <span aria-hidden="true" style="flex:none;width:64px;height:64px;border-radius:16px;background:#2f6bff;border:3px solid #f3ead2;box-sizing:border-box;box-shadow:0 0 0 4px rgba(227,179,65,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#ffffff">
+                <span style="font:400 26px/1 'Alfa Slab One',serif">{{ cq.n }}</span>
+                <span style="font:600 10.5px/1 Rubik">{{ cq.unit }}</span>
+              </span>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+                <span style="font:600 11.5px/1 Rubik;letter-spacing:.08em;text-transform:uppercase;color:#f0d48a">{{ cq.kicker }}</span>
+                <span style="font:400 22px/1.05 'Alfa Slab One',serif">{{ cq.name }}</span>
+                <sc-if value="{{ cq.hasM }}" hint-placeholder-val="{{ true }}">
+                  <span style="font:500 12.5px/1.3 Rubik;color:#cfe0cc;text-wrap:pretty">{{ cq.mText }}</span>
+                  <div style="height:6px;border-radius:3px;background:rgba(0,0,0,.3);overflow:hidden"><div style="height:100%;width:{{ cq.pct }};background:#e3b341;border-radius:3px"></div></div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
           <div class="rk-card" style="padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:#2a1d12">
             <span style="font:400 20px/1.1 'Alfa Slab One',serif;color:{{ rVerdictColor }}">{{ rVerdict }}</span>
             <span style="font:500 15px/1.35 Rubik;color:#2a1d12">{{ rVerdictSub }}</span>
@@ -2544,7 +2560,7 @@ function trUI(s) {
   return r;
 }
 // Walks the values handed to the page and puts every interface string into Italian.
-const UI_SKIP = new Set(['aHd', 'rQ', 'rOpts', 'rClues', 'cpuQText', 'cpuAns', 'stickerName', 'rStickerName', 'shapes', 'labels', 'labelGlyphs', 'langBtns', 'startLabel', 'tutTitle', 'tutText', 'tutNextLabel', 'tutCount', 'tutDots', 'troopTags', 'tanks', 'links', 'stars', 'scoreCells', 't', 'mpv', 'rivalLabel', 'turnText', 'shop', 'shopTitle', 'endGold', 'varLabel', 'varSub', 'exitV', 'reinforceLabel', 'reinforceSub', 'resumeV', 'rematchLabel', 'rClues']);
+const UI_SKIP = new Set(['aHd', 'cq', 'rQ', 'rOpts', 'rClues', 'cpuQText', 'cpuAns', 'stickerName', 'rStickerName', 'shapes', 'labels', 'labelGlyphs', 'langBtns', 'startLabel', 'tutTitle', 'tutText', 'tutNextLabel', 'tutCount', 'tutDots', 'troopTags', 'tanks', 'links', 'stars', 'scoreCells', 't', 'mpv', 'rivalLabel', 'turnText', 'shop', 'shopTitle', 'endGold', 'varLabel', 'varSub', 'exitV', 'reinforceLabel', 'reinforceSub', 'resumeV', 'rematchLabel', 'rClues']);
 function trVals(v, key) {
   if (typeof v === 'string') return trUI(v);
   if (Array.isArray(v)) return v.map(x => trVals(x));
@@ -4052,6 +4068,23 @@ class Component extends DCLogic {
       rEndSub: rk.mpEnd ? rk.mpEnd : `${c.me} territories to ${c.cpu}, ${G.myPts.toLocaleString()} points to ${(G.cpuPts || 0).toLocaleString()}, ${G.round > MAX_ROUNDS ? 'time ran out' : `decided in round ${G.round}`}.`,
       rQ: rk.q ? qLang(rk.q, this.lang()) : { text: '', fact: '' },
       ...this.whoVals(rk, T),
+      // After a right answer that wins a territory: the territory in big, with your mission's progress.
+      cq: (() => {
+        const out = rk.out;
+        if (phase !== 'ask' || rk.picked === null || !rk.ok || !out || !['take', 'conquer', 'kick'].includes(out.kind)) return { on: false };
+        const id = rk.target, n = out.kind === 'kick' ? (rk.lvl || START_TROOPS) : out.troops, it = this.lang() === 'it';
+        const res = { on: true, n: String(n), unit: this.tx(n === 1 ? 'carro' : 'carri', n === 1 ? 'tank' : 'tanks'), name: this.mpTerr(id),
+          kicker: out.kind === 'kick' ? this.tx('La tua base', 'Your base') : this.tx('Conquistato', 'Conquered'), hasM: false, mText: '', pct: '0%' };
+        const mid = rk.G.missions && rk.G.missions.me, m = mid ? missionById(mid) : null;
+        if (m && out.kind !== 'kick') {
+          const ms = missionStatus(rk.G, 'me', mid), f = /(\d+) of (\d+)/.exec(ms.text);
+          const key = (m.key || []).includes(id) ? this.tx(' · territorio chiave', ' · key territory') : '';
+          res.hasM = true;
+          res.mText = (it ? trUI(m.name) : m.name) + ': ' + (it ? trUI(ms.text) : ms.text) + key;
+          res.pct = ms.done ? '100%' : f ? Math.min(100, Math.round(+f[1] / +f[2] * 100)) + '%' : '0%';
+        }
+        return res;
+      })(),
       // Header of the question screen: what you are playing for, and what a right or wrong answer does.
       aHd: (() => {
         if (phase !== 'ask' || !rk.target) return { on: false, pips: [] };
