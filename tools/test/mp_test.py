@@ -24,6 +24,8 @@ with sync_playwright() as p:
     ctx = br.new_context(viewport={'width': 400, 'height': 860}, service_workers='block')
     ctx.route('**/vendor/firebase-app-compat.js', lambda r: r.fulfill(body=FAKE, content_type='text/javascript'))
     ctx.route('**/static.cloudflareinsights.com/**', lambda r: r.fulfill(body='', content_type='text/javascript'))
+    # GoatCounter replaced by a stub that records the game events (Leonardo, 21 December 2026).
+    ctx.route('**/gc.zgo.at/count.js', lambda r: r.fulfill(body="window.goatcounter = { count: x => { (window.__gc = window.__gc || []).push(x.path); } };", content_type='text/javascript'))
     ctx.route('**/vendor/firebase-auth-compat.js', lambda r: r.fulfill(body='', content_type='text/javascript'))
     ctx.route('**/vendor/firebase-database-compat.js', lambda r: r.fulfill(body='', content_type='text/javascript'))
     ctx.add_init_script("localStorage.setItem('fr-tutorial-done','1'); localStorage.setItem('fr-tips-done','1'); localStorage.setItem('fr-lang','it');" + HELP)
@@ -56,6 +58,8 @@ with sync_playwright() as p:
     check('wrong code is reported', B.get_by_text('Nessuna sfida con questo codice').count() == 1)
     B.locator('input').nth(1).fill(code.lower())
     B.get_by_role('button', name='Entra').click(); B.wait_for_timeout(1500)
+    gb0 = ev(B, "window.__gc || []")
+    check('statistics: guest counts the challenge joined, not a second game start', gb0.count('evento/sfida-online/entrata') == 1 and 'evento/partita-iniziata/online' not in gb0, gb0)
     sa, sb = st(A), st(B)
     check('both phones are in the game', sa['screen'] == 'risk' and sb['screen'] == 'risk', (sa, sb))
     check('both start on the mission cards', sa['phase'] == 'mission' and sb['phase'] == 'mission')
@@ -161,6 +165,10 @@ with sync_playwright() as p:
     A.get_by_role('button', name='Esci dalla sfida').click(); A.wait_for_timeout(1000)
     sb = st(B)
     check('guest wins when the host leaves', sb['phase'] == 'over' and ev(B, "__C().state.rk.mpWin") == 'me', sb)
+    ga, gb = ev(A, "window.__gc || []"), ev(B, "window.__gc || []")
+    check('statistics: host counts the challenge created and the online game started', 'evento/sfida-online/creata' in ga and 'evento/partita-iniziata/online' in ga, ga)
+    check('statistics: rejoining after a reload is not counted as a new join', 'evento/sfida-online/entrata' not in gb, gb)
+    check('statistics: leaving and the win are counted', 'evento/uscita/online' in ga and 'evento/partita-finita/vinta/online' in gb, (ga, gb))
     B.screenshot(path=f'{SHOTS}/13-guest-wins.png')
 
     # A second game: the guest disconnects and does not come back.
