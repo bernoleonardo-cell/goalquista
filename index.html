@@ -139,6 +139,11 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         <span style="font:500 12px/1.2 Rubik;color:#cfe0cc">{{ mpv.challengeSub }}</span>
       </button>
     </sc-if>
+    <button onClick="{{ hsOpen }}" style="width:100%;max-width:300px;min-height:58px;padding:8px 12px;border-radius:14px;border:1.5px solid #f3ead2;background:rgba(243,234,210,.1);color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+      <span style="font:500 17px/1 Rubik">📱 {{ mpv.hsBtn }}</span>
+      <span style="font:500 12px/1.2 Rubik;color:#cfe0cc">{{ mpv.hsBtnSub }}</span>
+    </button>
+    <button onClick="{{ goProfile }}" style="width:100%;max-width:300px;height:48px;border-radius:14px;border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;font:500 16px/1 Rubik">{{ profBtn }}</button>
     <button onClick="{{ goAlbum }}" style="width:100%;max-width:300px;height:48px;border-radius:14px;border:1.5px solid {{ albumBtnBorder }};background:{{ albumBtnBg }};color:{{ albumBtnColor }};font:500 16px/1 Rubik">{{ albumBtn }}{{ albumCount }}</button>
     <span style="font:600 13px/1.4 Rubik,sans-serif;color:#e3b341">{{ careerLine }}</span>
     <span style="font:500 12px/1.4 Rubik,sans-serif;color:#cfe0cc;opacity:.85">{{ t.updated }}</span>
@@ -230,6 +235,40 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 </div>
 </sc-if>
 
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div class="rk-screen" style="position:relative;height:100%;overflow-y:auto;padding:56px 16px 30px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <span style="font:400 26px/1.1 'Alfa Slab One',serif;color:#f3ead2">{{ profTitle }}</span>
+    <button onClick="{{ goHome }}" style="border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;border-radius:10px;padding:8px 12px;font:500 14px/1 Rubik">{{ t.homeBtn }}</button>
+  </div>
+  <span style="font-size:13px;line-height:1.45;color:#cfe0cc">{{ profSince }}</span>
+  <sc-if value="{{ profEmpty }}" hint-placeholder-val="{{ false }}">
+    <div class="rk-card" style="padding:14px;color:#2a1d12;font:500 15px/1.45 Rubik">{{ profEmptyText }}</div>
+  </sc-if>
+  <div class="rk-card" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:#2a1d12">
+    <span style="font:400 17px/1.1 'Alfa Slab One',serif;margin-bottom:4px">{{ profGamesHead }}</span>
+    <sc-for list="{{ profGames }}" as="r" hint-placeholder-count="8">
+      <div style="display:flex;justify-content:space-between;gap:10px;font:500 14px/1.3 Rubik"><span style="color:#4a3d2a">{{ r.label }}</span><span style="font-weight:700;font-variant-numeric:tabular-nums">{{ r.value }}</span></div>
+    </sc-for>
+  </div>
+  <div class="rk-card" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:#2a1d12">
+    <span style="font:400 17px/1.1 'Alfa Slab One',serif;margin-bottom:4px">{{ profRecHead }}</span>
+    <sc-for list="{{ profRecords }}" as="r" hint-placeholder-count="6">
+      <div style="display:flex;justify-content:space-between;gap:10px;font:500 14px/1.3 Rubik"><span style="color:#4a3d2a">{{ r.label }}</span><span style="font-weight:700;font-variant-numeric:tabular-nums">{{ r.value }}</span></div>
+    </sc-for>
+  </div>
+  <div class="rk-card" style="padding:12px 14px;display:flex;flex-direction:column;gap:9px;color:#2a1d12">
+    <span style="font:400 17px/1.1 'Alfa Slab One',serif;margin-bottom:2px">{{ profTerrHead }}</span>
+    <sc-for list="{{ profTerr }}" as="r" hint-placeholder-count="21">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <div style="display:flex;justify-content:space-between;gap:10px;font:500 14px/1.2 Rubik"><span>{{ r.name }}</span><span style="font-variant-numeric:tabular-nums"><b>{{ r.pct }}</b> <span style="color:#6b5a3e;font-size:12px">{{ r.detail }}</span></span></div>
+        <div aria-hidden="true" style="height:6px;border-radius:3px;background:rgba(42,29,18,.12);overflow:hidden"><div style="height:100%;width:{{ r.w }};background:{{ r.bar }}"></div></div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
 <sc-if value="{{ isAlbum }}" hint-placeholder-val="{{ false }}">
 <div class="rk-screen" style="position:relative;height:100%;overflow-y:auto;padding:56px 16px 30px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
@@ -277,6 +316,21 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </sc-if>
     </div>
   </sc-if>
+  <sc-if value="{{ mpv.local }}" hint-placeholder-val="{{ false }}">
+    <div class="rk-card" style="padding:16px;display:flex;flex-direction:column;gap:12px;color:#2a1d12">
+      <span style="font-size:15px;line-height:1.45;color:#4a3d2a;text-wrap:pretty">{{ mpv.localIntro }}</span>
+      <label style="display:flex;flex-direction:column;gap:6px;font:600 13px/1 Rubik;color:#4a3d2a">{{ mpv.localName1 }}
+        <input type="text" value="{{ mpv.nameVal }}" onChange="{{ mpv.setName }}" placeholder="{{ mpv.namePh }}" style="height:46px;border-radius:10px;border:2px solid #2a1d12;background:#fffaf0;padding:0 12px;font:500 17px/1 Rubik;color:#2a1d12;box-sizing:border-box;width:100%">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font:600 13px/1 Rubik;color:#4a3d2a">{{ mpv.localName2 }}
+        <input type="text" value="{{ mpv.name2Val }}" onChange="{{ mpv.setName2 }}" style="height:46px;border-radius:10px;border:2px solid #2a1d12;background:#fffaf0;padding:0 12px;font:500 17px/1 Rubik;color:#2a1d12;box-sizing:border-box;width:100%">
+      </label>
+      <button class="rk-btn" onClick="{{ mpv.doLocal }}" style="height:52px">{{ mpv.localGo }}</button>
+      <sc-if value="{{ mpv.hasErr }}" hint-placeholder-val="{{ false }}">
+        <span role="alert" style="font:500 14px/1.4 Rubik;color:#8a2215">{{ mpv.errText }}</span>
+      </sc-if>
+    </div>
+  </sc-if>
   <sc-if value="{{ mpv.busy }}" hint-placeholder-val="{{ false }}">
     <div class="rk-card" role="status" style="padding:28px 16px;display:flex;flex-direction:column;gap:12px;align-items:center;color:#2a1d12">
       <span aria-hidden="true" class="rk-ball" style="font-size:36px;line-height:1">⚽</span>
@@ -299,6 +353,18 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 
 <sc-if value="{{ isRisk }}" hint-placeholder-val="{{ false }}">
 <div class="rk-screen rk-risk" style="position:relative;height:100%;overflow-y:auto;padding:56px 16px 30px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+  <sc-if value="{{ hsOn }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-label="{{ hsHead }}" style="position:fixed;inset:0;z-index:90;background:#1f4d2e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center">
+      <span aria-hidden="true" style="font-size:56px;line-height:1">📱</span>
+      <span style="font:400 30px/1.15 'Alfa Slab One',serif;color:#f3ead2;max-width:420px">{{ hsHead }}</span>
+      <span style="font:500 16px/1.45 Rubik;color:#cfe0cc;max-width:380px;text-wrap:pretty">{{ hsSub }}</span>
+      <sc-if value="{{ hsHasNote }}" hint-placeholder-val="{{ false }}">
+        <span style="font:600 15px/1.4 Rubik;color:#e3b341;max-width:380px">{{ hsNote }}</span>
+      </sc-if>
+      <button class="rk-btn rk-cta" onClick="{{ hsGo }}" style="width:100%;max-width:320px;height:62px;font-size:20px">{{ hsBtn }}</button>
+      <button onClick="{{ hsQuit }}" style="border:0;background:transparent;color:#cfe0cc;font:500 14px/1 Rubik;padding:6px 0;text-decoration:underline">{{ hsQuitLabel }}</button>
+    </div>
+  </sc-if>
   <div class="rk-colA">
 
   <div class="rk-wood" style="border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;gap:8px">
@@ -2975,6 +3041,7 @@ const MPT = {
     quitWin: '{n} ha lasciato la sfida: vinci tu.', goneText: '{n} si è disconnesso. Se non torna entro {s} secondi, vinci tu.',
     goneWin: '{n} non è tornato: vittoria a tavolino.', lostForfeit: 'Sei rimasto disconnesso troppo a lungo: la vittoria va a {n}.',
     tanks1: '1 carro', tanksN: '{x} carri', friendJoined: '{n} è entrato', kickOff: 'Calcio d’inizio!',
+    errNames: 'Scrivete i nomi di tutti e due i giocatori.', errSame: 'Usate due nomi diversi.', hsBtn: 'Passa il telefono', hsBtnSub: 'In due sullo stesso telefono, anche offline',
   },
   en: {
     challenge: 'Challenge a friend', challengeSub: 'Online, each on their own phone', title: 'Challenge a friend',
@@ -2996,6 +3063,7 @@ const MPT = {
     quitWin: '{n} left the challenge: you win.', goneText: '{n} has disconnected. If they are not back within {s} seconds, you win.',
     goneWin: '{n} did not come back: you win by forfeit.', lostForfeit: 'You were away too long: the win goes to {n}.',
     tanks1: '1 tank', tanksN: '{x} tanks', friendJoined: '{n} has joined', kickOff: 'Kick off!',
+    errNames: 'Type both players’ names.', errSame: 'Use two different names.', hsBtn: 'Pass the phone', hsBtnSub: 'Two players on one phone, even offline',
   },
 };
 // The website sets window.GQ_FB (the Firebase project) and GQ_FB_SDK (the SDK files, loaded only when a challenge starts).
@@ -3126,7 +3194,8 @@ class Component extends DCLogic {
     // Online: tell the other phone the game is over (unless the news came from there).
     if (mpOn && !patch.mpNoPush) patch = { ...patch, mp: this.mpPush(patch.mpKind || 'over', G, { turn: rk0.mp.side }) };
     const w = patch.mpWin || winner(G);
-    if (!(rk0 && rk0.phase === 'over')) gqTrack(`partita-finita/${w === 'me' ? 'vinta' : w === 'cpu' ? 'persa' : 'pari'}/${mpOn ? 'online' : gqMode(G)}`);
+    if (!(rk0 && rk0.phase === 'over')) this.profGame(G, w, rk0);
+    if (!(rk0 && rk0.phase === 'over')) gqTrack(`partita-finita/${w === 'me' ? 'vinta' : w === 'cpu' ? 'persa' : 'pari'}/${mpOn ? (rk0.mp.local ? 'stesso-telefono' : 'online') : gqMode(G)}`);
     if (G.daily) this.saveDaily({ day: G.daily, won: w === 'me', round: Math.min(G.round, MAX_ROUNDS), pts: G.myPts });
     this.sfx(w === 'me' ? 'fanfare' : 'groan');
     const careerGain = this.state.rk && this.state.rk.careerGain ? this.state.rk.careerGain : this.addCareer(G.myPts);
@@ -3342,6 +3411,7 @@ class Component extends DCLogic {
     this.seenTip();
     const rk = this.state.rk; if (!rk || rk.picked !== null) return;
     const ok = i === rk.q.a;
+    this.profAnswer(rk, ok);
     if (rk.kick) {
       const G = { ...rk.G, myPts: rk.G.myPts + (ok ? pointsFor(rk.lvl, rk.time) : 0) };
       this.setState({ rk: { ...rk, G, picked: i, ok, out: { kind: ok ? 'kick' : 'kickmiss' }, time: i === -1 ? 0 : rk.time } });
@@ -3512,12 +3582,12 @@ class Component extends DCLogic {
   // an online challenge is lost (the other player wins).
   askExit() {
     const rk = this.state.rk;
-    if (!rk || rk.phase === 'over') { clearInterval(this.iv); if (rk && rk.mp) this.mpFinish(true); return this.setState({ screen: 'home', rk: null, exitAsk: false }); }
+    if (!rk || rk.phase === 'over') { clearInterval(this.iv); if (rk && rk.mp) this.mpFinish(true); this.hsEnd(); return this.setState({ screen: 'home', rk: null, exitAsk: false }); }
     this.setState({ exitAsk: true });
   }
   doExit() {
     const rk = this.state.rk;
-    if (rk && rk.mp) { gqTrack('uscita/online'); return this.mpLeave(); }
+    if (rk && rk.mp) { gqTrack(rk.mp.local ? 'uscita/stesso-telefono' : 'uscita/online'); return this.mpLeave(); }
     gqTrack('uscita/' + gqMode(rk && rk.G));
     this.saveGame(true);
     clearInterval(this.iv);
@@ -3556,11 +3626,11 @@ class Component extends DCLogic {
   }
   mpTerr(id) { const n = byId(id).name; return this.lang() === 'it' ? (TERR_IT[n] || n) : n; }
   mpTanks(x) { return x === 1 ? this.mpT('tanks1') : this.mpT('tanksN', { x }); }
-  mpRef(p) { return this.mpDb.ref('rooms/' + this.mpCodeNow + (p ? '/' + p : '')); }
+  mpRef(p) { if (this.mpLocalOn) return this.hsRef(p); return this.mpDb.ref('rooms/' + this.mpCodeNow + (p ? '/' + p : '')); }
   mpName() { let n = ''; try { n = localStorage.getItem('fr-name') || ''; } catch (e) {} return n; }
   mpOpen(code = '') {
     clearInterval(this.iv);
-    this.mpDetach();
+    this.mpDetach(); this.hsEnd();
     this.setState({ screen: 'mp', rk: null, mpM: { step: 'menu', name: this.mpName(), code, err: '' } });
   }
   mpSetErr(err) { this.setState({ mpM: { ...this.state.mpM, step: 'menu', err } }); }
@@ -3712,7 +3782,7 @@ class Component extends DCLogic {
   // Sends the board and what happened; returns the new connection record for the game state.
   mpPush(kind, G, o = {}) {
     const mp = this.state.rk.mp, seq = (mp.seq || 0) + 1, turn = o.turn || mp.side;
-    const S = { seq, by: mp.side, kind, turn, G: mpPack(G, mp.side === 'b'), at: firebase.database.ServerValue.TIMESTAMP };
+    const S = { seq, by: mp.side, kind, turn, G: mpPack(G, mp.side === 'b'), at: mp.local ? Date.now() : firebase.database.ServerValue.TIMESTAMP };
     const move = mpMovePack(o.move); if (move) S.move = move;
     try { this.mpRef('state').set(S).catch(() => {}); this.mpRef('live').remove().catch(() => {}); } catch (e) {}
     this.mpLiveSent = 'null';
@@ -3831,6 +3901,7 @@ class Component extends DCLogic {
     }
     this.mpFinish(true);
     clearInterval(this.iv);
+    this.hsEnd();
     this.setState({ screen: 'home', rk: null, exitAsk: false });
   }
   // Game over: stop listening; the host removes the room a little later, once both phones have the result.
@@ -3838,6 +3909,120 @@ class Component extends DCLogic {
     const side = this.mpSide, ref = this.mpDb && this.mpCodeNow ? this.mpRef('') : null;
     const done = () => { this.mpDetach(); if (side === 'a' && ref) setTimeout(() => { try { ref.remove().catch(() => {}); } catch (e) {} }, 20000); };
     if (now) done(); else setTimeout(done, 1500);
+  }
+  // "Pass the phone" (Leonardo, 21 December 2026): two players on one device, no internet, with the rules of the
+  // online challenge. The moves go through the same code as online, but into a local mailbox; each player keeps their
+  // own board (secret mission, cards, questions seen), and between turns a hand-over card hides the screen.
+  hsOpen() {
+    clearInterval(this.iv); this.mpDetach(); this.hsEnd();
+    let n2 = ''; try { n2 = localStorage.getItem('fr-name2') || ''; } catch (e) {}
+    this.setState({ screen: 'mp', rk: null, mpM: { step: 'local', name: this.mpName(), name2: n2, code: '', err: '' } });
+  }
+  async hsStart() {
+    const m = this.state.mpM, a = mpCleanName(m.name), b = mpCleanName(m.name2);
+    if (!a || !b) return this.setState({ mpM: { ...m, err: 'errNames' } });
+    if (a.toLowerCase() === b.toLowerCase()) return this.setState({ mpM: { ...m, err: 'errSame' } });
+    try { localStorage.setItem('fr-name', a); localStorage.setItem('fr-name2', b); } catch (e) {}
+    if (!EXTRA_READY) { this.setState({ mpM: { ...m, step: 'busy' } }); await loadExtra(); }
+    const ids = MISSIONS.map(x => x.id).sort(() => Math.random() - 0.5), offers = { a: ids.slice(0, 3), b: ids.slice(3, 6) };
+    const mk = (side, other) => ({
+      G: { ...newGame(null, null, { me: null, cpu: null }), goldOK: this.albumDone(), diff: 'pro' },
+      mOffer: offers[side], mOpen: false, phase: 'mission', sel: null, zoom: wideLayout() ? 0 : ZOOM_START, note: '',
+      target: null, lvl: 0, q: null, picked: null, ok: false, out: null, dealt: null, chosen: null, time: this.T(), cpu: null,
+      mp: { side, code: '', name: other, seq: 0, turn: 'a', local: true }, mpLive: null, mpMove: null,
+    });
+    this.mpLocalOn = true; this.mpSide = 'a'; this.mpCodeNow = null;
+    this.hs = { rk: { b: mk('b', a) }, q: { a: [], b: [] }, names: { a, b }, done: false };
+    gqTrack('partita-iniziata/stesso-telefono');
+    clearInterval(this.iv);
+    this.shownTip = null;
+    this.setState({ screen: 'risk', tipsOn: !this.tipsDone(), rk: mk('a', b), mpM: null, hsPass: { to: 'a', first: true } });
+    this.startTimer();
+  }
+  hsEnd() { this.mpLocalOn = false; this.hs = null; if (this.hsT) { clearTimeout(this.hsT); this.hsT = null; } if (this.state.hsPass) this.setState({ hsPass: null }); }
+  hsRef(p) {
+    const ok = () => Promise.resolve();
+    return { set: S => { if (p === 'state') this.hsPost(S); return ok(); }, remove: ok, on() {}, off() {}, onDisconnect: () => ({ remove: ok, set: ok, cancel: ok }) };
+  }
+  // A move for the other player: it waits in their mailbox. When the turn passes to them, the hand-over card comes up.
+  hsPost(S) {
+    if (!this.hs) return;
+    const to = mpOther(S.by);
+    this.hs.q[to].push(S);
+    // How a save went is news for the attacker, who gets the phone back only after the defender's turn: it goes on the hand-over card.
+    const mv = S.move;
+    if (S.kind === 'save' && mv) { const n = this.hs.names[S.by], t = this.mpTerr(mv.id), x = this.mpTanks(mv.troops); this.hs.notes = { ...(this.hs.notes || {}), [to]: mv.kind === 'miss' ? this.mpT('savedBy', { n, t }) : mv.kind === 'hit' ? this.mpT('saveHit', { n, t, x }) : this.mpT('saveConq', { n, t, x }) }; }
+    if (['over', 'quit', 'forfeit'].includes(S.kind)) { this.hs.done = true; return; }
+    if (S.turn === to) this.hsT = setTimeout(() => { this.hsT = null; const rk = this.state.rk; if (this.hs && !this.hs.done && rk && rk.mp && rk.mp.local) this.setState({ hsPass: { to } }); }, 1300);
+  }
+  // The next player takes the phone: their own board comes back, with the moves made since their last turn.
+  hsGo() {
+    const p = this.state.hsPass, hs = this.hs; if (!p || !hs) return;
+    const cur = this.state.rk, to = p.to;
+    let next = cur;
+    if (cur && cur.mp.side !== to) { hs.rk[cur.mp.side] = cur; next = hs.rk[to]; }
+    this.mpSide = to;
+    this.setState({ hsPass: null, rk: next, exitAsk: false });
+    const q = hs.q[to]; hs.q[to] = []; if (hs.notes) hs.notes[to] = '';
+    q.forEach(S => this.mpOnState(S));
+  }
+  // Player profile (Leonardo, 21 December 2026): counted from now on, kept only on this device. Games on a shared
+  // phone ("Pass the phone") are left out: two people play them.
+  prof() {
+    if (!this._prof) { let p = null; try { p = JSON.parse(localStorage.getItem('fr-profile') || 'null'); } catch (e) {} this._prof = p || { since: this.today(), games: 0, wins: 0, losses: 0, draws: 0, modes: {}, terr: {}, winRun: 0, bestWinRun: 0, ansRun: 0, bestAnsRun: 0, bestPts: 0, fastestWin: 0, mostTerr: 0, answers: 0, right: 0 }; }
+    return this._prof;
+  }
+  profSave(p) { this._prof = p; try { localStorage.setItem('fr-profile', JSON.stringify(p)); } catch (e) {} }
+  profAnswer(rk, ok) {
+    if (!rk || (rk.mp && rk.mp.local) || !rk.target) return;
+    const p = this.prof(), t = p.terr[rk.target] || { n: 0, ok: 0 }, ansRun = ok ? p.ansRun + 1 : 0;
+    this.profSave({ ...p, answers: p.answers + 1, right: p.right + (ok ? 1 : 0), terr: { ...p.terr, [rk.target]: { n: t.n + 1, ok: t.ok + (ok ? 1 : 0) } }, ansRun, bestAnsRun: Math.max(p.bestAnsRun, ansRun) });
+  }
+  profGame(G, w, rk0) {
+    if (!G || (rk0 && rk0.mp && rk0.mp.local)) return;
+    const p = this.prof(), mode = rk0 && rk0.mp ? 'online' : G.daily ? 'daily' : 'campaign', won = w === 'me';
+    const mine = COUNTRIES.filter(c => G.own[c.id] === 'me').length, r = Math.min(G.round, MAX_ROUNDS), winRun = won ? p.winRun + 1 : 0;
+    this.profSave({ ...p, games: p.games + 1, wins: p.wins + (won ? 1 : 0), losses: p.losses + (w === 'cpu' ? 1 : 0), draws: p.draws + (w !== 'me' && w !== 'cpu' ? 1 : 0),
+      modes: { ...p.modes, [mode]: (p.modes[mode] || 0) + 1 }, winRun, bestWinRun: Math.max(p.bestWinRun, winRun),
+      bestPts: Math.max(p.bestPts, G.myPts || 0), fastestWin: won ? (p.fastestWin ? Math.min(p.fastestWin, r) : r) : p.fastestWin, mostTerr: Math.max(p.mostTerr, mine) });
+  }
+  profVals() {
+    const p = this.prof(), it = this.lang() === 'it', num = x => x.toLocaleString(it ? 'it-IT' : 'en-GB'), pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+    const [y, m, d] = p.since.split('-').map(Number), since = it ? `${d}/${m}/${y}` : `${d}/${m}/${y}`;
+    const terrRows = COUNTRIES.map(c => { const t = p.terr[c.id] || { n: 0, ok: 0 }, nm = this.mpTerr(c.id); return { name: nm, n: t.n, ok: t.ok, v: t.n ? t.ok / t.n : -1 }; })
+      .sort((a, b) => b.v - a.v || b.n - a.n || a.name.localeCompare(b.name))
+      .map(r => ({ name: r.name, pct: r.n ? pct(r.ok, r.n) : '–', detail: r.n ? (it ? `${r.ok} su ${r.n}` : `${r.ok} of ${r.n}`) : (it ? 'nessuna domanda' : 'no questions yet'), w: r.n ? Math.round(r.v * 100) + '%' : '0%', bar: r.v >= 0.7 ? '#2f6b47' : r.v >= 0.4 ? '#b8860b' : '#b5372a' }));
+    const stat = (label, value) => ({ label, value });
+    return {
+      isProfile: this.state.screen === 'profile', goProfile: () => { clearInterval(this.iv); this.setState({ screen: 'profile' }); },
+      profBtn: it ? '📊 Il tuo profilo' : '📊 Your profile', profTitle: it ? 'Il tuo profilo' : 'Your profile',
+      profSince: it ? `Statistiche dal ${since}, salvate solo su questo dispositivo. Le partite su “Passa il telefono” non contano.` : `Stats since ${since}, kept only on this device. “Pass the phone” games are not counted.`,
+      profEmpty: p.games === 0 && p.answers === 0, profEmptyText: it ? 'Gioca una partita: qui compariranno partite, risposte giuste per paese, serie e record.' : 'Play a game: games, right answers by country, streaks and records will show here.',
+      profGames: [
+        stat(it ? 'Partite giocate' : 'Games played', num(p.games)), stat(it ? 'Vinte' : 'Won', num(p.wins)), stat(it ? 'Perse' : 'Lost', num(p.losses)), stat(it ? 'Pareggi' : 'Draws', num(p.draws)),
+        stat(it ? 'Campagna' : 'Campaign', num(p.modes.campaign || 0)), stat(it ? 'Sfida del giorno' : 'Daily challenge', num(p.modes.daily || 0)), stat(it ? 'Sfide online' : 'Online challenges', num(p.modes.online || 0)),
+        stat(it ? 'Risposte giuste' : 'Right answers', `${pct(p.right, p.answers)} (${num(p.right)}/${num(p.answers)})`),
+      ],
+      profRecords: [
+        stat(it ? 'Vittorie di fila, adesso' : 'Wins in a row, now', num(p.winRun)), stat(it ? 'Vittorie di fila, record' : 'Wins in a row, best', num(p.bestWinRun)),
+        stat(it ? 'Risposte giuste di fila, record' : 'Right answers in a row, best', num(p.bestAnsRun)),
+        stat(it ? 'Più punti in una partita' : 'Most points in a game', num(p.bestPts)),
+        stat(it ? 'Vittoria più veloce' : 'Fastest win', p.fastestWin ? (it ? `al round ${p.fastestWin}` : `in round ${p.fastestWin}`) : '–'),
+        stat(it ? 'Più territori a fine partita' : 'Most territories at full time', num(p.mostTerr)),
+      ],
+      profTerrHead: it ? 'Risposte giuste per paese' : 'Right answers by country', profTerr: terrRows,
+      profGamesHead: it ? 'Partite' : 'Games', profRecHead: it ? 'Serie e record' : 'Streaks and records',
+    };
+  }
+  hsVals() {
+    const p = this.state.hsPass, hs = this.hs, n = p && hs ? hs.names[p.to] : '', other = p && hs ? hs.names[mpOther(p.to)] : '';
+    return {
+      hsOn: !!(p && hs), hsHead: p && p.first ? this.tx(`Comincia ${n}`, `${n} goes first`) : this.tx(`Passa il telefono a ${n}`, `Pass the phone to ${n}`),
+      hsSub: p && p.first ? this.tx(`${other}, non guardare: ${n} sceglie la sua missione segreta.`, `${other}, look away: ${n} picks a secret mission.`) : this.tx(`Tocca a ${n}. ${other}, non guardare: la missione e le carte di ${n} sono segrete.`, `${n}’s turn. ${other}, look away: ${n}’s mission and cards are secret.`),
+      hsNote: p && hs && hs.notes ? hs.notes[p.to] || '' : '', hsHasNote: !!(p && hs && hs.notes && hs.notes[p.to]),
+      hsBtn: this.tx(`Sono ${n}: tocca a me`, `I’m ${n}: my turn`), hsGo: () => this.hsGo(),
+      hsQuit: () => this.mpLeave(), hsQuitLabel: this.tx('Lascia la partita', 'Leave the game'),
+    };
   }
   mpVals() {
     const s = this.state, m = s.mpM || {}, rk = s.rk, L = MPT[this.lang()] || MPT.it;
@@ -3850,7 +4035,13 @@ class Component extends DCLogic {
       doCreate: () => this.mpCreate(), doJoin: () => this.mpJoin(), doShare: () => this.mpShare(), doCancel: () => this.mpCancel(),
       back: () => { this.mpCancel(); this.setState({ screen: 'home', mpM: null }); },
       wait: false, hasQ: false, gone: false,
+      local: m.step === 'local', name2Val: m.name2 || '', doLocal: () => this.hsStart(),
+      setName2: e => this.setState({ mpM: { ...this.state.mpM, name2: String(e.target.value).slice(0, 20), err: '' } }),
+      localTitle: this.tx('Passa il telefono', 'Pass the phone'),
+      localIntro: this.tx('Due giocatori sullo stesso telefono, anche senza internet, con le regole della sfida online. A ogni turno passate il telefono: le missioni restano segrete.', 'Two players on the same phone, even without internet, with the rules of the online challenge. Pass the phone each turn: missions stay secret.'),
+      localName1: this.tx('Giocatore 1 (comincia)', 'Player 1 (goes first)'), localName2: this.tx('Giocatore 2', 'Player 2'), localGo: this.tx('Inizia la partita', 'Start the game'),
     };
+    if (v.local) v.title = v.localTitle;
     if (!rk || !rk.mp) return v;
     const n = rk.mp.name, live = rk.mpLive, started = COUNTRIES.some(c => rk.G.own[c.id] === 'me') && COUNTRIES.some(c => rk.G.own[c.id] === 'cpu');
     v.wait = rk.phase === 'wait';
@@ -4232,10 +4423,13 @@ class Component extends DCLogic {
     if (G && G.daily && rk.phase === 'over') {
       const w = winner(G), r = Math.min(G.round, MAX_ROUNDS), sq = id => G.own[id] === 'me' ? '🟦' : G.own[id] === 'cpu' ? '🟥' : '⬜';
       const grid = [0, 7, 14].map(k => COUNTRIES.slice(k, k + 7).map(c => sq(c.id)).join('')).join('\n');
-      dailyText = `Goalquista · Daily challenge · ${fmt(G.daily)}\n${w === 'me' ? `🏆 Mission complete in round ${r}` : w === 'cpu' ? `❌ Beaten in round ${r}` : `🤝 Draw in round ${r}`} · ${G.myPts.toLocaleString()} pts\n${grid}\nhttps://goalquista.com/`;
+      // Shared result (Leonardo, 21 December 2026): final map, in the player's language, with the site's link.
+      const it = this.lang() === 'it', pts = G.myPts.toLocaleString(it ? 'it-IT' : 'en-GB');
+      const head = w === 'me' ? (it ? `🏆 Missione compiuta al round ${r}` : `🏆 Mission complete in round ${r}`) : w === 'cpu' ? (it ? `❌ Battuto al round ${r}` : `❌ Beaten in round ${r}`) : (it ? `🤝 Pareggio al round ${r}` : `🤝 Draw in round ${r}`);
+      dailyText = `Goalquista · ${it ? 'Sfida del giorno' : 'Daily challenge'} · ${fmt(G.daily)}\n${head} · ${pts} ${it ? 'punti' : 'pts'}\n${grid}\n${it ? 'Prova a battermi' : 'Can you beat me?'} 👉 https://goalquista.com/`;
     }
     const share = () => {
-      const done = () => this.say('good', 'Copied!', 'Paste it to a friend');
+      const done = () => this.say('good', this.tx('Copiato!', 'Copied!'), this.tx('Incollalo in una chat con un amico', 'Paste it to a friend'));
       try {
         if (navigator.share) return navigator.share({ text: dailyText }).catch(() => {});
         navigator.clipboard.writeText(dailyText).then(done, () => {});
@@ -4249,8 +4443,8 @@ class Component extends DCLogic {
       soundIcon: this.soundOn() ? '🔊' : '🔇', soundLabel: this.soundOn() ? 'Sound on' : 'Sound off', toggleSound: () => this.toggleSound(),
       hasEvent: !!(G && G.event && rk.phase !== 'over'), eventText: G && G.event ? `${G.event.icon} ${G.event.title}: ${G.event.text}` : '',
       rIsDaily: !!dailyText, dailyText, dailyShare: share,
-      rRematch: () => rk && rk.mp ? this.mpOpen() : this.startRisk(null),
-      rematchLabel: G && G.daily ? this.tx('Nuova partita', 'New game') : rk && rk.mp ? this.tx('Nuova sfida', 'New challenge') : T_UI[this.lang()].rematch,
+      rRematch: () => rk && rk.mp ? (rk.mp.local ? this.hsOpen() : this.mpOpen()) : this.startRisk(null),
+      rematchLabel: G && G.daily ? this.tx('Nuova partita', 'New game') : rk && rk.mp ? (rk.mp.local ? this.tx('Rivincita', 'Rematch') : this.tx('Nuova sfida', 'New challenge')) : T_UI[this.lang()].rematch,
     };
   }
   renderVals() {
@@ -4271,6 +4465,7 @@ class Component extends DCLogic {
       careerLine: (() => { const t = this.career().total, r = this.rankOf(t), nx = RANKS.find(x => x.at > t); return `🎖 ${r.name} · ${t.toLocaleString()} career points${nx ? ` · next: ${nx.name} at ${nx.at.toLocaleString()}` : ''}`; })(),
       ...this.albumVals(),
       ...this.dailyVals(),
+      ...this.hsVals(), hsOpen: () => this.hsOpen(), ...this.profVals(),
       isRisk: s.screen === 'risk' && !!s.rk,
       coA: !!(s.callout && s.callout.id % 2 === 1), coB: !!(s.callout && s.callout.id % 2 === 0),
       coText: s.callout ? s.callout.text : '', coSub: s.callout ? s.callout.sub : '',

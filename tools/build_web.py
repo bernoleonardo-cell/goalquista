@@ -60,7 +60,7 @@ rep('<span style="font:500 12px/1.4 Rubik,sans-serif;color:#cfe0cc;opacity:.85">
     '<span style="font:500 12px/1.4 Rubik,sans-serif;color:#cfe0cc;opacity:.85">{{ t.updated }}</span>\n    <a href="privacy.html" style="font:500 12px/1.4 Rubik,sans-serif;color:#e3b341">Privacy · Credits</a>')
 
 # The daily-challenge share message links to the website, not to the Claude prototype.
-rep('\\nhttps://claude.ai/artifact/8xqnt9EnkKj4psw8hquAxF`;', '\\n' + SITE_URL + '`;')
+rep(' https://goalquista.com`;', ' ' + SITE_URL + '`;')
 
 # Online challenge ("Sfida un amico"): the Firebase project that carries the moves between two phones.
 # These values are public by design (they identify the project); access is limited by the database rules.
