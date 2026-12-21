@@ -379,7 +379,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     </div>
     <div role="img" aria-label="{{ scoreAria }}" style="display:flex;flex-direction:column;gap:5px">
       <div style="display:flex;justify-content:space-between;font:600 13px/1 Rubik;color:#f3ead2">
-        <span>{{ t.you }} {{ rMe }}</span><span style="color:#f0d48a">{{ scoreMid }}</span><span>{{ rivalLabel }} {{ rCpu }}</span>
+        <span>{{ youLabel }} {{ rMe }}</span><span style="color:#f0d48a">{{ scoreMid }}</span><span>{{ rivalLabel }} {{ rCpu }}</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:2px">
         <sc-for list="{{ scoreCells }}" as="c" hint-placeholder-count="21">
@@ -2636,7 +2636,7 @@ function trUI(s) {
   return r;
 }
 // Walks the values handed to the page and puts every interface string into Italian.
-const UI_SKIP = new Set(['aHd', 'cq', 'rQ', 'rOpts', 'rClues', 'cpuQText', 'cpuAns', 'stickerName', 'rStickerName', 'shapes', 'labels', 'labelGlyphs', 'langBtns', 'startLabel', 'tutTitle', 'tutText', 'tutNextLabel', 'tutCount', 'tutDots', 'troopTags', 'tanks', 'links', 'stars', 'scoreCells', 't', 'mpv', 'rivalLabel', 'turnText', 'shop', 'shopTitle', 'endGold', 'varLabel', 'varSub', 'exitV', 'reinforceLabel', 'reinforceSub', 'resumeV', 'rematchLabel', 'rClues']);
+const UI_SKIP = new Set(['aHd', 'cq', 'rQ', 'rOpts', 'rClues', 'cpuQText', 'cpuAns', 'stickerName', 'rStickerName', 'shapes', 'labels', 'labelGlyphs', 'langBtns', 'startLabel', 'tutTitle', 'tutText', 'tutNextLabel', 'tutCount', 'tutDots', 'troopTags', 'tanks', 'links', 'stars', 'scoreCells', 't', 'mpv', 'rivalLabel', 'youLabel', 'turnText', 'shop', 'shopTitle', 'endGold', 'varLabel', 'varSub', 'exitV', 'reinforceLabel', 'reinforceSub', 'resumeV', 'rematchLabel', 'rClues']);
 function trVals(v, key) {
   if (typeof v === 'string') return trUI(v);
   if (Array.isArray(v)) return v.map(x => trVals(x));
@@ -2723,7 +2723,7 @@ function missionStatus(G, side, mid) {
   const m = missionById(mid), r = missionBase(G, side, m);
   if (!m.army || (!m.key && !m.chain && !m.count)) return r;
   const n = COUNTRIES.filter(c => G.own[c.id] === side).reduce((t, c) => t + G.troops[c.id], 0);
-  return { done: r.done && n >= m.army, text: `${r.text}, ${n} of ${m.army} tanks` };
+  return { done: r.done && n >= m.army, text: `${r.text}, ${Math.min(n, m.army)} of ${m.army} tanks` };
 }
 function missionBase(G, side, m) {
   const mine = COUNTRIES.filter(c => G.own[c.id] === side).map(c => c.id);
@@ -2731,18 +2731,18 @@ function missionBase(G, side, m) {
     // A key territory counts only with enough tanks on it (m.per, default 1).
     const k = m.key.filter(id => G.own[id] === side && G.troops[id] >= (m.per || 1)).length;
     const done = k >= m.need && (!m.total || mine.length >= m.total);
-    return { done, text: m.total ? `${Math.min(k, m.need)} of ${m.need} key territories, ${mine.length} of ${m.total} in all` : `${k} of ${m.need} needed` };
+    return { done, text: m.total ? `${Math.min(k, m.need)} of ${m.need} key territories, ${Math.min(mine.length, m.total)} of ${m.total} in all` : `${Math.min(k, m.need)} of ${m.need} needed` };
   }
   if (m.chain) {
     // The chain grows from the first stop that is held; every stop must be in it, and it must be long enough.
     const start = m.chain.find(id => G.own[id] === side), seen = new Set();
     if (start) { const todo = [start]; seen.add(start); while (todo.length) ADJ[todo.pop()].forEach(n => { if (G.own[n] === side && !seen.has(n)) { seen.add(n); todo.push(n); } }); }
     const linked = m.chain.filter(id => seen.has(id)).length, done = linked === m.chain.length && seen.size >= (m.min || 0);
-    return { done, text: done ? 'Chain complete' : `${linked} of ${m.chain.length} stops linked, chain of ${seen.size} of ${m.min}` };
+    return { done, text: done ? 'Chain complete' : `${linked} of ${m.chain.length} stops linked, chain of ${Math.min(seen.size, m.min || seen.size)} of ${m.min}` };
   }
-  if (m.fort) { const n = mine.filter(id => G.troops[id] >= (m.per || 2)).length; return { done: n >= m.fort, text: `${n} of ${m.fort} strongholds` }; }
-  if (m.count) return { done: mine.length >= m.count, text: `${mine.length} of ${m.count} territories` };
-  if (m.army) { const n = mine.reduce((t, id) => t + G.troops[id], 0); return { done: n >= m.army, text: `${n} of ${m.army} tanks` }; }
+  if (m.fort) { const n = mine.filter(id => G.troops[id] >= (m.per || 2)).length; return { done: n >= m.fort, text: `${Math.min(n, m.fort)} of ${m.fort} strongholds` }; }
+  if (m.count) return { done: mine.length >= m.count, text: `${Math.min(mine.length, m.count)} of ${m.count} territories` };
+  if (m.army) { const n = mine.reduce((t, id) => t + G.troops[id], 0); return { done: n >= m.army, text: `${Math.min(n, m.army)} of ${m.army} tanks` }; }
   const other = side === 'me' ? 'cpu' : 'me', left = COUNTRIES.filter(c => G.own[c.id] === other).length;
   return { done: left === 0, text: `Rival still holds ${left}` };
 }
@@ -2906,10 +2906,12 @@ function rollEvent(G, rand = Math.random) {
   return [{ ...G, event: ev }, ev];
 }
 function attack(G, side, id, lvl, ok, rand = Math.random) {
-  const [G2, out] = attackCore(G, side, id, lvl, ok, rand);
+  let [G2, out] = attackCore(G, side, id, lvl, ok, rand);
   if (ok && G.event && G.event.type === 'cup' && G.event.id === id && (out.kind === 'take' || out.kind === 'conquer')) {
-    return [{ ...G2, troops: { ...G2.troops, [id]: G2.troops[id] + 1 } }, { ...out, cup: true, troops: out.troops + 1 }];
+    [G2, out] = [{ ...G2, troops: { ...G2.troops, [id]: G2.troops[id] + 1 } }, { ...out, cup: true, troops: out.troops + 1 }];
   }
+  // The answer that ends the game deals no legend card: there is nothing left to play it on (Leonardo, 21 December 2026).
+  if (G2.deal && !G.deal && isOver(G2)) return [{ ...G2, deal: null }, { ...out, card: null }];
   return [G2, out];
 }
 function attackCore(G, side, id, lvl, ok, rand = Math.random) {
@@ -3202,10 +3204,12 @@ class Component extends DCLogic {
     if (!mpOn) this.clearSave();
     // A win earns one gold sticker you don't have yet.
     let goldWon = this.state.rk && this.state.rk.goldWon;
-    if (goldWon === undefined) { goldWon = w === 'me' ? goldSticker(this.album()) : null; if (goldWon) { this.addSticker(goldWon); this.checkAlbumDone(); } }
+    // On a shared phone two people play: the win earns no gold sticker for this phone's album.
+    if (goldWon === undefined) { goldWon = w === 'me' && !(rk0 && rk0.mp && rk0.mp.local) ? goldSticker(this.album()) : null; if (goldWon) { this.addSticker(goldWon); this.checkAlbumDone(); } }
     patch = { ...patch, goldWon };
     this.setState({ rk: { ...this.state.rk, ...patch, G, phase: 'over', sel: null, careerGain, mpDone: mpOn } });
-    this.say(w === 'me' ? 'good' : w === 'cpu' ? 'bad' : 'neutral', 'Full time!', w === 'me' ? 'Europe is yours' : w === 'cpu' ? 'Your rival takes Europe' : 'Honours even');
+    const hsN = rk0 && rk0.mp && rk0.mp.local && this.hs ? { me: this.hs.names[rk0.mp.side], cpu: rk0.mp.name } : null;
+    this.say(w === 'me' ? 'good' : w === 'cpu' ? 'bad' : 'neutral', 'Full time!', hsN && hsN[w] ? this.tx(`Vince ${hsN[w]}`, `${hsN[w]} wins`) : w === 'me' ? 'Europe is yours' : w === 'cpu' ? 'Your rival takes Europe' : 'Honours even');
     if (mpOn) this.mpFinish();
   }
   startTimer() {
@@ -4273,9 +4277,9 @@ class Component extends DCLogic {
       cpuAnsColor: cpuHasQ && cp.ok ? '#8a2215' : '#1d3f99',
       rCpuBtn: rk.cpu && rk.cpu.threat ? this.tx(`Difendi ${this.mpTerr(rk.cpu.id)}`, `Defend ${byId(rk.cpu.id).name}`) : 'Your turn',
       rWon: phase === 'over' && w === 'me', rBoom: phase === 'over' && w === 'me' ? BOOM : [], rEndCls: phase === 'over' && w === 'me' ? 'rk-win' : '',
-      rEndTitle: w === 'me' ? 'Europe is yours!' : w === 'cpu' ? 'Your rival takes Europe' : 'Honours even',
+      rEndTitle: rk.mp && rk.mp.local && this.hs ? (w === 'me' || w === 'cpu' ? this.tx(`Vince ${w === 'me' ? this.hs.names[rk.mp.side] : rk.mp.name}!`, `${w === 'me' ? this.hs.names[rk.mp.side] : rk.mp.name} wins!`) : this.tx('Pareggio', 'Honours even')) : w === 'me' ? 'Europe is yours!' : w === 'cpu' ? 'Your rival takes Europe' : 'Honours even',
       rEndColor: w === 'me' ? BLUE : w === 'cpu' ? RIVAL : '#1c1a16',
-      rEndSub: rk.mpEnd ? rk.mpEnd : `${c.me} territories to ${c.cpu}, ${G.myPts.toLocaleString()} points to ${(G.cpuPts || 0).toLocaleString()}, ${G.round > MAX_ROUNDS ? 'time ran out' : `decided in round ${G.round}`}.`,
+      rEndSub: rk.mpEnd ? rk.mpEnd : rk.mp && rk.mp.local && this.hs ? this.tx(`${this.hs.names[rk.mp.side]} ${c.me} territori, ${rk.mp.name} ${c.cpu}; deciso al round ${Math.min(G.round, MAX_ROUNDS)}.`, `${this.hs.names[rk.mp.side]} ${c.me} territories, ${rk.mp.name} ${c.cpu}; decided in round ${Math.min(G.round, MAX_ROUNDS)}.`) : `${c.me} territories to ${c.cpu}, ${G.myPts.toLocaleString()} points to ${(G.cpuPts || 0).toLocaleString()}, ${G.round > MAX_ROUNDS ? 'time ran out' : `decided in round ${G.round}`}.`,
       rQ: rk.q ? qLang(rk.q, this.lang()) : { text: '', fact: '' },
       ...this.whoVals(rk, T),
       // After a right answer that wins a territory: the territory in big, with your mission's progress.
@@ -4452,6 +4456,8 @@ class Component extends DCLogic {
     out.t = T_UI[lang]; out.startLabel = this.loadingQ ? T_UI[lang].loadingQ : T_UI[lang].start; out.langIsIt = lang === 'it';
     out.langBtns = [['it', 'IT', 'Italiano'], ['en', 'EN', 'English']].map(([id, label, name]) => ({ id, label, name, isIt: id === 'it', isEn: id === 'en', op: id === lang ? 1 : 0.55, on_: id === lang, bg: id === lang ? '#e3b341' : 'transparent', color: id === lang ? '#2a1d12' : '#f3ead2', pick: () => this.setLang(id) }));
     out.rivalLabel = this.state.rk && this.state.rk.mp ? this.state.rk.mp.name : T_UI[lang].rival;
+    // On a shared phone the scoreboard shows both names, not "You".
+    out.youLabel = this.state.rk && this.state.rk.mp && this.state.rk.mp.local && this.hs ? this.hs.names[this.state.rk.mp.side] : T_UI[lang].you;
     out.langToggle = () => this.setLang(lang === 'it' ? 'en' : 'it'); out.langShort = lang === 'it' ? 'IT' : 'EN'; out.langIsEn = lang === 'en';
     return lang === 'it' ? trVals(out) : out;
   }
