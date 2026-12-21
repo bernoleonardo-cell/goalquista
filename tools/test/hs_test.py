@@ -29,7 +29,8 @@ with sync_playwright() as p:
     wait = lambda ms=1600: A.wait_for_timeout(ms)
     go = lambda: (ev("__C().hsGo()"), A.wait_for_timeout(300))
 
-    check('home shows the pass-the-phone button', A.get_by_text('Passa il telefono').count() >= 1)
+    check('home shows the play-with-a-friend button', A.get_by_text('Gioca con un amico').count() >= 1)
+    A.get_by_text('Gioca con un amico').first.click(); wait(300)
     A.get_by_text('Passa il telefono').first.click(); wait(300)
     A.screenshot(path=f'{SHOTS}/01-names.png')
     A.get_by_role('button', name='Inizia la partita').click(); wait(300)

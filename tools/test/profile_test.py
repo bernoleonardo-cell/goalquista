@@ -20,7 +20,7 @@ with sync_playwright() as p:
     ev = lambda js: A.evaluate(js); w = lambda ms=400: A.wait_for_timeout(ms)
     prof = lambda: ev("__C().prof()")
     check('a new profile starts empty, from today', prof()['games'] == 0 and prof()['since'] == ev("__C().today()"))
-    A.get_by_text('Il tuo profilo').first.click(); w()
+    A.get_by_text('Profilo', exact=False).first.click(); w()
     check('empty profile says what will appear', A.get_by_text('Gioca una partita').count() == 1)
     A.screenshot(path='/tmp/prof-empty.png')
     ev("__C().setState({ screen: 'home' })"); w()
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     # Survives a reload.
     A.reload(); w(1500)
     check('profile kept after reload', ev("__C().prof().games") == 2)
-    A.get_by_text('Il tuo profilo').first.click(); w()
+    A.get_by_text('Profilo', exact=False).first.click(); w()
     body = A.inner_text('body')
     for k in ['Partite giocate', 'Spagna', '67%', '3210', 'al round 4']: check('screen shows ' + k, k in body, body[:1500])
     A.screenshot(path='/tmp/prof-full.png', full_page=True)

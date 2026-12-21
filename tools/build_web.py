@@ -44,11 +44,13 @@ WIDE_CSS = ('@media (min-width: 900px) and (min-aspect-ratio: 5/4){'
             '.rk-homepg{display:grid!important;grid-template-columns:minmax(0,480px) minmax(0,560px);justify-content:center;align-content:safe center;column-gap:72px;padding:32px 40px!important}'
             '.rk-homepg>*:not(.rk-homeA):not(.rk-homeB){grid-column:1/-1}'
             '.rk-homeA{padding-top:24px!important}.rk-homeB{align-self:center;background:rgba(10,30,20,.35);border-radius:18px;padding:22px 24px}.rk-howdown{display:none}'
-            '.rk-risk{display:grid!important;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:24px;row-gap:12px!important;align-items:start;padding:20px 24px 28px!important}'
+            '.rk-risk{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(420px,32vw,540px);grid-template-rows:auto 1fr;column-gap:24px;row-gap:12px!important;align-items:start;padding:20px 24px 28px!important}'
             '.rk-colA,.rk-colB{display:flex!important;flex-direction:column;gap:12px;grid-column:2;min-width:0}'
             '.rk-colA{grid-row:1}.rk-colB{grid-row:2}'
             '.rk-mapcol{grid-column:1;grid-row:1/3;position:sticky;top:0;min-width:0}'
-            '.rk-mapcol>.rk-tip{position:absolute!important;top:14px;left:14px;right:66px;z-index:3}}')
+            '.rk-mapcol>.rk-tip{position:absolute!important;top:14px;left:14px;right:66px;z-index:3}'
+            '.rk-qtext{font-size:28px!important}.rk-otext{font-size:18px!important}'
+            '.rk-coslot{top:46px!important;left:0!important;right:clamp(444px,calc(32vw + 24px),564px)!important}}')
 
 # Fonts served from the site itself (no requests to Google: simpler for privacy).
 FONTS = "".join(f"@font-face{{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-{sub}-400-normal.woff2) format('woff2');{rng}}}" for sub, rng in [('latin', ''), ('latin-ext', 'unicode-range:U+0100-02AF,U+1E00-1EFF;')])

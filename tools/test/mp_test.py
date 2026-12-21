@@ -38,8 +38,10 @@ with sync_playwright() as p:
     st = lambda pg: pg.evaluate("(() => { const c = __C(), rk = c.state.rk; return { screen: c.state.screen, phase: rk && rk.phase, turn: rk && rk.mp && rk.mp.turn, seq: rk && rk.mp && rk.mp.seq, round: rk && rk.G.round, note: rk && rk.note, own: rk && Object.entries(rk.G.own).filter(([k,v]) => v).map(([k,v]) => k + ':' + v).join(' '), myPts: rk && rk.G.myPts, cpuPts: rk && rk.G.cpuPts, missions: rk && rk.G.missions }; })()")
 
     # Home: the button is there; the menu takes a name typed in the field.
-    check('home shows the challenge button', A.get_by_text('Sfida un amico').count() >= 1)
+    check('home shows the play-with-a-friend button', A.get_by_text('Gioca con un amico').count() >= 1)
     A.screenshot(path=f'{SHOTS}/01-home.png')
+    A.get_by_text('Gioca con un amico').first.click(); A.wait_for_timeout(300)
+    check('the friend menu offers the online challenge and the shared phone', A.get_by_text('Sfida un amico').count() >= 1 and A.get_by_text('Passa il telefono').count() >= 1)
     A.get_by_text('Sfida un amico').first.click(); A.wait_for_timeout(300)
     A.get_by_role('button', name='Crea la sfida').click(); A.wait_for_timeout(300)
     check('empty name is refused', A.get_by_text('Scrivi il tuo nome').count() == 1)

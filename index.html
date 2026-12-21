@@ -28,7 +28,7 @@
 <x-dc>
 <helmet><style>
 @font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format('woff2');}@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(fonts/rubik-latin-600-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(fonts/rubik-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}
-@media (min-width: 900px) and (min-aspect-ratio: 5/4){.rk-felt{max-width:none!important}.rk-felt>.rk-screen:not(.rk-risk):not(.rk-homepg){max-width:620px;margin:0 auto;width:100%}.rk-homepg{display:grid!important;grid-template-columns:minmax(0,480px) minmax(0,560px);justify-content:center;align-content:safe center;column-gap:72px;padding:32px 40px!important}.rk-homepg>*:not(.rk-homeA):not(.rk-homeB){grid-column:1/-1}.rk-homeA{padding-top:24px!important}.rk-homeB{align-self:center;background:rgba(10,30,20,.35);border-radius:18px;padding:22px 24px}.rk-howdown{display:none}.rk-risk{display:grid!important;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:24px;row-gap:12px!important;align-items:start;padding:20px 24px 28px!important}.rk-colA,.rk-colB{display:flex!important;flex-direction:column;gap:12px;grid-column:2;min-width:0}.rk-colA{grid-row:1}.rk-colB{grid-row:2}.rk-mapcol{grid-column:1;grid-row:1/3;position:sticky;top:0;min-width:0}.rk-mapcol>.rk-tip{position:absolute!important;top:14px;left:14px;right:66px;z-index:3}}
+@media (min-width: 900px) and (min-aspect-ratio: 5/4){.rk-felt{max-width:none!important}.rk-felt>.rk-screen:not(.rk-risk):not(.rk-homepg){max-width:620px;margin:0 auto;width:100%}.rk-homepg{display:grid!important;grid-template-columns:minmax(0,480px) minmax(0,560px);justify-content:center;align-content:safe center;column-gap:72px;padding:32px 40px!important}.rk-homepg>*:not(.rk-homeA):not(.rk-homeB){grid-column:1/-1}.rk-homeA{padding-top:24px!important}.rk-homeB{align-self:center;background:rgba(10,30,20,.35);border-radius:18px;padding:22px 24px}.rk-howdown{display:none}.rk-risk{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(420px,32vw,540px);grid-template-rows:auto 1fr;column-gap:24px;row-gap:12px!important;align-items:start;padding:20px 24px 28px!important}.rk-colA,.rk-colB{display:flex!important;flex-direction:column;gap:12px;grid-column:2;min-width:0}.rk-colA{grid-row:1}.rk-colB{grid-row:2}.rk-mapcol{grid-column:1;grid-row:1/3;position:sticky;top:0;min-width:0}.rk-mapcol>.rk-tip{position:absolute!important;top:14px;left:14px;right:66px;z-index:3}.rk-qtext{font-size:28px!important}.rk-otext{font-size:18px!important}.rk-coslot{top:46px!important;left:0!important;right:clamp(444px,calc(32vw + 24px),564px)!important}}
 body{margin:0;background:#0f2a1f;overscroll-behavior:none;font-family:Rubik,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer}
 .rk-help-on{animation:rk-helpglow 1.1s ease-in-out infinite}
@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 @keyframes rk-starpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 .rk-starpulse{transform-box:fill-box;transform-origin:center;animation:rk-starpulse 1.6s ease-out infinite}
 @keyframes rk-boom{0%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:0}8%{opacity:1}75%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(var(--r));opacity:0}}
-.rk-boom{opacity:0;animation:rk-boom 1.7s cubic-bezier(.12,.75,.3,1) 3 both}
+.rk-boom{opacity:0;animation:rk-boom 1.9s cubic-bezier(.12,.75,.3,1) 1 both}
 @keyframes rk-flashk{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 .rk-flash{opacity:0;animation:rk-flashk 1.7s ease-out 3 both}
 @keyframes rk-winpop{0%{transform:scale(.2);opacity:0}55%{transform:scale(1.35);opacity:1}75%{transform:scale(.92)}100%{transform:scale(1)}}
@@ -93,8 +93,12 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 @keyframes rk-deal{from{opacity:0;transform:translateY(-30px) rotate(-8deg)}to{opacity:1;transform:none}}
 @keyframes rk-tipin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .rk-co{animation:rk-co 1.8s cubic-bezier(.2,.9,.25,1) both}
+@keyframes rk-take{0%{opacity:0;stroke-width:1}25%{opacity:1;stroke-width:14}100%{opacity:.6}}
+.rk-take{animation:rk-take .9s ease-out both}
+@keyframes rk-bump{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+.rk-bump{animation:rk-bump .6s ease-out both;transform-box:fill-box;transform-origin:center}
 .rk-stamp{display:inline-block;animation:rk-stamp 1.8s cubic-bezier(.2,.9,.25,1) both}
-@media (prefers-reduced-motion:reduce){.rk-target,.rk-drop,.rk-flip,.rk-low,.rk-stamp,.rk-tip,.rk-deal{animation:none}.rk-co{animation:rk-fade 1.8s ease both}}
+@media (prefers-reduced-motion:reduce){.rk-target,.rk-drop,.rk-flip,.rk-low,.rk-stamp,.rk-tip,.rk-deal,.rk-take,.rk-bump{animation:none}.rk-co{animation:rk-fade 1.8s ease both}}
 </style></helmet>
 <div class="gq-shell" style="min-height:100dvh;display:flex;justify-content:center;background:#0f2a1f">
 <div class="rk-felt" style="position:relative;height:100dvh;width:100%;max-width:480px;color:#f3ead2;overflow:hidden">
@@ -133,18 +137,14 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <span style="font:500 17px/1 Rubik">{{ t.daily }}</span>
       <span style="font:500 12px/1.2 Rubik;color:#e3b341">{{ dailyHome }}</span>
     </button>
-    <sc-if value="{{ mpOk }}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{ mpOpen }}" style="width:100%;max-width:300px;min-height:58px;padding:8px 12px;border-radius:14px;border:1.5px solid #f3ead2;background:rgba(243,234,210,.1);color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
-        <span style="font:500 17px/1 Rubik">🤝 {{ mpv.challenge }}</span>
-        <span style="font:500 12px/1.2 Rubik;color:#cfe0cc">{{ mpv.challengeSub }}</span>
-      </button>
-    </sc-if>
-    <button onClick="{{ hsOpen }}" style="width:100%;max-width:300px;min-height:58px;padding:8px 12px;border-radius:14px;border:1.5px solid #f3ead2;background:rgba(243,234,210,.1);color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
-      <span style="font:500 17px/1 Rubik">📱 {{ mpv.hsBtn }}</span>
-      <span style="font:500 12px/1.2 Rubik;color:#cfe0cc">{{ mpv.hsBtnSub }}</span>
+    <button onClick="{{ friendOpen }}" style="width:100%;max-width:300px;min-height:58px;padding:8px 12px;border-radius:14px;border:1.5px solid #f3ead2;background:rgba(243,234,210,.1);color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+      <span style="font:500 17px/1 Rubik">🤝 {{ friendBtn }}</span>
+      <span style="font:500 12px/1.2 Rubik;color:#cfe0cc">{{ friendSub }}</span>
     </button>
-    <button onClick="{{ goProfile }}" style="width:100%;max-width:300px;height:48px;border-radius:14px;border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;font:500 16px/1 Rubik">{{ profBtn }}</button>
-    <button onClick="{{ goAlbum }}" style="width:100%;max-width:300px;height:48px;border-radius:14px;border:1.5px solid {{ albumBtnBorder }};background:{{ albumBtnBg }};color:{{ albumBtnColor }};font:500 16px/1 Rubik">{{ albumBtn }}{{ albumCount }}</button>
+    <div style="width:100%;max-width:300px;display:flex;gap:10px">
+      <button onClick="{{ goProfile }}" style="flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;font:500 15px/1 Rubik">{{ profBtnShort }}</button>
+    <button onClick="{{ goAlbum }}" style="flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid {{ albumBtnBorder }};background:{{ albumBtnBg }};color:{{ albumBtnColor }};font:500 14px/1 Rubik;white-space:nowrap;padding:0 6px">{{ albumBtn }}{{ albumCount }}</button>
+    </div>
     <span style="font:600 13px/1.4 Rubik,sans-serif;color:#e3b341">{{ careerLine }}</span>
     <span style="font:500 12px/1.4 Rubik,sans-serif;color:#cfe0cc;opacity:.85">{{ t.updated }}</span>
     <a href="privacy.html" style="font:500 12px/1.4 Rubik,sans-serif;color:#e3b341">Privacy · Credits</a>
@@ -314,6 +314,20 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <sc-if value="{{ mpv.hasErr }}" hint-placeholder-val="{{ false }}">
         <span role="alert" style="font:500 14px/1.4 Rubik;color:#8a2215">{{ mpv.errText }}</span>
       </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{ mpv.pick }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-if value="{{ mpOk }}" hint-placeholder-val="{{ false }}">
+        <button class="rk-card" onClick="{{ mpOpen }}" style="padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:#2a1d12;border:0">
+          <span style="font:400 20px/1.1 'Alfa Slab One',serif">🌍 {{ mpv.challenge }}</span>
+          <span style="font:500 14px/1.4 Rubik;color:#4a3d2a">{{ mpv.pickOnline }}</span>
+        </button>
+      </sc-if>
+      <button class="rk-card" onClick="{{ hsOpen }}" style="padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:#2a1d12;border:0">
+        <span style="font:400 20px/1.1 'Alfa Slab One',serif">📱 {{ mpv.hsBtn }}</span>
+        <span style="font:500 14px/1.4 Rubik;color:#4a3d2a">{{ mpv.pickLocal }}</span>
+      </button>
     </div>
   </sc-if>
   <sc-if value="{{ mpv.local }}" hint-placeholder-val="{{ false }}">
@@ -525,7 +539,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
             <sc-for list="{{ shapes }}" as="s" hint-placeholder-count="35">
               <path class="rk-land" d="{{ s.d }}" onClick="{{ s.on }}" style="fill:{{ s.fill }}"></path>
               <path d="{{ s.d }}" style="fill:{{ s.tint }};opacity:{{ s.top }};pointer-events:none;transition:opacity .5s"></path>
-              <path d="{{ s.d }}" style="fill:none;stroke:{{ s.glow }};stroke-width:{{ s.gw }};opacity:{{ s.gop }};filter:url(#rk-blur);stroke-linejoin:round;pointer-events:none;transition:opacity .5s"></path>
+              <path class="{{ s.gcls }}" d="{{ s.d }}" style="fill:none;stroke:{{ s.glow }};stroke-width:{{ s.gw }};opacity:{{ s.gop }};filter:url(#rk-blur);stroke-linejoin:round;pointer-events:none;transition:opacity .5s"></path>
               <path class="{{ s.cls }}" d="{{ s.d }}" style="fill:none;stroke:{{ s.stroke }};stroke-width:{{ s.sw }};stroke-dasharray:{{ s.dash }};stroke-linejoin:round;pointer-events:none"></path>
               <path d="{{ s.d }}" style="fill:none;stroke:{{ s.hl }};stroke-width:.6;stroke-linejoin:round;pointer-events:none"></path>
             </sc-for>
@@ -538,15 +552,14 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
             <sc-for list="{{ tanks }}" as="p" hint-placeholder-count="6">
               <g transform="translate({{ p.x }} {{ p.y }}) scale({{ p.s }})" style="pointer-events:none">
                 <g class="rk-drop">
-                  <ellipse cx="0" cy="3.9" rx="5.6" ry=".9" style="fill:rgba(30,15,5,.35)"></ellipse>
-                  <rect x="-5" y=".5" width="10" height="3.2" rx="1.6" style="fill:#2a1d12;stroke:#fbf3df;stroke-width:.4"></rect>
-                  <circle cx="-3.3" cy="2.1" r=".75" style="fill:#8a7550"></circle>
-                  <circle cx="-1.1" cy="2.1" r=".75" style="fill:#8a7550"></circle>
-                  <circle cx="1.1" cy="2.1" r=".75" style="fill:#8a7550"></circle>
-                  <circle cx="3.3" cy="2.1" r=".75" style="fill:#8a7550"></circle>
-                  <path d="M-4.6 .7L-3.7-1.3H3.9L4.8.7Z" style="fill:{{ p.fill }};stroke:#fbf3df;stroke-width:.4;stroke-linejoin:round"></path>
-                  <rect x="1.4" y="-2.7" width="5.2" height=".95" rx=".35" style="fill:{{ p.fill }};stroke:#fbf3df;stroke-width:.35"></rect>
-                  <path d="M-2.4-1.3C-2.4-3.6 2.2-3.6 2.2-1.3Z" style="fill:{{ p.fill }};stroke:#fbf3df;stroke-width:.4;stroke-linejoin:round"></path>
+                  <rect x="-6.2" y="-3.3" width="14.4" height="7.6" rx="3.8" style="fill:rgba(20,10,5,.35)"></rect>
+                  <rect x="-6.6" y="-4" width="14.4" height="7.6" rx="3.8" style="fill:#fbf3df;stroke:{{ p.ring }};stroke-width:.9"></rect>
+                  <circle cx="-2.8" cy="-.2" r="3.8" style="fill:{{ p.fill }};stroke:{{ p.ring }};stroke-width:.9"></circle>
+                  <rect x="-5.5" y=".2" width="5.4" height="1.7" rx=".85" style="fill:#fbf3df"></rect>
+                  <path d="M-5.2 .4L-4.6-.7H-1.1L-.5.4Z" style="fill:#fbf3df"></path>
+                  <rect x="-4.1" y="-2" width="2.3" height="1.5" rx=".6" style="fill:#fbf3df"></rect>
+                  <rect x="-2.1" y="-1.6" width="2.4" height=".55" rx=".25" style="fill:#fbf3df"></rect>
+                  <circle cx="-4.6" cy="1.05" r=".4" style="fill:{{ p.ring }}"></circle><circle cx="-2.8" cy="1.05" r=".4" style="fill:{{ p.ring }}"></circle><circle cx="-1" cy="1.05" r=".4" style="fill:{{ p.ring }}"></circle>
                 </g>
               </g>
             </sc-for>
@@ -556,8 +569,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
               <text x="{{ st.x }}" y="{{ st.ty }}" text-anchor="middle" style="font:700 7px Rubik,sans-serif;fill:#ffd34d;pointer-events:none">★</text>
             </sc-for>
             <sc-for list="{{ troopTags }}" as="b" hint-placeholder-count="2">
-              <circle cx="{{ b.cx }}" cy="{{ b.cy }}" r="{{ b.r }}" style="fill:#fbf3df;stroke:#2a1d12;stroke-width:.8;pointer-events:none"></circle>
-              <use href="{{ b.d1 }}" x="{{ b.x1 }}" y="{{ b.gy }}" width="{{ b.gw }}" height="{{ b.gh }}" style="pointer-events:none"></use>
+                            <use href="{{ b.d1 }}" x="{{ b.x1 }}" y="{{ b.gy }}" width="{{ b.gw }}" height="{{ b.gh }}" style="pointer-events:none"></use>
               <use href="{{ b.d2 }}" x="{{ b.x2 }}" y="{{ b.gy }}" width="{{ b.gw }}" height="{{ b.gh }}" style="pointer-events:none"></use>
             </sc-for>
           </svg>
@@ -567,14 +579,17 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
           <button onClick="{{ zoomOut }}" aria-label="Zoom out" style="width:34px;height:34px;border-radius:10px;border:0;background:#f6eedb;color:#2a1d12;font:700 20px/1 Rubik;box-shadow:0 2px 0 #b9a473">−</button>
         </div>
       </div>
+      <button onClick="{{ legendToggle }}" aria-expanded="{{ legendOpen }}" style="align-self:flex-start;border:1.5px solid rgba(243,234,210,.45);background:transparent;color:#cfe0cc;border-radius:999px;padding:5px 11px;font:500 12px/1 Rubik">{{ legendLabel }}</button>
+      <sc-if value="{{ legendOpen }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;gap:12px;font-size:12px;color:#cfe0cc;flex-wrap:wrap">
-        <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#f6eedb;border:2px solid #2f6bff;box-shadow:0 0 4px #2f6bff;box-sizing:border-box"></span>{{ t.you }}</span>
-        <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#f6eedb;border:2px solid #e0302a;box-shadow:0 0 4px #e0302a;box-sizing:border-box"></span>{{ t.rival }}</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#2f5fd6;border:2px solid #2f6bff;box-shadow:0 0 4px #2f6bff;box-sizing:border-box"></span>{{ youLabel }}</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#cf3227;border:2px solid #e0302a;box-shadow:0 0 4px #e0302a;box-sizing:border-box"></span>{{ rivalLabel }}</span>
         <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#efe7d2;opacity:.7;border:1.5px solid #111;box-sizing:border-box"></span>{{ t.freeFaded }}</span>
         <span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;border:1.5px dashed #f3ead2;box-sizing:border-box"></span>{{ t.canAttack }}</span>
         <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;border-top:1.5px dashed #f3ead2"></span>{{ t.seaRoute }}</span>
         <span>{{ t.tankLegend }}</span>
       </div>
+      </sc-if>
     </div>
   </sc-if>
 
@@ -808,7 +823,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </sc-if>
       <sc-if value="{{ rNotWho }}" hint-placeholder-val="{{ true }}">
       <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12">
-        <span style="font:400 23px/1.18 'Alfa Slab One',serif;text-wrap:pretty">{{ rQ.text }}</span>
+        <span class="rk-qtext" style="font:400 23px/1.18 'Alfa Slab One',serif;text-wrap:pretty">{{ rQ.text }}</span>
       </div>
       </sc-if>
       <sc-if value="{{ rIsWho }}" hint-placeholder-val="{{ false }}">
@@ -828,7 +843,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         <sc-for list="{{ rOpts }}" as="o" hint-placeholder-count="4">
           <button onClick="{{ o.onPick }}" style="min-height:52px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};opacity:{{ o.opacity }};display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;box-shadow:0 3px 0 rgba(10,30,20,.4);transition:background .2s,border-color .2s,opacity .2s">
             <span style="width:28px;height:28px;border-radius:50%;background:{{ o.chip }};display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">{{ o.letter }}</span>
-            <span style="flex:1;font:500 16px/1.25 Rubik">{{ o.text }}</span>
+            <span class="rk-otext" style="flex:1;font:500 16px/1.25 Rubik">{{ o.text }}</span>
             <span style="font:700 18px/1 Rubik">{{ o.mark }}</span>
           </button>
         </sc-for>
@@ -927,20 +942,20 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </div>
     </div>
   </sc-if>
-  <div aria-live="polite" style="position:absolute;left:0;right:0;top:36%;z-index:5;pointer-events:none">
+  <div class="rk-coslot" aria-live="polite" style="position:absolute;left:0;right:0;top:98px;z-index:5;pointer-events:none">
     <sc-if value="{{ coA }}" hint-placeholder-val="{{ false }}">
         <div class="rk-co" style="display:flex;justify-content:center">
-          <div style="background:{{ coBg }};color:{{ coColor }};padding:14px 28px 12px;border:3px solid #f6eedb;border-radius:6px;transform:skewX(-7deg) rotate(-3deg);box-shadow:0 7px 0 rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:330px;text-align:center">
-            <span class="rk-stamp" style="font:400 36px/1 'Alfa Slab One',serif;text-shadow:0 2px 0 rgba(0,0,0,.18)">{{ coText }}</span>
-            <span style="font:600 15px/1.2 Rubik">{{ coSub }}</span>
+          <div style="background:{{ coBg }};color:{{ coColor }};padding:9px 20px 8px;border:2.5px solid #f6eedb;border-radius:6px;transform:skewX(-7deg) rotate(-2deg);box-shadow:0 5px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:4px;max-width:290px;text-align:center">
+            <span class="rk-stamp" style="font:400 26px/1 'Alfa Slab One',serif;text-shadow:0 2px 0 rgba(0,0,0,.18)">{{ coText }}</span>
+            <span style="font:600 13px/1.2 Rubik">{{ coSub }}</span>
           </div>
         </div>
     </sc-if>
     <sc-if value="{{ coB }}" hint-placeholder-val="{{ false }}">
         <div class="rk-co" style="display:flex;justify-content:center">
-          <div style="background:{{ coBg }};color:{{ coColor }};padding:14px 28px 12px;border:3px solid #f6eedb;border-radius:6px;transform:skewX(-7deg) rotate(-3deg);box-shadow:0 7px 0 rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:330px;text-align:center">
-            <span class="rk-stamp" style="font:400 36px/1 'Alfa Slab One',serif;text-shadow:0 2px 0 rgba(0,0,0,.18)">{{ coText }}</span>
-            <span style="font:600 15px/1.2 Rubik">{{ coSub }}</span>
+          <div style="background:{{ coBg }};color:{{ coColor }};padding:9px 20px 8px;border:2.5px solid #f6eedb;border-radius:6px;transform:skewX(-7deg) rotate(-2deg);box-shadow:0 5px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:4px;max-width:290px;text-align:center">
+            <span class="rk-stamp" style="font:400 26px/1 'Alfa Slab One',serif;text-shadow:0 2px 0 rgba(0,0,0,.18)">{{ coText }}</span>
+            <span style="font:600 13px/1.2 Rubik">{{ coSub }}</span>
           </div>
         </div>
     </sc-if>
@@ -2598,7 +2613,7 @@ const UI_RULES = [
     m => `+${itN(m[1])} punti carriera · totale ${itN(m[2])} · grado: ${trUI(m[3])}` + (m[5] ? `. Nuovo grado! ${m[5]} figurine aggiunte all'album.` : m[6] ? ` · prossimo: ${trUI(m[6])} a ${itN(m[7])}` : '')],
   [/^(\d+) tanks to place on one of your territories\.$/, m => `${carri(m[1])} da piazzare su un tuo territorio.`],
   [/^You picked: (.+)$/, m => `Hai scelto: ${trUI(m[1])}`], [/^Next clue in (\d+)s$/, m => `Prossimo indizio tra ${m[1]} s`],
-  [/^(🏆 Golden album|🃏 Sticker album) · $/, m => m[1].startsWith('🏆') ? "🏆 Album d'oro · " : '🃏 Album figurine · '],
+  [/^(🏆 Golden album|🃏 Sticker album|🏆 Album|🃏 Album) · $/, m => m[1].startsWith('🏆') ? '🏆 Album · ' : '🃏 Album · '],
   [/^Today: (Won|Lost) in round (\d+) · ([\d.,]+) pts(.*)$/, m => `Oggi: ${m[1] === 'Won' ? 'vinta' : 'persa'} al round ${m[2]} · ${m[3]} pt${trUI(m[4])}`],
   [/^Same start for everyone · (.+?)( · 🔥 (\d+)-day streak)?$/, m => `Stessa partenza per tutti · ${m[1]}${m[2] ? ` · 🔥 ${giorni(m[3])} di fila` : ''}`],
   [/^ · 🔥 (\d+)-day streak$/, m => ` · 🔥 ${giorni(m[1])} di fila`],
@@ -3999,7 +4014,7 @@ class Component extends DCLogic {
     const stat = (label, value) => ({ label, value });
     return {
       isProfile: this.state.screen === 'profile', goProfile: () => { clearInterval(this.iv); this.setState({ screen: 'profile' }); },
-      profBtn: it ? '📊 Il tuo profilo' : '📊 Your profile', profTitle: it ? 'Il tuo profilo' : 'Your profile',
+      profBtn: it ? '📊 Il tuo profilo' : '📊 Your profile', profBtnShort: it ? '📊 Profilo' : '📊 Profile', profTitle: it ? 'Il tuo profilo' : 'Your profile',
       profSince: it ? `Statistiche dal ${since}, salvate solo su questo dispositivo. Le partite su “Passa il telefono” non contano.` : `Stats since ${since}, kept only on this device. “Pass the phone” games are not counted.`,
       profEmpty: p.games === 0 && p.answers === 0, profEmptyText: it ? 'Gioca una partita: qui compariranno partite, risposte giuste per paese, serie e record.' : 'Play a game: games, right answers by country, streaks and records will show here.',
       profGames: [
@@ -4039,6 +4054,7 @@ class Component extends DCLogic {
       doCreate: () => this.mpCreate(), doJoin: () => this.mpJoin(), doShare: () => this.mpShare(), doCancel: () => this.mpCancel(),
       back: () => { this.mpCancel(); this.setState({ screen: 'home', mpM: null }); },
       wait: false, hasQ: false, gone: false,
+      pick: m.step === 'pick', pickOnline: this.tx('Ognuno sul suo telefono, con un codice da mandare all’amico.', 'Each on their own phone, with a code to send your friend.'), pickLocal: this.tx('Sullo stesso telefono, anche senza internet: vi passate il telefono a ogni turno.', 'On the same phone, even offline: pass it over each turn.'),
       local: m.step === 'local', name2Val: m.name2 || '', doLocal: () => this.hsStart(),
       setName2: e => this.setState({ mpM: { ...this.state.mpM, name2: String(e.target.value).slice(0, 20), err: '' } }),
       localTitle: this.tx('Passa il telefono', 'Pass the phone'),
@@ -4046,6 +4062,7 @@ class Component extends DCLogic {
       localName1: this.tx('Giocatore 1 (comincia)', 'Player 1 (goes first)'), localName2: this.tx('Giocatore 2', 'Player 2'), localGo: this.tx('Inizia la partita', 'Start the game'),
     };
     if (v.local) v.title = v.localTitle;
+    if (v.pick) v.title = this.tx('Gioca con un amico', 'Play with a friend');
     if (!rk || !rk.mp) return v;
     const n = rk.mp.name, live = rk.mpLive, started = COUNTRIES.some(c => rk.G.own[c.id] === 'me') && COUNTRIES.some(c => rk.G.own[c.id] === 'cpu');
     v.wait = rk.phase === 'wait';
@@ -4075,6 +4092,10 @@ class Component extends DCLogic {
     const focus = phase === 'cpu' && rk.cpu && rk.cpu.id ? byId(rk.cpu.id).geo : null;
     const z = ZOOMS[rk.zoom];
     const homes = this.homes();
+    // A territory that has just changed hands flashes once in its new owner's colour (Leonardo, 21 December 2026).
+    const now = Date.now(), prevOwn = this._prevOwn || G.own, flash = this._flash || {};
+    Object.keys(G.own).forEach(id => { if (G.own[id] && prevOwn[id] !== G.own[id]) flash[id] = now + 900; });
+    this._prevOwn = G.own; this._flash = flash;
     const shapes = MAP.shapes.map(s => {
       const c = byGeo(s.k), o = c ? G.own[c.id] : undefined;
       const isT = c && tgt.includes(c.id), isS = rk.sel === s.k, isF = focus === s.k;
@@ -4083,13 +4104,14 @@ class Component extends DCLogic {
       const fill = !c ? '#b8ac8e' : `url(#fp-${s.k})`;
       // Free territories sit under a pale veil; a conquered one lights up, with a glowing border in its owner's colour.
       const own = o === 'me' ? '#2f6bff' : o === 'cpu' ? '#e0302a' : null;
-      const tint = '#efe7d2', top = c && !o ? .55 : 0;
+      // Map colours (Leonardo, 21 December 2026): owned territories in the team colour with the flag faint underneath, free ones faded.
+      const tint = o === 'me' ? '#2f5fd6' : o === 'cpu' ? '#cf3227' : '#e9dfc6', top = !c ? 0 : o ? .72 : .78;
       let stroke = own || '#111111', sw = own ? 1.9 : 1.2, dash = 'none', cls = '';
       if (isT) { sw = 1.8; dash = '3 1.6'; cls = 'rk-target'; }
       if (isF) { stroke = '#b5372a'; sw = 2.2; }
       if (isS) { sw = 2.8; dash = 'none'; cls = ''; }
       const layer = (own ? 1 : 0) + (isT || isF || isS ? 2 : 0);
-      return { hl: c && homes.includes(c.id) ? '#ffd34d' : 'none', k: s.k, d: s.d, fill, tint, top, stroke, sw, dash, cls, glow: own || 'none', gop: own ? .6 : 0, gw: +(sw + 3.2).toFixed(1), layer, on: () => this.rSelect(s.k) };
+      return { hl: c && homes.includes(c.id) ? '#ffd34d' : 'none', k: s.k, d: s.d, fill, tint, top, stroke, sw, dash, cls, glow: own || 'none', gop: own ? .6 : 0, gcls: c && flash[c.id] > now ? 'rk-take' : '', gw: +(sw + 3.2).toFixed(1), layer, on: () => this.rSelect(s.k) };
     });
     shapes.sort((a, b) => a.layer - b.layer);   // owned and highlighted outlines on top
     const small = ['BEL', 'NLD', 'CHE', 'HRV', 'SCT', 'WLS'];
@@ -4100,12 +4122,12 @@ class Component extends DCLogic {
       if (!isSmall || z > 1) labels.push({ x: s.lx, y: s.ly, t: c.id, size: isSmall ? 4.6 : 6.6 });
       if (o && G.troops[c.id] > 0) {
         // One big tank in the owner's colour, with the number of tanks on its badge.
-        const tiny = isSmall && z === 1, sc = tiny ? 1.3 : 2.1, x = +(s.lx - sc * 2).toFixed(2), y = +(s.ly + (tiny ? 3 : 10)).toFixed(2);
-        tanks.push({ x, y, s: sc, n: String(G.troops[c.id]), fill: o === 'me' ? 'url(#rk-pawn-me)' : 'url(#rk-pawn-cpu)' });
+        const tiny = isSmall && z === 1, sc = tiny ? 1.25 : 1.9, x = +(s.lx - sc * 0.8).toFixed(2), y = +(s.ly + (tiny ? 4 : 9)).toFixed(2);
+        tanks.push({ x, y, s: sc, n: String(G.troops[c.id]), fill: o === 'me' ? 'url(#rk-pawn-me)' : 'url(#rk-pawn-cpu)', ring: o === 'me' ? '#132f7a' : '#6e1810' });
         // The tank count sits on its own badge, drawn outside the tank's scaled group so it renders reliably.
-        const r = tiny ? 3.6 : 5, fs = tiny ? 4.8 : 6.6, cx = +(x + sc * 5 + r * 0.7).toFixed(2), cy = +(y - sc * 2).toFixed(2);
+        const r = 0, fs = 0, cx = +(x + sc * 4.3).toFixed(2), cy = +(y - sc * 0.2).toFixed(2);
         // Digits are drawn shapes (<use> of #rk-d0..9), so they show even where SVG text does not.
-        const t = String(Math.min(99, G.troops[c.id])), gh = +(r * 1.25).toFixed(2), gw = +(gh * 0.6).toFixed(2), step = gw * 0.82, left = cx - (step * (t.length - 1) + gw) / 2;
+        const t = String(Math.min(99, G.troops[c.id])), gh = +(sc * 3.4).toFixed(2), gw = +(gh * 0.6).toFixed(2), step = gw * 0.82, left = cx - (step * (t.length - 1) + gw) / 2;
         troopTags.push({ t, cx, cy, r, gw, gh, gy: +(cy - gh / 2).toFixed(2), d1: `#rk-d${t[0]}`, x1: +left.toFixed(2), d2: t.length > 1 ? `#rk-d${t[1]}` : '#rk-dx', x2: +(left + step).toFixed(2) });
       }
     });
@@ -4276,7 +4298,7 @@ class Component extends DCLogic {
       cpuAns: cpuHasQ ? `${qLang(cp.q, this.lang()).o[cp.ans]} ${cp.ok ? '✓' : '✕'}` : '',
       cpuAnsColor: cpuHasQ && cp.ok ? '#8a2215' : '#1d3f99',
       rCpuBtn: rk.cpu && rk.cpu.threat ? this.tx(`Difendi ${this.mpTerr(rk.cpu.id)}`, `Defend ${byId(rk.cpu.id).name}`) : 'Your turn',
-      rWon: phase === 'over' && w === 'me', rBoom: phase === 'over' && w === 'me' ? BOOM : [], rEndCls: phase === 'over' && w === 'me' ? 'rk-win' : '',
+      rWon: phase === 'over' && w === 'me', rBoom: phase === 'over' && w === 'me' ? BOOM.filter((_, i) => i % 2 === 0) : [], rEndCls: phase === 'over' && w === 'me' ? 'rk-win' : '',
       rEndTitle: rk.mp && rk.mp.local && this.hs ? (w === 'me' || w === 'cpu' ? this.tx(`Vince ${w === 'me' ? this.hs.names[rk.mp.side] : rk.mp.name}!`, `${w === 'me' ? this.hs.names[rk.mp.side] : rk.mp.name} wins!`) : this.tx('Pareggio', 'Honours even')) : w === 'me' ? 'Europe is yours!' : w === 'cpu' ? 'Your rival takes Europe' : 'Honours even',
       rEndColor: w === 'me' ? BLUE : w === 'cpu' ? RIVAL : '#1c1a16',
       rEndSub: rk.mpEnd ? rk.mpEnd : rk.mp && rk.mp.local && this.hs ? this.tx(`${this.hs.names[rk.mp.side]} ${c.me} territori, ${rk.mp.name} ${c.cpu}; deciso al round ${Math.min(G.round, MAX_ROUNDS)}.`, `${this.hs.names[rk.mp.side]} ${c.me} territories, ${rk.mp.name} ${c.cpu}; decided in round ${Math.min(G.round, MAX_ROUNDS)}.`) : `${c.me} territories to ${c.cpu}, ${G.myPts.toLocaleString()} points to ${(G.cpuPts || 0).toLocaleString()}, ${G.round > MAX_ROUNDS ? 'time ran out' : `decided in round ${G.round}`}.`,
@@ -4403,7 +4425,7 @@ class Component extends DCLogic {
       albumTitle: gold ? 'Golden album' : 'Sticker album',
       albumBtnBg: gold ? 'linear-gradient(135deg,#ffe28a,#e3b341)' : 'transparent', albumBtnColor: gold ? '#2a1d12' : '#f3ead2', albumBtnBorder: gold ? '#e3b341' : 'rgba(243,234,210,.5)',
       ceremony: !!this.state.ceremony, ceremonyBoom: this.state.ceremony ? BOOM : [], closeCeremony: () => this.closeCeremony(),
-      albumBtn: `${gold ? '🏆 Golden album' : '🃏 Sticker album'} · `,
+      albumBtn: `${gold ? '🏆 Album' : '🃏 Album'} · `,
       albumCount: `${[...have].filter(n => Object.values(STICKERS).flat().some(s => stickerName(s) === n)).length} / ${all}`,
       albumGroups: COUNTRIES.map(c => {
         const list = STICKERS[c.id] || [];
@@ -4472,6 +4494,9 @@ class Component extends DCLogic {
       ...this.albumVals(),
       ...this.dailyVals(),
       ...this.hsVals(), hsOpen: () => this.hsOpen(), ...this.profVals(),
+      friendOpen: () => { if (!mpAvail()) return this.hsOpen(); clearInterval(this.iv); this.setState({ screen: 'mp', rk: null, mpM: { step: 'pick' } }); },
+      friendBtn: this.tx('Gioca con un amico', 'Play with a friend'), friendSub: mpAvail() ? this.tx('Online o passandovi il telefono', 'Online or passing the phone') : this.tx('Passandovi il telefono, anche offline', 'Passing the phone, even offline'),
+      legendOpen: !!s.legendOpen, legendToggle: () => this.setState({ legendOpen: !this.state.legendOpen }), legendLabel: s.legendOpen ? this.tx('Nascondi la legenda', 'Hide the key') : this.tx('ⓘ Legenda della mappa', 'ⓘ Map key'),
       isRisk: s.screen === 'risk' && !!s.rk,
       coA: !!(s.callout && s.callout.id % 2 === 1), coB: !!(s.callout && s.callout.id % 2 === 0),
       coText: s.callout ? s.callout.text : '', coSub: s.callout ? s.callout.sub : '',
