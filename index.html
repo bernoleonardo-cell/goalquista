@@ -860,7 +860,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <div style="display:flex;flex-direction:column;gap:8px">
         <sc-for list="{{ rOpts }}" as="o" hint-placeholder-count="4">
           <button onClick="{{ o.onPick }}" style="min-height:52px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};opacity:{{ o.opacity }};display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;box-shadow:0 3px 0 rgba(10,30,20,.4);transition:background .2s,border-color .2s,opacity .2s">
-            <span style="width:28px;height:28px;border-radius:50%;background:{{ o.chip }};display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">{{ o.letter }}</span>
+            <span style="width:28px;height:28px;border-radius:50%;background:{{ o.chip }};color:{{ o.chipInk }};display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">{{ o.letter }}</span>
             <span class="rk-otext" style="flex:1;font:500 16px/1.25 Rubik">{{ o.text }}</span>
             <span style="font:700 18px/1 Rubik">{{ o.mark }}</span>
           </button>
@@ -2207,6 +2207,8 @@ function mergeExtra(X) {
   Object.keys(X.SERIEA_SMALL_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.SERIEA_SMALL_Q[t]); });
   // 105 easy questions (level 1) for the seven territories that had the fewest (Leonardo, 21 December 2026).
   Object.keys(X.EASY2_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.EASY2_Q[t]); });
+  // Four new formats, 40 questions each (Leonardo, 24 December 2026): more or fewer, put in order, complete the XI, guess the score.
+  Object.keys(X.FORMATS_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.FORMATS_Q[t]); });
   const IT = X.RQ_IT || {};
   Object.values(RQ).forEach(list => list.forEach(q => { const t = IT[q.text]; if (t && !q.it) q.it = { text: t[0], o: t[1] || q.o, fact: t[2], clues: t[3] || null }; }));
   curateBank();
@@ -2246,7 +2248,7 @@ const eraText = s => String(s || '').replace(NOTE_RE, '').replace(/\b(up to|unti
 // questions can be about any era (Leonardo, 24 November 2026).
 const RESULT_RE = /\b(won|win|winners?|champions?|title|finished (first|second|top)|second behind|runners?-up|beat in the|lost the final|final)\b/i;
 // Generated questions (no id, or a "T-" id) all come from result tables: match scores, how far a team went, top scorers.
-const isResultQ = q => !(q.clues && q.clues.length) && !/^(TR[MH]?|SA)-/.test(String(q.id || '')) && (!q.id || /^T-/.test(String(q.id)) || RESULT_RE.test(q.text || ''));
+const isResultQ = q => !(q.clues && q.clues.length) && !/^(TR[MH]?|SA|PM|OR|XI|RS)-/.test(String(q.id || '')) && (!q.id || /^T-/.test(String(q.id)) || RESULT_RE.test(q.text || ''));
 const qOldOnly = q => { if (!isResultQ(q)) return false; const ys = qYears(eraText(q.text) + ' ' + (q.o ? q.o[q.a] : '')); return ys.length > 0 && Math.max(...ys) < QYEAR_FROM; };
 const namedIn = (name, text) => name && name.length >= 4 && new RegExp('(^|[^\\p{L}])' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u').test(text);
 function curateBank() {
@@ -2261,7 +2263,7 @@ function curateBank() {
     list = list.filter(q => !drop.has(q));
     // A wrong option the question itself names (a club cannot beat itself): swap it for another name of the same kind.
     list.forEach(q => {
-      if (!q.o || q.clues) return;
+      if (!q.o || q.clues || q.fmt) return;
       q.o.forEach((o, i) => {
         if (i === q.a || !namedIn(o, q.text)) return;
         const kind = String(q.id || '').replace(/-\d[\d–-]*$/, '');
@@ -2878,7 +2880,10 @@ function nextQ(G, id, lvl, rand = Math.random, seen = null) {
   const kind = q => q.clues && q.clues.length ? 'who' : isRunnerQ(q) ? 'runner' : String(q.id || '').replace(/-[A-Z]{3}(?=-|$)/g, '').replace(/[-\d–]+$/, '') || 'q';
   const varied = from.filter(x => kind(x.q) !== G.lastKind && (kind(x.q) !== 'runner' || rand() < 0.35));
   const base = varied.length ? varied : from;
-  const pick = cards.length && cards.length < from.length && rand() < 1 / 3 ? cards[Math.floor(rand() * cards.length)] : base[Math.floor(rand() * base.length)];
+  // The four new formats (more or fewer, put in order, complete the XI, guess the score) come up about 1 time in 4.
+  const fmts = from.filter(x => x.q.fmt), fmtsV = fmts.filter(x => kind(x.q) !== G.lastKind);
+  const pick = cards.length && cards.length < from.length && rand() < 1 / 3 ? cards[Math.floor(rand() * cards.length)]
+    : fmtsV.length && fmts.length < from.length && rand() < 0.375 ? fmtsV[Math.floor(rand() * fmtsV.length)] : base[Math.floor(rand() * base.length)];
   return [pick.q, { ...G, used: { ...G.used, [key]: [...used, pick.i] }, lastKind: kind(pick.q) }];
 }
 // Hat-trick: two face-down cards are dealt, one extra turn and one gift of 1–3 tanks, in random order.
@@ -3040,6 +3045,17 @@ const BLUE = '#2c55b8', RED = '#b5372a', INK = '#f6eedb', RIVAL = '#b5372a';
 const FILL = { me: BLUE, cpu: RIVAL, free: '#f6efe0', off: '#c9bea6' };
 const soldiers = n => n + (n === 1 ? ' tank' : ' tanks');
 
+// "Put in order" options: the chip shows the position given by the player's taps. Once answered, it shows the
+// right position, with ✓ where the player had it right and ✕ where not.
+function seqOptsFor(Q, list, answered, onTap) {
+  return Q.o.map((text, i) => {
+    const mine = list.indexOf(i), right = Q.seq.indexOf(i), good = mine === right;
+    let bg = '#f6eedb', border = '#cdb98d', color = '#2a1d12', chip = '#e7d9b6', mark = '', letter = mine >= 0 ? String(mine + 1) : '';
+    if (!answered && mine >= 0) { bg = '#e9dcb8'; border = '#2a1d12'; chip = '#2a1d12'; color = '#2a1d12'; }
+    if (answered) { letter = String(right + 1); mark = good ? '✓' : '✕'; if (good) { bg = BLUE; border = '#f6eedb'; color = INK; chip = 'rgba(246,238,219,.22)'; } else { bg = '#f3c7bd'; border = RED; chip = 'rgba(42,29,18,.1)'; } }
+    return { text, letter, bg, border, color: !answered && mine >= 0 ? '#2a1d12' : color, chip, chipInk: !answered && mine >= 0 ? '#f6eedb' : 'inherit', mark, opacity: 1, onPick: () => onTap(i) };
+  });
+}
 function optsFor(Q, picked, onPick) {
   const answered = picked !== null;
   return Q.o.map((text, i) => {
@@ -3048,7 +3064,7 @@ function optsFor(Q, picked, onPick) {
     if (answered && isA) { bg = BLUE; border = '#f6eedb'; color = INK; chip = 'rgba(246,238,219,.22)'; mark = '✓'; }
     else if (answered && isP) { bg = '#f3c7bd'; border = RED; chip = 'rgba(42,29,18,.1)'; mark = '✕'; }
     else if (answered) opacity = 0.45;
-    return { text, letter: 'ABCD'[i], bg, border, color, chip, mark, opacity, onPick: () => onPick(i) };
+    return { text, letter: 'ABCD'[i], bg, border, color, chip, chipInk: 'inherit', mark, opacity, onPick: () => onPick(i) };
   });
 }
 
@@ -3208,7 +3224,8 @@ class Component extends DCLogic {
   }
   T() { return this.props.timerSeconds ?? 15; }
   // "Who am I?" cards get 20 seconds, so all the clues have time to turn over.
-  qT(q) { return q && q.clues && q.clues.length ? 20 : this.T(); }
+  // Longer questions get more time: "Who am I?" 20 s, putting four items in order +10 s, a line-up to read +5 s.
+  qT(q) { return q && q.clues && q.clues.length ? 20 : q && q.seq ? this.T() + 10 : q && q.fmt === 'XI' ? this.T() + 5 : this.T(); }
   componentDidMount() {
     loadExtra().then(() => this.forceUpdate());
     try { if (window.GQ_WEB) window.matchMedia(WIDE_Q).addEventListener('change', () => { this.mapSeen = null; this.forceUpdate(); }); } catch (e) {}
@@ -3452,10 +3469,20 @@ class Component extends DCLogic {
     const [q, G0] = nextQ(rk.G, id, lvl, Math.random, this.seenQ());
     this.markSeen(q);
     // Il Cucchiaio takes two wrong options off this question, the Hand of God one.
-    const cut = G0.spoon ? 2 : G0.hand ? 1 : 0, hideMark = G0.spoon ? '🥄' : '✋';
+    // A "put in order" question needs all four items: the card stays for the next question.
+    const cut = q.seq ? 0 : G0.spoon ? 2 : G0.hand ? 1 : 0, hideMark = G0.spoon ? '🥄' : '✋';
     const hide = cut ? [0, 1, 2, 3].filter(x => x !== q.a).sort(() => Math.random() - 0.5).slice(0, cut) : [];
-    const G = G0.spoon ? { ...G0, spoon: false } : G0.hand ? { ...G0, hand: false } : G0;
+    const G = !cut ? G0 : G0.spoon ? { ...G0, spoon: false } : G0.hand ? { ...G0, hand: false } : G0;
     this.setState({ rk: { ...rk, G, phase: 'ask', target: id, lvl, q, hide, hideMark, helpUsed: false, preG: null, buyPlace: false, sticker: null, picked: null, out: null, dealt: null, chosen: null, time: this.qT(q) } });
+  }
+  // "Put in order": each tap gives the next position, a second tap takes the item back. With all four placed,
+  // the answer counts as right only if the whole order is right.
+  seqList(rk) { return rk && rk.q && rk.seqPick && rk.seqPick.k === qKey(rk.q) ? rk.seqPick.list : []; }
+  rSeqTap(i) {
+    const rk = this.state.rk; if (!rk || !rk.q || !rk.q.seq || rk.picked !== null) return;
+    const cur = this.seqList(rk), list = cur.includes(i) ? cur.filter(x => x !== i) : [...cur, i];
+    this.setState({ rk: { ...rk, seqPick: { k: qKey(rk.q), list } } });
+    if (list.length === 4) this.rPick(list.every((x, k) => x === rk.q.seq[k]) ? rk.q.a : (rk.q.a + 1) % 4);
   }
   rPick(i) {
     this.seenTip();
@@ -3506,6 +3533,8 @@ class Component extends DCLogic {
   rContinue() {
     this.seenTip();
     if (this.state.rk.G.deal) return;
+    // The taps of a "put in order" question end with it (the same question can come back in a later round).
+    if (this.state.rk.seqPick) this.setState({ rk: { ...this.state.rk, seqPick: null } });
     const rk = this.state.rk, G = rk.G;
     if (rk.kick) {
       // Right: you start with as many tanks as the level. Wrong: no second try, the base is yours with 1 tank (Leonardo, 25 November 2026).
@@ -3536,7 +3565,9 @@ class Component extends DCLogic {
     return !!(rk && rk.phase === 'ask' && rk.picked !== null && !rk.ok && !rk.kick && !rk.defend && rk.preG && !rk.preG.varUsed && rk.preG.myPts >= SHOP.var && !rk.G.deal);
   }
   rVar() {
-    if (!this.canVar()) return; const rk = this.state.rk;
+    if (!this.canVar()) return;
+    if (this.state.rk.seqPick) this.setState({ rk: { ...this.state.rk, seqPick: null } });
+    const rk = this.state.rk;
     const G0 = { ...rk.preG, myPts: rk.preG.myPts - SHOP.var, varUsed: true };
     const [q, G] = nextQ(G0, rk.target, rk.lvl, Math.random, this.seenQ()); this.markSeen(q);
     this.say('neutral', 'VAR check', 'The referee looks again…');
@@ -4110,6 +4141,7 @@ class Component extends DCLogic {
       v.pct = Math.min(100, live.t / this.qT(q) * 100) + '%';
       v.opts = (Q.o || []).map((t2, i) => {
         const right = done && i === q.a, wrong = done && i === live.p && i !== q.a, hid = (live.hide || []).includes(i) && !done;
+        if (q.seq) return { t: done ? `${q.seq.indexOf(i) + 1}. ${t2}` : t2, bg: done ? (live.p === q.a ? '#2f6b47' : '#b5372a') : '#f6eedb', color: done ? '#f6eedb' : '#2a1d12', op: 1 };
         return { t: t2, bg: right ? '#2f6b47' : wrong ? '#b5372a' : '#f6eedb', color: right || wrong ? '#f6eedb' : '#2a1d12', op: hid ? 0.25 : 1 };
       });
     }
@@ -4326,7 +4358,7 @@ class Component extends DCLogic {
       targetChips: tgt.map(id => { const t = byId(id), on = rk.sel === t.geo, n = G.troops[id]; return { label: G.own[id] === 'cpu' ? `${t.name} (${n})` : t.name, pressed: on, bg: on ? '#f3ead2' : 'transparent', color: on ? '#2a1d12' : '#f3ead2', border: '#f3ead2', on: () => this.rSelect(t.geo) }; }),
       cpuHead, cpuHasQ, rCpuMsg: cpuMsg,
       cpuQText: cpuHasQ ? qLang(cp.q, this.lang()).text : '',
-      cpuAns: cpuHasQ ? `${qLang(cp.q, this.lang()).o[cp.ans]} ${cp.ok ? '✓' : '✕'}` : '',
+      cpuAns: cpuHasQ ? (cp.q.seq ? (cp.ok ? this.tx('Ordine giusto ✓', 'Right order ✓') : this.tx('Ordine sbagliato ✕', 'Wrong order ✕')) : `${qLang(cp.q, this.lang()).o[cp.ans]} ${cp.ok ? '✓' : '✕'}`) : '',
       cpuAnsColor: cpuHasQ && cp.ok ? '#8a2215' : '#1d3f99',
       rCpuBtn: rk.cpu && rk.cpu.threat ? this.tx(`Difendi ${this.mpTerr(rk.cpu.id)}`, `Defend ${byId(rk.cpu.id).name}`) : 'Your turn',
       rWon: phase === 'over' && w === 'me', rBoom: phase === 'over' && w === 'me' ? BOOM.filter((_, i) => i % 2 === 0) : [], rEndCls: phase === 'over' && w === 'me' ? 'rk-win' : '',
@@ -4390,17 +4422,19 @@ class Component extends DCLogic {
       })(),
       rTimerOn: rk.picked === null,
       rTime: rk.time, rTimerPct: Math.min(100, rk.time / T * 100) + '%', rTimerColor: timeLow ? '#ff9b7d' : '#f3ead2', rTimerCls: timeLow ? 'rk-low' : '',
-      rOpts: rk.q ? optsFor(qLang(rk.q, this.lang()), rk.picked, i => this.rPick(i)).map((o, i) => (rk.hide || []).includes(i) && rk.picked === null ? { ...o, opacity: 0.15, mark: rk.hideMark || '🥄', onPick: () => {} } : o) : [],
+      rOpts: rk.q && rk.q.seq ? seqOptsFor(qLang(rk.q, this.lang()), this.seqList(rk), rk.picked !== null, i => this.rSeqTap(i))
+        : rk.q ? optsFor(qLang(rk.q, this.lang()), rk.picked, i => this.rPick(i)).map((o, i) => (rk.hide || []).includes(i) && rk.picked === null ? { ...o, opacity: 0.15, mark: rk.hideMark || '🥄', onPick: () => {} } : o) : [],
       rAnswered: rk.picked !== null,
       rGotCard: !!(rk.out && rk.out.card),
       rMustPick: !!G.deal, rCanContinue: !G.deal,
       rShowShop: phase === 'ask' && rk.picked === null && !rk.kick,
       shop: [['time', '⏱ +5 s'], ['half', '½ 50:50']].map(([id, label]) => {
         const used = !!(G.helps || {})[id];
-        const ok = phase === 'ask' && rk.picked === null && !rk.kick && !rk.helpUsed && !used && G.myPts >= SHOP[id] && (id !== 'half' || [0, 1, 2, 3].filter(x => rk.q && x !== rk.q.a && !(rk.hide || []).includes(x)).length >= 3);
+        const noHalf = id === 'half' && rk.q && rk.q.seq;
+        const ok = phase === 'ask' && rk.picked === null && !rk.kick && !rk.helpUsed && !used && !noHalf && G.myPts >= SHOP[id] && (id !== 'half' || [0, 1, 2, 3].filter(x => rk.q && x !== rk.q.a && !(rk.hide || []).includes(x)).length >= 3);
         const price = this.tx(itN(SHOP[id].toLocaleString('en')) + ' pt', SHOP[id].toLocaleString('en') + ' pts');
         // Affordable helps glow so nobody misses them; used or too expensive ones stay visible, dimmed, with the reason.
-        return { id, cost: SHOP[id], ok, label, sub: used ? this.tx('già usato', 'already used') : ok ? price : this.tx(`${price} · ti mancano ${itN(Math.max(0, SHOP[id] - G.myPts).toLocaleString('en'))}`, `${price} · ${Math.max(0, SHOP[id] - G.myPts).toLocaleString('en')} to go`),
+        return { id, cost: SHOP[id], ok, label, sub: used ? this.tx('già usato', 'already used') : noHalf ? this.tx('non per le domande da ordinare', 'not for putting in order') : ok ? price : this.tx(`${price} · ti mancano ${itN(Math.max(0, SHOP[id] - G.myPts).toLocaleString('en'))}`, `${price} · ${Math.max(0, SHOP[id] - G.myPts).toLocaleString('en')} to go`),
           op: ok ? 1 : 0.5, cls: ok ? 'rk-help rk-help-on' : 'rk-help', bg: ok ? '#e3b341' : 'rgba(227,179,65,.12)', color: ok ? '#2a1d12' : '#f3ead2', buy: () => this.buyHelp(id) };
       }),
       shopTitle: this.tx('Aiuti · uno per tipo a partita', 'Helps · one of each per game'),
