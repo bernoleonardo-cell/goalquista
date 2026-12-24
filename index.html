@@ -95,6 +95,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 .rk-co{animation:rk-co 1.8s cubic-bezier(.2,.9,.25,1) both}
 @keyframes rk-take{0%{opacity:0;stroke-width:1}25%{opacity:1;stroke-width:14}100%{opacity:.6}}
 .rk-take{animation:rk-take .9s ease-out both}
+.rk-continue{scroll-margin-bottom:18px;scroll-margin-top:18px}
 @keyframes rk-stkpop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .rk-stkcard{animation:rk-stkpop .25s ease both}.rk-stkturn{transition:transform .6s cubic-bezier(.3,.7,.3,1)}.rk-stkface{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .rk-stk-on{cursor:pointer!important}.rk-stk-on:active{transform:scale(.96)}
@@ -980,7 +981,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
             </button>
           </sc-if>
           <sc-if value="{{ rCanContinue }}" hint-placeholder-val="{{ true }}">
-            <button class="rk-btn" onClick="{{ rContinue }}" style="height:54px">{{ t.continue }}</button>
+            <button class="rk-btn rk-continue" onClick="{{ rContinue }}" style="height:54px">{{ t.continue }}</button>
           </sc-if>
         </div>
       </sc-if>
@@ -4017,7 +4018,30 @@ class Component extends DCLogic {
     this.mpLiveSent = s;
     try { this.mpRef('live').set(L).catch(() => {}); } catch (e) {}
   }
-  componentDidUpdate() { if (this.state.rk && this.state.rk.mp) this.mpLiveTick(); else this.saveGame(); }
+  componentDidUpdate() { if (this.state.rk && this.state.rk.mp) this.mpLiveTick(); else this.saveGame(); this.showContinue(); }
+  // After an answer, the "Continue" button can sit below the edge of the screen (on the site, under the page footer
+  // fold): scroll just enough to bring it into view, once per answer (Leonardo, 24 December 2026).
+  showContinue() {
+    const rk = this.state.rk, key = rk && rk.phase === 'ask' && rk.picked !== null ? `${qKey(rk.q)}|${rk.target}|${rk.G && rk.G.round}|${rk.picked}` : '';
+    if (!key) { this._contKey = ''; return; }
+    if (key === this._contKey) return;
+    this._contKey = key;
+    clearTimeout(this.contT);
+    this.contT = setTimeout(() => {
+      try {
+        const el = document.querySelector('.rk-continue'); if (!el) return;
+        const r = el.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+        let hidden = r.bottom > vh - 8 || r.top < 0;
+        for (let p = el.parentElement; p && !hidden; p = p.parentElement) {
+          const cs = getComputedStyle(p);
+          if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight) { const pr = p.getBoundingClientRect(); hidden = r.bottom > pr.bottom - 4 || r.top < pr.top; }
+        }
+        if (!hidden) return;
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
+      } catch (e) {}
+    }, 450);
+  }
   mpKickOff(id, G, lvl = this.state.rk.lvl || START_TROOPS) {
     this.sfx('whistle');
     const rk = this.state.rk;
