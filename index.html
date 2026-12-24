@@ -96,6 +96,9 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 @keyframes rk-take{0%{opacity:0;stroke-width:1}25%{opacity:1;stroke-width:14}100%{opacity:.6}}
 .rk-take{animation:rk-take .9s ease-out both}
 .rk-continue{scroll-margin-bottom:18px;scroll-margin-top:18px}
+@keyframes rk-homeglow{0%,100%{box-shadow:0 0 0 3px #e3b341,0 0 14px 2px rgba(255,211,77,.45)}50%{box-shadow:0 0 0 3px #ffd75e,0 0 26px 6px rgba(255,211,77,.75)}}
+.rk-homepage{background:linear-gradient(160deg,#fff6d6,#f3dc8e)!important;box-shadow:0 0 0 3px #e3b341,0 0 14px 2px rgba(255,211,77,.45)!important;animation:rk-homeglow 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rk-homepage{animation:none}}
 @keyframes rk-stkpop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .rk-stkcard{animation:rk-stkpop .25s ease both}.rk-stkturn{transition:transform .6s cubic-bezier(.3,.7,.3,1)}.rk-stkface{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .rk-stk-on{cursor:pointer!important}.rk-stk-on:active{transform:scale(.96)}
@@ -332,14 +335,23 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   </sc-if>
   <span style="font-size:14px;line-height:1.45;color:#cfe0cc">{{ albumCount }} {{ t.albumText }}</span>
   <sc-for list="{{ albumGroups }}" as="g" hint-placeholder-count="21">
-    <div class="rk-card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;color:#2a1d12">
+    <div class="rk-card {{ g.cls }}" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;color:#2a1d12;position:relative">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span style="display:flex;align-items:center;gap:8px;min-width:0">
           <span aria-hidden="true" style="display:flex;gap:3px;flex-shrink:0"><sc-for list="{{ g.flags }}" as="f" hint-placeholder-count="1"><svg viewBox="0 0 30 20" width="24" height="16" style="display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(42,29,18,.35)"><use href="{{ f.href }}" width="30" height="20"></use></svg></sc-for></span>
           <span style="font:400 17px/1.1 'Alfa Slab One',serif">{{ g.name }}</span>
         </span>
-        <span style="font:600 12px/1 Rubik;color:#6b5a3e;white-space:nowrap">{{ g.home }} {{ g.got }}</span>
+        <span style="font:600 12px/1 Rubik;color:#6b5a3e;white-space:nowrap">{{ g.got }}</span>
       </div>
+      <sc-if value="{{ g.done }}" hint-placeholder-val="{{ false }}">
+        <div class="rk-homeband" style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:linear-gradient(135deg,#2a1d12,#4a3418);color:#fbf3df">
+          <span aria-hidden="true" style="font-size:26px;line-height:1">🏟</span>
+          <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font:400 15px/1.1 'Alfa Slab One',serif;color:#ffd75e">{{ g.homeHead }}</span>
+            <span style="font:500 12.5px/1.35 Rubik">{{ g.homeText }}</span>
+          </span>
+        </div>
+      </sc-if>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:7px">
         <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="6">
           <button onClick="{{ it.tap }}" disabled="{{ it.dis }}" aria-label="{{ it.tapLabel }}" class="{{ it.cls }} {{ it.tapCls }}" style="position:relative;aspect-ratio:3/4.3;border-radius:8px;background:{{ it.bg }};border:2px {{ it.bstyle }} {{ it.border }};box-shadow:0 2px 0 rgba(42,29,18,.25);overflow:hidden;display:flex;flex-direction:column;padding:0;margin:0;width:100%;font:inherit;color:inherit;text-align:center;cursor:default">
@@ -4603,7 +4615,11 @@ class Component extends DCLogic {
       albumGroups: COUNTRIES.map(c => {
         const list = STICKERS[c.id] || [];
         return {
-          name: c.name, got: `${list.filter(s => have.has(stickerName(s))).length}/${list.length}`, home: list.length && list.every(s => have.has(stickerName(s))) ? '🏟 Home stadium' : '',
+          name: c.name, got: `${list.filter(s => have.has(stickerName(s))).length}/${list.length}`,
+          // A complete page is a home stadium: the card turns gold and says what that gives you (+1 tank each time you take it).
+          ...(() => { const done = !!(list.length && list.every(s => have.has(stickerName(s)))), tn = this.lang() === 'it' ? (TERR_IT[c.name] || c.name) : c.name;
+            return { done, cls: done ? 'rk-homepage' : '', homeHead: this.tx('Pagina completa · stadio di casa', 'Page complete · home stadium'),
+              homeText: this.tx(`Ogni volta che conquisti ${tn} ricevi 1 carro in più.`, `Every time you take ${tn} you get 1 extra tank.`) }; })(),
           flags: [...new Set(list.map(x => stickerFlag(c.id, stickerName(x))))].map(href => ({ href })),
           items: list.map(s => {
             const n = stickerName(s), on = have.has(n) || (gold && s[0] === '*'), rare = s[0] === '*', shine = gold && rare;
