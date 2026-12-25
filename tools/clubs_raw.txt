@@ -1,0 +1,110 @@
+# Full senior club careers from Wikipedia infoboxes (WebFetch, 25/12/2026)
+SUI|Stephan Lichtsteiner|Grasshopper; Lille; Lazio; Juventus; Arsenal; Augsburg
+SUI|Valon Behrami|Lugano; Genoa; Hellas Verona; Lazio; West Ham United; Fiorentina; Napoli; Hamburger SV; Watford; Udinese; Sion; Genoa; Brescia
+SUI|Gökhan Inler|Aarau; Zürich; Udinese; Napoli; Leicester City; Beşiktaş; İstanbul Başakşehir; Adana Demirspor; Beşiktaş
+SUI|Blerim Džemaili|Zürich; Bolton Wanderers; Torino; Parma; Napoli; Galatasaray; Genoa; Bologna; Montreal Impact; Shenzhen; Zürich
+SUI|Remo Freuler|Winterthur; Grasshopper; Winterthur; Luzern; Atalanta; Nottingham Forest; Bologna; Olympiacos
+SUI|Xherdan Shaqiri|Basel; Bayern Munich; Inter; Stoke City; Liverpool; Lyon; Chicago Fire; Basel
+SUI|Ciriaco Sforza|Aarau; Grasshopper; Kaiserslautern; Bayern Munich; Inter; Kaiserslautern; Bayern Munich; Kaiserslautern
+AUT|Herbert Prohaska|Austria Wien; Inter; Roma; Austria Wien
+AUT|Toni Polster|Austria Wien; Torino; Sevilla; Logroñés; Rayo Vallecano; Köln; Borussia Mönchengladbach; Austria Salzburg
+AUT|Marko Arnautović|Twente; Inter; Werder Bremen; Stoke City; West Ham United; Shanghai SIPG; Bologna; Inter; Red Star Belgrade
+AUT|David Alaba|Austria Wien; Bayern Munich; Hoffenheim; Real Madrid; Udinese
+AUT|Stefan Posch|Admira Wacker; Hoffenheim; Bologna; Atalanta; Como; Mainz 05
+AUT|Andreas Herzog|Rapid Wien; First Vienna; Werder Bremen; Bayern Munich; Werder Bremen; Rapid Wien; LA Galaxy
+AUT|Hans Krankl|Rapid Wien; Wiener AC; Barcelona; First Vienna; Rapid Wien; Wiener Sport-Club; Kremser SC; Austria Salzburg
+AUT|Marcel Sabitzer|Admira Wacker; Rapid Wien; RB Leipzig; Red Bull Salzburg; Bayern Munich; Manchester United; Borussia Dortmund
+SCO|Denis Law|Huddersfield Town; Manchester City; Torino; Manchester United; Manchester City
+SCO|Joe Jordan|Morton; Leeds United; Manchester United; Milan; Hellas Verona; Southampton; Bristol City
+SCO|Graeme Souness|Tottenham Hotspur; Montreal Olympique; Middlesbrough; West Adelaide; Liverpool; Sampdoria; Rangers
+SCO|Scott McTominay|Manchester United; Napoli
+SCO|Billy Gilmour|Chelsea; Norwich City; Brighton & Hove Albion; Napoli
+SCO|Che Adams|Oadby Town; Ilkeston; Sheffield United; Birmingham City; Southampton; Torino
+SCO|Kenny Dalglish|Celtic; Liverpool
+SCO|Lewis Ferguson|Hamilton Academical; Aberdeen; Bologna
+SCO|Aaron Hickey|Heart of Midlothian; Bologna; Brentford
+WAL|John Charles|Leeds United; Juventus; Leeds United; Roma; Cardiff City; Hereford United; Merthyr Tydfil
+WAL|Ian Rush|Chester; Liverpool; Juventus; Liverpool; Leeds United; Newcastle United; Sheffield United; Wrexham; Sydney Olympic
+WAL|Aaron Ramsey|Cardiff City; Arsenal; Nottingham Forest; Cardiff City; Juventus; Rangers; Nice; Cardiff City; Pumas UNAM
+WAL|Gareth Bale|Southampton; Tottenham Hotspur; Real Madrid; Tottenham Hotspur; Los Angeles FC
+WAL|Ethan Ampadu|Exeter City; Chelsea; RB Leipzig; Sheffield United; Venezia; Spezia; Leeds United
+WAL|Mark Hughes|Manchester United; Barcelona; Bayern Munich; Manchester United; Chelsea; Southampton; Everton; Blackburn Rovers
+IRL|Liam Brady|Arsenal; Juventus; Sampdoria; Inter; Ascoli; West Ham United
+IRL|Robbie Keane|Wolverhampton Wanderers; Coventry City; Inter; Leeds United; Tottenham Hotspur; Liverpool; Tottenham Hotspur; Celtic; West Ham United; LA Galaxy; Aston Villa; ATK
+IRL|Roy Keane|Cobh Ramblers; Nottingham Forest; Manchester United; Celtic
+IRL|Damien Duff|Blackburn Rovers; Chelsea; Newcastle United; Fulham; Melbourne City; Shamrock Rovers
+IRL|George Best|Manchester United; Jewish Guild; Dunstable Town; Stockport County; Cork Celtic; Los Angeles Aztecs; Fulham; Los Angeles Aztecs; Fort Lauderdale Strikers; Hibernian; San Jose Earthquakes; Sea Bee; Hong Kong Rangers; Bournemouth; Brisbane Lions; Tobermore United
+IRL|Shay Given|Blackburn Rovers; Swindon Town; Sunderland; Newcastle United; Manchester City; Aston Villa; Middlesbrough; Stoke City
+IRL|Paul McGrath|St Patrick's Athletic; Manchester United; Aston Villa; Derby County; Sheffield United
+IRL|Denis Irwin|Leeds United; Oldham Athletic; Manchester United; Wolverhampton Wanderers
+BEL|Enzo Scifo|Anderlecht; Inter; Bordeaux; Auxerre; Torino; Monaco; Anderlecht; Charleroi
+BEL|Romelu Lukaku|Anderlecht; Chelsea; West Bromwich Albion; Everton; Manchester United; Inter; Chelsea; Inter; Roma; Napoli; Fenerbahçe
+BEL|Dries Mertens|Gent; Eendracht Aalst; AGOVV; Utrecht; PSV Eindhoven; Napoli; Galatasaray
+BEL|Radja Nainggolan|Piacenza; Cagliari; Roma; Inter; Cagliari; Antwerp; SPAL; Bhayangkara; Lokeren; Patro Eisden
+BEL|Charles De Ketelaere|Club Brugge; Milan; Atalanta
+BEL|Alexis Saelemaekers|Anderlecht; Milan; Bologna; Roma
+BEL|Divock Origi|Lille; Liverpool; Lille; Wolfsburg; Milan; Nottingham Forest
+BEL|Timothy Castagne|Genk; Atalanta; Leicester City; Fulham
+POL|Zbigniew Boniek|Zawisza Bydgoszcz; Widzew Łódź; Juventus; Roma
+POL|Piotr Zieliński|Udinese; Empoli; Napoli; Inter
+POL|Wojciech Szczęsny|Arsenal; Brentford; Roma; Juventus; Barcelona
+POL|Arkadiusz Milik|Rozwój Katowice; Górnik Zabrze; Bayer Leverkusen; Augsburg; Ajax; Napoli; Marseille; Juventus
+POL|Kamil Glik|Silesia Lubomia; Horadada; Real Madrid C; Piast Gliwice; Palermo; Bari; Torino; Monaco; Benevento; Cracovia
+POL|Krzysztof Piątek|Lechia Dzierżoniów; Zagłębie Lubin; Cracovia; Genoa; Milan; Hertha BSC; Fiorentina; Salernitana; İstanbul Başakşehir; Al-Duhail
+POL|Łukasz Skorupski|Górnik Zabrze; Ruch Radzionków; Roma; Empoli; Bologna
+POL|Robert Lewandowski|Delta Warsaw; Legia Warsaw; Znicz Pruszków; Lech Poznań; Borussia Dortmund; Bayern Munich; Barcelona; Chicago Fire
+CEU|Pavel Nedvěd|Škoda Plzeň; Dukla Prague; Sparta Prague; Košice; Lazio; Juventus
+CEU|Karel Poborský|České Budějovice; Viktoria Žižkov; Slavia Prague; Manchester United; Benfica; Lazio; Sparta Prague; České Budějovice
+CEU|Marek Hamšík|Slovan Bratislava; Brescia; Napoli; Dalian Professional; IFK Göteborg; Trabzonspor
+CEU|Milan Škriniar|Žilina; ViOn Zlaté Moravce; Sampdoria; Inter; Paris Saint-Germain; Fenerbahçe
+CEU|Samir Handanović|Domžale; Zagorje; Udinese; Treviso; Lazio; Rimini; Inter
+CEU|Josip Iličić|Bonifika; Interblock; Maribor; Palermo; Fiorentina; Atalanta; Maribor; Koper
+CEU|Patrik Schick|Sparta Prague; Bohemians 1905; Sampdoria; Roma; RB Leipzig; Bayer Leverkusen
+CEU|Marek Jankulovski|Baník Ostrava; Napoli; Udinese; Milan; Baník Ostrava
+BAL|Siniša Mihajlović|Borovo; Vojvodina; Red Star Belgrade; Roma; Sampdoria; Lazio; Inter
+BAL|Dejan Stanković|Red Star Belgrade; Lazio; Inter
+BAL|Edin Džeko|Željezničar; Teplice; Ústí nad Labem; Wolfsburg; Manchester City; Roma; Inter; Fenerbahçe; Fiorentina; Schalke 04
+BAL|Miralem Pjanić|Metz; Lyon; Roma; Juventus; Barcelona; Beşiktaş; Sharjah; CSKA Moscow
+BAL|Dušan Vlahović|Partizan; Fiorentina; Juventus; Beşiktaş
+BAL|Sergej Milinković-Savić|Vojvodina; Genk; Lazio; Al Hilal
+BAL|Stevan Jovetić|Partizan; Fiorentina; Manchester City; Inter; Sevilla; Monaco; Hertha BSC; Olympiacos; Omonia
+BAL|Goran Pandev|Belasica; Inter; Spezia; Ancona; Lazio; Inter; Napoli; Galatasaray; Genoa; Parma
+GRE|Giorgos Karagounis|Panathinaikos; Apollon Smyrnis; Inter; Benfica; Panathinaikos; Fulham
+GRE|Theodoros Zagorakis|Kavala; PAOK; Leicester City; AEK Athens; Bologna; PAOK
+GRE|Kostas Manolas|Thrasyvoulos; AEK Athens; Olympiacos; Roma; Napoli; Olympiacos; Sharjah; Salernitana; Pannaxiakos
+GRE|Sokratis Papastathopoulos|AEK Athens; Niki Volos; Genoa; Milan; Genoa; Werder Bremen; Borussia Dortmund; Arsenal; Olympiacos; Real Betis
+GRE|Vasilis Torosidis|Skoda Xanthi; Olympiacos; Roma; Bologna; Olympiacos
+GRE|Kostas Tsimikas|Olympiacos; Esbjerg; Willem II; Liverpool; Roma
+GRE|Angelos Charisteas|Aris; Athinaikos; Werder Bremen; Ajax; Feyenoord; Nürnberg; Bayer Leverkusen; Arles-Avignon; Schalke 04; Panetolikos; Al-Nassr
+GRE|Panagiotis Kone|AEK Athens; Iraklis; Brescia; Bologna; Udinese; Fiorentina; Granada; AEK Athens; Western United
+TUR|Hakan Şükür|Sakaryaspor; Bursaspor; Galatasaray; Torino; Galatasaray; Inter; Parma; Blackburn Rovers; Galatasaray
+TUR|Emre Belözoğlu|Galatasaray; Inter; Newcastle United; Fenerbahçe; Atlético Madrid; Fenerbahçe; İstanbul Başakşehir; Fenerbahçe
+TUR|Hakan Çalhanoğlu|Karlsruher SC; Hamburger SV; Bayer Leverkusen; Milan; Inter
+TUR|Merih Demiral|Alcanenense; Sporting CP; Alanyaspor; Sassuolo; Juventus; Atalanta; Al-Ahli
+TUR|Kenan Yıldız|Juventus
+TUR|Zeki Çelik|Bursaspor; Karacabeyspor; İstanbulspor; Lille; Roma; Juventus
+TUR|Okan Buruk|Galatasaray; Inter; Beşiktaş; Galatasaray; İstanbul Başakşehir
+TUR|Arda Turan|Galatasaray; Manisaspor; Atlético Madrid; Barcelona; İstanbul Başakşehir; Galatasaray
+CRO|Zvonimir Boban|Dinamo Zagreb; Milan; Bari; Celta Vigo
+CRO|Mario Mandžukić|Marsonia; NK Zagreb; Dinamo Zagreb; Wolfsburg; Bayern Munich; Atlético Madrid; Juventus; Al-Duhail; Milan
+CRO|Ivan Perišić|Sochaux; Roeselare; Club Brugge; Borussia Dortmund; Wolfsburg; Inter; Bayern Munich; Tottenham Hotspur; Hajduk Split; PSV Eindhoven
+CRO|Marcelo Brozović|Hrvatski Dragovoljac; Lokomotiva Zagreb; Dinamo Zagreb; Inter; Al-Nassr; Al-Sadd
+CRO|Alen Bokšić|Hajduk Split; Cannes; Marseille; Lazio; Juventus; Lazio; Middlesbrough
+CRO|Mateo Kovačić|Dinamo Zagreb; Inter; Real Madrid; Chelsea; Manchester City
+CRO|Robert Jarni|Hajduk Split; Bari; Torino; Juventus; Real Betis; Coventry City; Real Madrid; Las Palmas; Panathinaikos
+CRO|Luka Modrić|Dinamo Zagreb; Zrinjski Mostar; Inter Zaprešić; Tottenham Hotspur; Real Madrid; Milan
+REU|Andriy Shevchenko|Dynamo Kyiv; Milan; Chelsea; Milan; Dynamo Kyiv
+REU|Gheorghe Hagi|FC Constanța; Sportul Studențesc; Steaua București; Real Madrid; Brescia; Barcelona; Galatasaray
+REU|Adrian Mutu|Argeș Pitești; Dinamo București; Inter; Hellas Verona; Parma; Chelsea; Livorno; Juventus; Fiorentina; Cesena; Ajaccio; Petrolul Ploiești; Pune City; ASA Târgu Mureș
+REU|Cristian Chivu|CSM Reșița; Universitatea Craiova; Ajax; Roma; Inter
+REU|Florin Răducioiu|Dinamo București; Bari; Hellas Verona; Brescia; Milan; Espanyol; West Ham United; Stuttgart; Brescia; Dinamo București; Monaco; Créteil
+REU|Ruslan Malinovskyi|Shakhtar Donetsk; Sevastopol; Zorya Luhansk; Genk; Atalanta; Marseille; Genoa; Trabzonspor
+REU|Oleksandr Zavarov|Zorya Luhansk; SKA Rostov; Zorya Luhansk; Dynamo Kyiv; Juventus; Nancy; Saint-Dizier
+SCA|Zlatan Ibrahimović|Malmö FF; Ajax; Juventus; Inter; Barcelona; Milan; Paris Saint-Germain; Manchester United; LA Galaxy; Milan
+SCA|Michael Laudrup|KB; Brøndby; Lazio; Juventus; Barcelona; Real Madrid; Vissel Kobe; Ajax
+SCA|Brian Laudrup|Brøndby; Bayer Uerdingen; Bayern Munich; Fiorentina; Milan; Rangers; Chelsea; Copenhagen; Ajax
+SCA|Simon Kjær|Midtjylland; Palermo; Wolfsburg; Roma; Lille; Fenerbahçe; Sevilla; Atalanta; Milan
+SCA|Dejan Kulusevski|Atalanta; Parma; Juventus; Parma; Tottenham Hotspur
+SCA|Rasmus Højlund|Copenhagen; Sturm Graz; Atalanta; Manchester United; Napoli
+SCA|Tomas Brolin|Näsvikens IK; GIF Sundsvall; IFK Norrköping; Parma; Leeds United; Zürich; Parma; Crystal Palace; Hudiksvalls ABK
+SCA|Glenn Strömberg|IFK Göteborg; Benfica; Atalanta

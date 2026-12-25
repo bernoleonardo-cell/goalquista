@@ -2260,6 +2260,8 @@ function mergeExtra(X) {
   Object.keys(X.EASY2_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.EASY2_Q[t]); });
   // Four new formats, 40 questions each (Leonardo, 24 December 2026): more or fewer, put in order, complete the XI, guess the score.
   Object.keys(X.FORMATS_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.FORMATS_Q[t]); });
+  // Where famous players of the 14 smaller territories played, and where they never did: 25 per territory.
+  Object.keys(X.PLAYERS_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.PLAYERS_Q[t]); });
   const IT = X.RQ_IT || {};
   Object.values(RQ).forEach(list => list.forEach(q => { const t = IT[q.text]; if (t && !q.it) q.it = { text: t[0], o: t[1] || q.o, fact: t[2], clues: t[3] || null }; }));
   curateBank();
@@ -2272,6 +2274,10 @@ const QYEAR_FROM = 2000;
 const qYears = s => (String(s || '').match(/\b(18\d\d|19\d\d|20[0-4]\d)\b/g) || []).map(Number);
 const RUNNER_RE = /\b(runners?-up|finished second|second behind|second place|lost the final|losing finalist|beaten finalist)\b|^Who did .+ beat in the .+ final\?$/i;
 const isRunnerQ = q => RUNNER_RE.test(q.text || '');
+// In the 14 smaller territories, questions about how far a team went or who knocked it out are kept rare too,
+// like "who came second" questions (Leonardo, 25 December 2026): players come first there.
+const SMALL_T = new Set(['SUI', 'AUT', 'SCO', 'WAL', 'IRL', 'BEL', 'POL', 'CEU', 'BAL', 'GRE', 'TUR', 'CRO', 'REU', 'SCA']);
+const PLACE_RE = /\b(how far did|best (world cup |european championship )?(finish|result)|where did .+ finish|finished (second|third|fourth)|semi-final|quarter-final|third-place|round of (16|32)|knocked .+ out|who beat|who did .+ (play|beat) in the)\b/i;
 const NOTE_RE = /\s*\((?:RSSSF[^()]*|fino al [^()]*|last match included:[^()]*|as of [^()]*|a \w+ \d{4}|page updated:[^()]*|pagina aggiornata[^()]*|aggiornat[^()]*)\)/g;
 // Accents typed as apostrophes in the bank ("citta'", "segno'"): fixed word by word, so closing quotes stay as they are.
 const ACCENT_FIX = { Entro: 'Entrò', Jose: 'José', Kaka: 'Kaká', Lascio: 'Lasciò', Mbappe: 'Mbappé', Nicolo: 'Nicolò', Segno: 'Segnò', ando: 'andò', annuncio: 'annunciò',
@@ -2299,7 +2305,7 @@ const eraText = s => String(s || '').replace(NOTE_RE, '').replace(/\b(up to|unti
 // questions can be about any era (Leonardo, 24 November 2026).
 const RESULT_RE = /\b(won|win|winners?|champions?|title|finished (first|second|top)|second behind|runners?-up|beat in the|lost the final|final)\b/i;
 // Generated questions (no id, or a "T-" id) all come from result tables: match scores, how far a team went, top scorers.
-const isResultQ = q => !(q.clues && q.clues.length) && !/^(TR[MH]?|SA|PM|OR|XI|RS)-/.test(String(q.id || '')) && (!q.id || /^T-/.test(String(q.id)) || RESULT_RE.test(q.text || ''));
+const isResultQ = q => !(q.clues && q.clues.length) && !/^(TR[MH]?|SA|PM|OR|XI|RS|PL)-/.test(String(q.id || '')) && (!q.id || /^T-/.test(String(q.id)) || RESULT_RE.test(q.text || ''));
 const qOldOnly = q => { if (!isResultQ(q)) return false; const ys = qYears(eraText(q.text) + ' ' + (q.o ? q.o[q.a] : '')); return ys.length > 0 && Math.max(...ys) < QYEAR_FROM; };
 const namedIn = (name, text) => name && name.length >= 4 && new RegExp('(^|[^\\p{L}])' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u').test(text);
 function curateBank() {
@@ -2956,7 +2962,7 @@ function nextQ(G, id, lvl, rand = Math.random, seen = null) {
   // "Who am I?" cards are few among thousands of questions: when one is available, it comes up 1 time in 3.
   const cards = from.filter(x => x.q.clues && x.q.clues.length);
   // Variety: avoid two questions of the same kind in a row, and keep "who came second" questions rare.
-  const kind = q => q.clues && q.clues.length ? 'who' : isRunnerQ(q) ? 'runner' : String(q.id || '').replace(/-[A-Z]{3}(?=-|$)/g, '').replace(/[-\d–]+$/, '') || 'q';
+  const kind = q => q.clues && q.clues.length ? 'who' : isRunnerQ(q) || (SMALL_T.has(id) && !q.fmt && PLACE_RE.test(q.text || '')) ? 'runner' : String(q.id || '').replace(/-[A-Z]{3}(?=-|$)/g, '').replace(/[-\d–]+$/, '') || 'q';
   const varied = from.filter(x => kind(x.q) !== G.lastKind && (kind(x.q) !== 'runner' || rand() < 0.35));
   const base = varied.length ? varied : from;
   // The four new formats (more or fewer, put in order, complete the XI, guess the score) come up about 1 time in 4.
