@@ -933,7 +933,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         </div>
       </sc-if>
       <sc-if value="{{ rNotWho }}" hint-placeholder-val="{{ true }}">
-      <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12">
+      <div class="rk-card rk-qcard" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12">
         <span class="rk-qtext" style="font:400 23px/1.18 'Saira Stencil One',sans-serif;text-wrap:pretty">{{ rQ.text }}</span>
         <sc-if value="{{ rIsXI }}" hint-placeholder-val="{{ false }}">
           <div class="rk-xi" role="img" aria-label="{{ rQ.text }}">
@@ -953,7 +953,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </div>
       </sc-if>
       <sc-if value="{{ rIsWho }}" hint-placeholder-val="{{ false }}">
-      <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:12px;color:#2a1d12">
+      <div class="rk-card rk-qcard" style="padding:18px 16px;display:flex;flex-direction:column;gap:12px;color:#2a1d12">
         <span style="font:400 30px/1 'Saira Stencil One',sans-serif;letter-spacing:.5px">{{ t.whoAmI }}</span>
         <div style="display:flex;flex-direction:column;gap:9px">
           <sc-for list="{{ rClues }}" as="c" hint-placeholder-count="4">
@@ -967,7 +967,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </sc-if>
       <div style="display:flex;flex-direction:column;gap:8px">
         <sc-for list="{{ rOpts }}" as="o" hint-placeholder-count="4">
-          <button onClick="{{ o.onPick }}" style="min-height:52px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};opacity:{{ o.opacity }};display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;box-shadow:0 3px 0 rgba(10,30,20,.4);transition:background .2s,border-color .2s,opacity .2s">
+          <button class="rk-optbtn" onClick="{{ o.onPick }}" style="min-height:52px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};opacity:{{ o.opacity }};display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;box-shadow:0 3px 0 rgba(10,30,20,.4);transition:background .2s,border-color .2s,opacity .2s">
             <span style="width:28px;height:28px;border-radius:50%;background:{{ o.chip }};color:{{ o.chipInk }};display:flex;align-items:center;justify-content:center;font:400 14px/1 'Saira Stencil One',sans-serif">{{ o.letter }}</span>
             <span class="rk-otext" style="flex:1;font:500 16px/1.25 Rubik">{{ o.text }}</span>
             <span style="font:700 18px/1 Rubik">{{ o.mark }}</span>
@@ -4120,9 +4120,37 @@ class Component extends DCLogic {
     this.mpLiveSent = s;
     try { this.mpRef('live').set(L).catch(() => {}); } catch (e) {}
   }
-  componentDidUpdate() { if (this.state.rk && this.state.rk.mp) this.mpLiveTick(); else this.saveGame(); this.showContinue(); }
+  componentDidUpdate() { if (this.state.rk && this.state.rk.mp) this.mpLiveTick(); else this.saveGame(); this.showContinue(); this.showQuestion(); }
   // After an answer, the "Continue" button can sit below the edge of the screen (on the site, under the page footer
   // fold): scroll just enough to bring it into view, once per answer (Leonardo, 24 December 2026).
+  // When a question appears, scroll so that its last answer is on screen, keeping the question itself in view:
+  // no time lost scrolling by hand (Leonardo, 26 December 2026). Once per question.
+  showQuestion() {
+    const rk = this.state.rk, key = rk && rk.phase === 'ask' && rk.q && rk.picked === null ? `${qKey(rk.q)}|${rk.target}|${rk.G && rk.G.round}` : '';
+    if (!key) { this._qKey = ''; return; }
+    if (key === this._qKey) return;
+    this._qKey = key;
+    clearTimeout(this.qScrollT);
+    this.qScrollT = setTimeout(() => {
+      try {
+        const opts = document.querySelectorAll('.rk-optbtn'), last = opts[opts.length - 1], card = document.querySelector('.rk-qcard');
+        if (!last || !card) return;
+        let box = null;
+        for (let p = last.parentElement; p; p = p.parentElement) {
+          const cs = getComputedStyle(p);
+          if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight) { box = p; break; }
+        }
+        const top = box ? box.getBoundingClientRect().top : 0, bottom = box ? box.getBoundingClientRect().bottom : (window.innerHeight || document.documentElement.clientHeight);
+        const lr = last.getBoundingClientRect(), cr = card.getBoundingClientRect();
+        if (lr.bottom <= bottom - 8 && cr.top >= top) return;          // already all on screen
+        // Bring the last answer up to the bottom edge, but never push the question's top out of sight.
+        const want = Math.min(lr.bottom - bottom + 12, cr.top - top - 8);
+        if (want <= 0) return;
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (box) box.scrollBy({ top: want, behavior: calm ? 'auto' : 'smooth' }); else window.scrollBy({ top: want, behavior: calm ? 'auto' : 'smooth' });
+      } catch (e) {}
+    }, 120);
+  }
   showContinue() {
     const rk = this.state.rk, key = rk && rk.phase === 'ask' && rk.picked !== null ? `${qKey(rk.q)}|${rk.target}|${rk.G && rk.G.round}|${rk.picked}` : '';
     if (!key) { this._contKey = ''; return; }
