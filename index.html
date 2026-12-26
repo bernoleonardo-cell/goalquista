@@ -27,7 +27,7 @@
 <body>
 <x-dc>
 <helmet><style>
-@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format('woff2');}@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(fonts/rubik-latin-600-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(fonts/rubik-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}
+@font-face{font-family:'Saira Stencil One';font-weight:400;font-display:swap;src:url(fonts/saira-stencil-one-latin-400-normal.woff2) format('woff2');}@font-face{font-family:'Saira Stencil One';font-weight:400;font-display:swap;src:url(fonts/saira-stencil-one-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(fonts/rubik-latin-600-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(fonts/rubik-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');}@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF;}
 @media (min-width: 900px) and (min-aspect-ratio: 5/4){.rk-felt{max-width:none!important}.rk-felt>.rk-screen:not(.rk-risk):not(.rk-homepg){max-width:620px;margin:0 auto;width:100%}.rk-homepg{display:grid!important;grid-template-columns:minmax(0,480px) minmax(0,560px);justify-content:center;align-content:safe center;column-gap:72px;padding:32px 40px!important}.rk-homepg>*:not(.rk-homeA):not(.rk-homeB){grid-column:1/-1}.rk-homeA{padding-top:24px!important}.rk-homeB{align-self:center;background:rgba(10,30,20,.35);border-radius:18px;padding:22px 24px}.rk-howdown{display:none}.rk-risk{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(420px,32vw,540px);grid-template-rows:auto 1fr;column-gap:24px;row-gap:12px!important;align-items:start;padding:20px 24px 28px!important}.rk-colA,.rk-colB{display:flex!important;flex-direction:column;gap:12px;grid-column:2;min-width:0}.rk-colA{grid-row:1}.rk-colB{grid-row:2}.rk-mapcol{grid-column:1;grid-row:1/3;position:sticky;top:0;min-width:0}.rk-mapcol>.rk-tip{position:absolute!important;top:14px;left:14px;right:66px;z-index:3}.rk-qtext{font-size:28px!important}.rk-otext{font-size:18px!important}.rk-coslot{top:46px!important;left:0!important;right:clamp(444px,calc(32vw + 24px),564px)!important}}
 body{margin:0;background:#0f2a1f;overscroll-behavior:none;font-family:Rubik,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer}
@@ -40,7 +40,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 .rk-felt::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px)}
 .rk-wood{background:linear-gradient(180deg,#8a5a33 0%,#6b4325 45%,#5a371e 100%);box-shadow:inset 0 1px 0 rgba(255,220,170,.35),0 3px 0 #3e2513}
 .rk-card{background:#f6eedb;border-radius:14px;box-shadow:inset 0 0 0 4px #f6eedb,inset 0 0 0 5px #cdb98d,0 5px 0 rgba(10,30,20,.45)}
-.rk-btn{border:0;border-radius:14px;background:#e3b341;color:#2a1d12;box-shadow:0 4px 0 #9c7419;font:400 19px/1 'Alfa Slab One',serif;transition:transform .08s,box-shadow .08s}
+.rk-btn{border:0;border-radius:14px;background:#e3b341;color:#2a1d12;box-shadow:0 4px 0 #9c7419;font:400 19px/1 'Saira Stencil One',sans-serif;transition:transform .08s,box-shadow .08s}
 .rk-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9c7419}
 .rk-die{border:0;border-radius:14px;background:linear-gradient(160deg,#fffaf0 0%,#efe3c6 100%);box-shadow:0 4px 0 #b9a473,inset 0 -2px 0 rgba(0,0,0,.06);transition:transform .08s,box-shadow .08s}
 .rk-die:active{transform:translateY(3px) rotate(-3deg);box-shadow:0 1px 0 #b9a473}
@@ -110,7 +110,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 .rk-xi-role{font:500 10px/1.1 Rubik;color:#f0d48a;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .rk-xi-role:empty{display:none}
 .rk-xi-gap .rk-xi-dot{background:rgba(0,0,0,.18);box-shadow:none;border:2px dashed #f0d48a;box-sizing:border-box}
-.rk-xi-gap .rk-xi-name{font:400 14px/1 'Alfa Slab One',serif;color:#f0d48a}
+.rk-xi-gap .rk-xi-name{font:400 14px/1 'Saira Stencil One',sans-serif;color:#f0d48a}
 .rk-xi-done .rk-xi-dot{background:#e3b341;border-style:solid}
 .rk-xi-done .rk-xi-name{font:700 11.5px/1.15 Rubik;color:#ffe9a8}
 @keyframes rk-homeglow{0%,100%{box-shadow:0 0 0 3px #e3b341,0 0 14px 2px rgba(255,211,77,.45)}50%{box-shadow:0 0 0 3px #ffd75e,0 0 26px 6px rgba(255,211,77,.75)}}
@@ -206,7 +206,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     <span aria-hidden="true" class="rk-ball" style="font-size:44px;line-height:1">⚽</span>
     <h1 style="margin:0;display:flex;flex-direction:column;align-items:center;gap:8px">
       <span style="font:600 15px/1 Rubik,sans-serif;letter-spacing:.32em;color:#e3b341;padding-left:.32em">{{ t.hEuro }}</span>
-      <span style="font:400 52px/.9 'Alfa Slab One',serif;color:#f3ead2;letter-spacing:-.01em;text-shadow:0 3px 0 #0f2a1f">Goalquista</span>
+      <span style="font:400 52px/.9 'Saira Stencil One',sans-serif;color:#f3ead2;letter-spacing:-.01em;text-shadow:0 3px 0 #0f2a1f">Goalquista</span>
     </h1>
     <sc-if value="{{ albumDone }}" hint-placeholder-val="{{ false }}">
       <span class="rk-win" style="padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#ffe28a,#e3b341);color:#2a1d12;font:600 14px/1 Rubik;box-shadow:0 0 14px rgba(255,211,77,.6)">{{ t.albumDoneBadge }}</span>
@@ -250,19 +250,19 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 
   <div class="rk-homeB" style="display:flex;flex-direction:column;gap:12px">
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
-      <span style="font:400 18px/1 'Alfa Slab One',serif;color:#f3ead2">{{ t.how }}</span>
+      <span style="font:400 18px/1 'Saira Stencil One',sans-serif;color:#f3ead2">{{ t.how }}</span>
       <button onClick="{{ tutOpen }}" style="border:0;background:transparent;color:#e3b341;font:500 14px/1 Rubik;padding:6px 0;text-decoration:underline">{{ t.tutLink }}</button>
     </div>
     <div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px 12px;align-items:start;font-size:15px;line-height:1.4;color:#dfe9dc">
-      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">1</span>
+      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Saira Stencil One',sans-serif">1</span>
       <span>{{ t.how1 }}</span>
-      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">2</span>
+      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Saira Stencil One',sans-serif">2</span>
       <span>{{ t.how2 }}</span>
-      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">3</span>
+      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Saira Stencil One',sans-serif">3</span>
       <span>{{ t.how3 }}</span>
-      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">4</span>
+      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Saira Stencil One',sans-serif">4</span>
       <span>{{ t.how4 }}</span>
-      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">5</span>
+      <span style="width:28px;height:28px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 14px/1 'Saira Stencil One',sans-serif">5</span>
       <span>{{ t.how5 }}</span>
     </div>
   </div>
@@ -279,7 +279,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     </div>
     <div aria-hidden="true" style="height:128px;border-radius:14px;background:#2f6b47;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(42,29,18,.15)">
       <sc-if value="{{ tut0 }}" hint-placeholder-val="{{ true }}">
-        <svg viewBox="0 0 160 100" width="176" height="110"><g transform="rotate(-14 52 58)"><rect x="34" y="22" width="40" height="58" rx="6" fill="#f6eedb" stroke="#2a1d12" stroke-width="2"/><rect x="40" y="28" width="28" height="46" rx="3" fill="none" stroke="#c9b88f" stroke-width="2"/></g><g transform="rotate(14 108 58)"><rect x="86" y="22" width="40" height="58" rx="6" fill="#f6eedb" stroke="#2a1d12" stroke-width="2"/><rect x="92" y="28" width="28" height="46" rx="3" fill="none" stroke="#c9b88f" stroke-width="2"/></g><rect x="58" y="14" width="44" height="64" rx="6" fill="#e3b341" stroke="#2a1d12" stroke-width="2.5"/><text x="80" y="56" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="26" fill="#2a1d12">?</text></svg>
+        <svg viewBox="0 0 160 100" width="176" height="110"><g transform="rotate(-14 52 58)"><rect x="34" y="22" width="40" height="58" rx="6" fill="#f6eedb" stroke="#2a1d12" stroke-width="2"/><rect x="40" y="28" width="28" height="46" rx="3" fill="none" stroke="#c9b88f" stroke-width="2"/></g><g transform="rotate(14 108 58)"><rect x="86" y="22" width="40" height="58" rx="6" fill="#f6eedb" stroke="#2a1d12" stroke-width="2"/><rect x="92" y="28" width="28" height="46" rx="3" fill="none" stroke="#c9b88f" stroke-width="2"/></g><rect x="58" y="14" width="44" height="64" rx="6" fill="#e3b341" stroke="#2a1d12" stroke-width="2.5"/><text x="80" y="56" text-anchor="middle" font-family="Saira Stencil One, sans-serif" font-size="26" fill="#2a1d12">?</text></svg>
       </sc-if>
       <sc-if value="{{ tut1 }}" hint-placeholder-val="{{ false }}">
         <svg viewBox="0 0 160 100" width="176" height="110"><path d="M30 70 L52 40 L84 46 L104 30 L130 52 L120 80 L80 86 L46 84 Z" fill="#cfe0cc" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round"/><path d="M84 46 L80 86 M52 40 L62 64 L80 66" fill="none" stroke="#2a1d12" stroke-width="1.5" opacity=".5"/><path d="M84 46 L104 30 L130 52 L120 80 L80 86 L80 66 Z" fill="#2c55b8" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round"/><line x1="102" y1="66" x2="102" y2="22" stroke="#2a1d12" stroke-width="3"/><path d="M102 22 L126 30 L102 38 Z" fill="#e3b341" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round"/><circle cx="102" cy="68" r="4" fill="#2a1d12"/></svg>
@@ -291,7 +291,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         <svg viewBox="0 0 160 100" width="176" height="110"><path d="M18 74 L40 40 L70 46 L66 86 L28 86 Z" fill="#2c55b8" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round"/><path d="M70 46 L100 30 L136 50 L128 84 L66 86 Z" fill="#b5372a" stroke="#2a1d12" stroke-width="2" stroke-linejoin="round"/><path d="M48 64 C 62 52, 80 50, 96 58" fill="none" stroke="#f6eedb" stroke-width="4" stroke-linecap="round"/><path d="M90 50 L100 59 L88 66" fill="none" stroke="#f6eedb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="30" r="15" fill="#f6eedb" stroke="#2a1d12" stroke-width="2"/><path d="M110 22 L118 18 L126 22 L124 31 L112 31 Z M118 18 L118 10 M126 22 L132 17 M110 22 L104 17" fill="none" stroke="#2a1d12" stroke-width="1.6" stroke-linejoin="round"/><text x="118" y="42" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="700" font-size="9" fill="#2a1d12">15s</text></svg>
       </sc-if>
     </div>
-    <span style="font:400 24px/1.1 'Alfa Slab One',serif">{{ tutTitle }}</span>
+    <span style="font:400 24px/1.1 'Saira Stencil One',sans-serif">{{ tutTitle }}</span>
     <span style="font:400 15px/1.45 Rubik;color:#4a3d2a;text-wrap:pretty;min-height:88px">{{ tutText }}</span>
     <div aria-hidden="true" style="display:flex;gap:6px;justify-content:center">
       <sc-for list="{{ tutDots }}" as="d" hint-placeholder-count="4">
@@ -319,11 +319,11 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     </div>
   </div>
   <div class="rk-card rk-flip" style="position:relative;max-width:320px;width:100%;padding:22px 18px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;color:#2a1d12">
-    <span class="rk-win" style="font:400 32px/1 'Alfa Slab One',serif;color:#b8860b">{{ t.albumDone }}</span>
+    <span class="rk-win" style="font:400 32px/1 'Saira Stencil One',sans-serif;color:#b8860b">{{ t.albumDone }}</span>
     <span style="font-size:15px;line-height:1.45;color:#4a3d2a">{{ t.albumDoneText }}</span>
     <div class="rk-shine" style="width:150px;padding:16px 12px;border-radius:14px;background:linear-gradient(110deg,#e3b341 30%,#fff6c9 45%,#e3b341 60%) 0 0/300% 100%;border:2px solid #b8860b;display:flex;flex-direction:column;gap:6px;align-items:center;box-shadow:0 6px 18px rgba(184,134,11,.45)">
       <span style="font-size:40px;line-height:1">🏆</span>
-      <span style="font:400 19px/1.1 'Alfa Slab One',serif">{{ t.ballon }}</span>
+      <span style="font:400 19px/1.1 'Saira Stencil One',sans-serif">{{ t.ballon }}</span>
       <span style="font:500 12px/1.35 Rubik">{{ t.ballonText }}</span>
     </div>
     <span style="font-size:13px;line-height:1.4;color:#6b5a3e">{{ t.newCard }}</span>
@@ -335,7 +335,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
 <div class="rk-screen" style="position:relative;height:100%;overflow-y:auto;padding:56px 16px 30px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-    <span style="font:400 26px/1.1 'Alfa Slab One',serif;color:#f3ead2">{{ profTitle }}</span>
+    <span style="font:400 26px/1.1 'Saira Stencil One',sans-serif;color:#f3ead2">{{ profTitle }}</span>
     <button onClick="{{ goHome }}" style="border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;border-radius:10px;padding:8px 12px;font:500 14px/1 Rubik">{{ t.homeBtn }}</button>
   </div>
   <span style="font-size:13px;line-height:1.45;color:#cfe0cc">{{ profSince }}</span>
@@ -343,19 +343,19 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     <div class="rk-card" style="padding:14px;color:#2a1d12;font:500 15px/1.45 Rubik">{{ profEmptyText }}</div>
   </sc-if>
   <div class="rk-card" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:#2a1d12">
-    <span style="font:400 17px/1.1 'Alfa Slab One',serif;margin-bottom:4px">{{ profGamesHead }}</span>
+    <span style="font:400 17px/1.1 'Saira Stencil One',sans-serif;margin-bottom:4px">{{ profGamesHead }}</span>
     <sc-for list="{{ profGames }}" as="r" hint-placeholder-count="8">
       <div style="display:flex;justify-content:space-between;gap:10px;font:500 14px/1.3 Rubik"><span style="color:#4a3d2a">{{ r.label }}</span><span style="font-weight:700;font-variant-numeric:tabular-nums">{{ r.value }}</span></div>
     </sc-for>
   </div>
   <div class="rk-card" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:#2a1d12">
-    <span style="font:400 17px/1.1 'Alfa Slab One',serif;margin-bottom:4px">{{ profRecHead }}</span>
+    <span style="font:400 17px/1.1 'Saira Stencil One',sans-serif;margin-bottom:4px">{{ profRecHead }}</span>
     <sc-for list="{{ profRecords }}" as="r" hint-placeholder-count="6">
       <div style="display:flex;justify-content:space-between;gap:10px;font:500 14px/1.3 Rubik"><span style="color:#4a3d2a">{{ r.label }}</span><span style="font-weight:700;font-variant-numeric:tabular-nums">{{ r.value }}</span></div>
     </sc-for>
   </div>
   <div class="rk-card" style="padding:12px 14px;display:flex;flex-direction:column;gap:9px;color:#2a1d12">
-    <span style="font:400 17px/1.1 'Alfa Slab One',serif;margin-bottom:2px">{{ profTerrHead }}</span>
+    <span style="font:400 17px/1.1 'Saira Stencil One',sans-serif;margin-bottom:2px">{{ profTerrHead }}</span>
     <sc-for list="{{ profTerr }}" as="r" hint-placeholder-count="21">
       <div style="display:flex;flex-direction:column;gap:3px">
         <div style="display:flex;justify-content:space-between;gap:10px;font:500 14px/1.2 Rubik"><span>{{ r.name }}</span><span style="font-variant-numeric:tabular-nums"><b>{{ r.pct }}</b> <span style="color:#6b5a3e;font-size:12px">{{ r.detail }}</span></span></div>
@@ -369,7 +369,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 <sc-if value="{{ isAlbum }}" hint-placeholder-val="{{ false }}">
 <div class="rk-screen" style="position:relative;height:100%;overflow-y:auto;padding:56px 16px 30px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-    <span style="font:400 26px/1.1 'Alfa Slab One',serif;color:#f3ead2">{{ albumTitle }}</span>
+    <span style="font:400 26px/1.1 'Saira Stencil One',sans-serif;color:#f3ead2">{{ albumTitle }}</span>
     <button onClick="{{ goHome }}" style="border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;border-radius:10px;padding:8px 12px;font:500 14px/1 Rubik">{{ t.homeBtn }}</button>
   </div>
   <sc-if value="{{ albumDone }}" hint-placeholder-val="{{ false }}">
@@ -381,7 +381,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <span style="display:flex;align-items:center;gap:8px;min-width:0">
           <span aria-hidden="true" style="display:flex;gap:3px;flex-shrink:0"><sc-for list="{{ g.flags }}" as="f" hint-placeholder-count="1"><svg viewBox="0 0 30 20" width="24" height="16" style="display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(42,29,18,.35)"><use href="{{ f.href }}" width="30" height="20"></use></svg></sc-for></span>
-          <span style="font:400 17px/1.1 'Alfa Slab One',serif">{{ g.name }}</span>
+          <span style="font:400 17px/1.1 'Saira Stencil One',sans-serif">{{ g.name }}</span>
         </span>
         <span style="font:600 12px/1 Rubik;color:#6b5a3e;white-space:nowrap">{{ g.got }}</span>
       </div>
@@ -389,7 +389,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         <div class="rk-homeband" style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:linear-gradient(135deg,#2a1d12,#4a3418);color:#fbf3df">
           <span aria-hidden="true" style="font-size:26px;line-height:1">🏟</span>
           <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
-            <span style="font:400 15px/1.1 'Alfa Slab One',serif;color:#ffd75e">{{ g.homeHead }}</span>
+            <span style="font:400 15px/1.1 'Saira Stencil One',sans-serif;color:#ffd75e">{{ g.homeHead }}</span>
             <span style="font:500 12.5px/1.35 Rubik">{{ g.homeText }}</span>
           </span>
         </div>
@@ -419,14 +419,14 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <div class="rk-stkface" style="position:absolute;inset:0;border-radius:16px;background:{{ stk.bg }};border:3px solid {{ stk.border }};box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column">
         <svg aria-hidden="true" viewBox="0 0 30 20" preserveAspectRatio="none" style="display:block;width:100%;height:24%"><use href="{{ stk.flag }}" width="30" height="20"></use></svg>
         <svg aria-hidden="true" viewBox="0 0 40 30" style="display:block;width:100%;flex:1;min-height:0"><circle cx="20" cy="11" r="6.2" style="fill:{{ stk.figure }}"></circle><path d="M6 30C6 21 12 18.5 20 18.5S34 21 34 30Z" style="fill:{{ stk.figure }}"></path></svg>
-        <span style="padding:0 12px 26px;font:400 24px/1.1 'Alfa Slab One',serif;color:#2a1d12;text-align:center;text-wrap:balance">{{ stk.name }}</span>
+        <span style="padding:0 12px 26px;font:400 24px/1.1 'Saira Stencil One',sans-serif;color:#2a1d12;text-align:center;text-wrap:balance">{{ stk.name }}</span>
         <span style="position:absolute;left:10px;bottom:8px;font:600 13px/1 Rubik;color:rgba(42,29,18,.6)">{{ stk.num }}</span>
         <sc-if value="{{ stk.star }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;right:10px;top:27%;font-size:28px;line-height:1;color:#b8860b;text-shadow:0 1px 0 #fff6c9">★</span></sc-if>
       </div>
       <div class="rk-stkface" style="position:absolute;inset:0;transform:rotateY(180deg);border-radius:16px;background:#fbf3df;border:3px solid {{ stk.border }};box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;color:#2a1d12">
         <div style="display:flex;align-items:center;gap:8px;padding:12px 14px 9px;border-bottom:1.5px solid rgba(42,29,18,.18)">
           <svg aria-hidden="true" viewBox="0 0 30 20" width="30" height="20" style="flex-shrink:0;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(42,29,18,.35)"><use href="{{ stk.flag }}" width="30" height="20"></use></svg>
-          <span style="flex:1;min-width:0;font:400 17px/1.1 'Alfa Slab One',serif">{{ stk.name }}</span>
+          <span style="flex:1;min-width:0;font:400 17px/1.1 'Saira Stencil One',sans-serif">{{ stk.name }}</span>
           <span style="font:600 12px/1 Rubik;color:rgba(42,29,18,.55)">{{ stk.num }}</span>
         </div>
         <div style="flex:1;min-height:0;overflow-y:auto;padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px">
@@ -450,7 +450,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 <sc-if value="{{ isMp }}" hint-placeholder-val="{{ false }}">
 <div class="rk-screen" style="position:relative;height:100%;overflow-y:auto;padding:56px 16px 30px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-    <span style="font:400 26px/1.1 'Alfa Slab One',serif;color:#f3ead2">{{ mpv.title }}</span>
+    <span style="font:400 26px/1.1 'Saira Stencil One',sans-serif;color:#f3ead2">{{ mpv.title }}</span>
     <button onClick="{{ mpv.back }}" style="border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;border-radius:10px;padding:8px 12px;font:500 14px/1 Rubik">{{ t.homeBtn }}</button>
   </div>
   <sc-if value="{{ mpv.menu }}" hint-placeholder-val="{{ true }}">
@@ -463,7 +463,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <div aria-hidden="true" style="height:1px;background:rgba(42,29,18,.2);margin:2px 0"></div>
       <span style="font:600 13px/1 Rubik;color:#4a3d2a">{{ mpv.haveCode }}</span>
       <div style="display:flex;gap:8px">
-        <input type="text" value="{{ mpv.codeVal }}" onChange="{{ mpv.setCode }}" aria-label="{{ mpv.codeLabel }}" placeholder="ABCD" style="flex:1;min-width:0;height:48px;border-radius:10px;border:2px solid #2a1d12;background:#fffaf0;text-align:center;letter-spacing:.3em;font:400 22px/1 'Alfa Slab One',serif;color:#2a1d12;box-sizing:border-box">
+        <input type="text" value="{{ mpv.codeVal }}" onChange="{{ mpv.setCode }}" aria-label="{{ mpv.codeLabel }}" placeholder="ABCD" style="flex:1;min-width:0;height:48px;border-radius:10px;border:2px solid #2a1d12;background:#fffaf0;text-align:center;letter-spacing:.3em;font:400 22px/1 'Saira Stencil One',sans-serif;color:#2a1d12;box-sizing:border-box">
         <button onClick="{{ mpv.doJoin }}" style="flex:1;height:48px;border-radius:12px;border:2px solid #2a1d12;background:transparent;color:#2a1d12;font:600 16px/1 Rubik">{{ mpv.join }}</button>
       </div>
       <sc-if value="{{ mpv.hasErr }}" hint-placeholder-val="{{ false }}">
@@ -475,12 +475,12 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     <div style="display:flex;flex-direction:column;gap:12px">
       <sc-if value="{{ mpOk }}" hint-placeholder-val="{{ false }}">
         <button class="rk-card" onClick="{{ mpOpen }}" style="padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:#2a1d12;border:0">
-          <span style="font:400 20px/1.1 'Alfa Slab One',serif">🌍 {{ mpv.challenge }}</span>
+          <span style="font:400 20px/1.1 'Saira Stencil One',sans-serif">🌍 {{ mpv.challenge }}</span>
           <span style="font:500 14px/1.4 Rubik;color:#4a3d2a">{{ mpv.pickOnline }}</span>
         </button>
       </sc-if>
       <button class="rk-card" onClick="{{ hsOpen }}" style="padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;color:#2a1d12;border:0">
-        <span style="font:400 20px/1.1 'Alfa Slab One',serif">📱 {{ mpv.hsBtn }}</span>
+        <span style="font:400 20px/1.1 'Saira Stencil One',sans-serif">📱 {{ mpv.hsBtn }}</span>
         <span style="font:500 14px/1.4 Rubik;color:#4a3d2a">{{ mpv.pickLocal }}</span>
       </button>
     </div>
@@ -509,7 +509,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   <sc-if value="{{ mpv.lobby }}" hint-placeholder-val="{{ false }}">
     <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;color:#2a1d12">
       <span style="font:600 13px/1 Rubik;color:#6b5a3e">{{ mpv.codeLabel }}</span>
-      <span style="font:400 46px/1 'Alfa Slab One',serif;letter-spacing:.18em;padding-left:.18em;color:#2a1d12">{{ mpv.codeVal }}</span>
+      <span style="font:400 46px/1 'Saira Stencil One',sans-serif;letter-spacing:.18em;padding-left:.18em;color:#2a1d12">{{ mpv.codeVal }}</span>
       <span style="font-size:15px;line-height:1.45;color:#4a3d2a;text-wrap:pretty">{{ mpv.sendLink }}</span>
       <span style="font:500 13px/1.35 Rubik;color:#1d3f99;overflow-wrap:anywhere">{{ mpv.link }}</span>
       <button class="rk-btn" onClick="{{ mpv.doShare }}" style="width:100%;height:52px">{{ mpv.shareLabel }}</button>
@@ -525,7 +525,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   <sc-if value="{{ hsOn }}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-modal="true" aria-label="{{ hsHead }}" style="position:fixed;inset:0;z-index:90;background:#1f4d2e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center">
       <span aria-hidden="true" style="font-size:56px;line-height:1">📱</span>
-      <span style="font:400 30px/1.15 'Alfa Slab One',serif;color:#f3ead2;max-width:420px">{{ hsHead }}</span>
+      <span style="font:400 30px/1.15 'Saira Stencil One',sans-serif;color:#f3ead2;max-width:420px">{{ hsHead }}</span>
       <span style="font:500 16px/1.45 Rubik;color:#cfe0cc;max-width:380px;text-wrap:pretty">{{ hsSub }}</span>
       <sc-if value="{{ hsHasNote }}" hint-placeholder-val="{{ false }}">
         <span style="font:600 15px/1.4 Rubik;color:#e3b341;max-width:380px">{{ hsNote }}</span>
@@ -539,7 +539,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   <div class="rk-wood" style="border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;gap:8px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
       <button onClick="{{ goHome }}" aria-label="Leave game" style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(243,234,210,.16);color:#f3ead2;font-size:17px">✕</button>
-      <span style="font:400 17px/1 'Alfa Slab One',serif;color:#f3ead2;white-space:nowrap;flex-shrink:0">{{ t.round }} {{ rRound }}</span>
+      <span style="font:400 17px/1 'Saira Stencil One',sans-serif;color:#f3ead2;white-space:nowrap;flex-shrink:0">{{ t.round }} {{ rRound }}</span>
       <span style="display:flex;align-items:center;gap:6px">
         <button onClick="{{ langToggle }}" aria-label="Lingua / Language" style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(243,234,210,.16);color:#f3ead2;display:flex;align-items:center;justify-content:center"><sc-if value="{{ langIsIt }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" style="display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></sc-if><sc-if value="{{ langIsEn }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 60 30" width="26" height="13" aria-hidden="true" style="display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)"><clipPath id="ukc2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukc2)" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></svg></sc-if></button>
         <button onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(243,234,210,.16);color:#f3ead2;font-size:16px">{{ soundIcon }}</button>
@@ -571,7 +571,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     <button onClick="{{ rToggleMission }}" aria-expanded="{{ missionOpen }}" style="border:0;border-radius:12px;padding:9px 12px;background:#f6eedb;color:#2a1d12;display:flex;flex-direction:column;gap:6px;text-align:left;box-shadow:0 3px 0 rgba(10,30,20,.45)">
       <span style="display:flex;align-items:center;gap:8px;width:100%">
         <span aria-hidden="true" style="color:#b8860b;font-size:15px">★</span>
-        <span style="font:400 15px/1.1 'Alfa Slab One',serif;flex:1">{{ missionName }}</span>
+        <span style="font:400 15px/1.1 'Saira Stencil One',sans-serif;flex:1">{{ missionName }}</span>
         <span style="font:500 12px/1.2 Rubik;color:#6b5a3e">{{ missionProg }}</span>
         <span aria-hidden="true" style="font-size:12px;color:#6b5a3e">{{ missionArrow }}</span>
       </span>
@@ -719,7 +719,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     </sc-if>
       <div class="rk-card" style="padding:16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
-          <span style="font:400 22px/1.1 'Alfa Slab One',serif">{{ selTitle }}</span>
+          <span style="font:400 22px/1.1 'Saira Stencil One',sans-serif">{{ selTitle }}</span>
           <span style="font:500 13px/1 Rubik;color:#6b5a3e">{{ selSub }}</span>
         </div>
         <span style="font-size:14px;line-height:1.45;color:#4a3d2a;text-wrap:pretty">{{ selText }}</span>
@@ -771,7 +771,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   <sc-if value="{{ rIsMission }}" hint-placeholder-val="{{ false }}">
     <div class="rk-screen" style="display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:6px">
       <sc-if value="{{ mClosed }}" hint-placeholder-val="{{ true }}">
-        <span style="font:400 22px/1.15 'Alfa Slab One',serif;color:#f3ead2;text-align:center">{{ t.pickMission }}</span>
+        <span style="font:400 22px/1.15 'Saira Stencil One',sans-serif;color:#f3ead2;text-align:center">{{ t.pickMission }}</span>
         <span style="font-size:15px;line-height:1.4;color:#cfe0cc;text-align:center;max-width:300px">{{ t.threeCards }}</span>
         <div style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:340px;padding:8px 0 4px">
           <div class="rk-deck" aria-hidden="true">
@@ -785,10 +785,10 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         </div>
       </sc-if>
       <sc-if value="{{ mOpen }}" hint-placeholder-val="{{ false }}">
-      <span style="font:400 20px/1.15 'Alfa Slab One',serif;color:#f3ead2;text-align:center">{{ t.yourMission }}</span>
+      <span style="font:400 20px/1.15 'Saira Stencil One',sans-serif;color:#f3ead2;text-align:center">{{ t.yourMission }}</span>
       <div class="rk-flip" style="width:250px;min-height:330px;border-radius:16px;background:#f6eedb;color:#2a1d12;box-shadow:inset 0 0 0 7px #f6eedb,inset 0 0 0 9px #b8860b,0 7px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 24px;box-sizing:border-box;text-align:center">
         <span aria-hidden="true" style="width:56px;height:56px;border-radius:50%;background:#2a1d12;color:#e3b341;display:flex;align-items:center;justify-content:center;font-size:28px">★</span>
-        <span style="font:400 26px/1.1 'Alfa Slab One',serif">{{ missionName }}</span>
+        <span style="font:400 26px/1.1 'Saira Stencil One',sans-serif">{{ missionName }}</span>
         <span style="font:400 15px/1.45 Rubik;color:#4a3d2a">{{ missionText }}</span>
       </div>
       <span style="font-size:14px;line-height:1.4;color:#cfe0cc;text-align:center;max-width:300px">{{ t.rivalMission }}</span>
@@ -799,14 +799,14 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 
   <sc-if value="{{ mpv.wait }}" hint-placeholder-val="{{ false }}">
     <div class="rk-card" role="status" aria-live="polite" style="padding:16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12;box-shadow:inset 0 0 0 4px #f6eedb,inset 0 0 0 5px #b5372a,0 5px 0 rgba(10,30,20,.45)">
-      <span style="display:flex;align-items:center;gap:8px;font:400 18px/1.15 'Alfa Slab One',serif;color:#8a2215"><span aria-hidden="true" class="rk-ball" style="font-size:18px;line-height:1">⚽</span>{{ mpv.head }}</span>
+      <span style="display:flex;align-items:center;gap:8px;font:400 18px/1.15 'Saira Stencil One',sans-serif;color:#8a2215"><span aria-hidden="true" class="rk-ball" style="font-size:18px;line-height:1">⚽</span>{{ mpv.head }}</span>
       <span style="font-size:15px;line-height:1.45;color:#2a1d12;text-wrap:pretty">{{ mpv.sub }}</span>
       <sc-if value="{{ mpv.hasNote }}" hint-placeholder-val="{{ false }}">
         <span style="font:600 14px/1.4 Rubik;color:#1d3f99">{{ mpv.note }}</span>
       </sc-if>
       <sc-if value="{{ mpv.hasQ }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;align-items:center;gap:10px">
-          <span style="font:400 22px/1 'Alfa Slab One',serif;min-width:34px;color:#8a2215">{{ mpv.time }}</span>
+          <span style="font:400 22px/1 'Saira Stencil One',sans-serif;min-width:34px;color:#8a2215">{{ mpv.time }}</span>
           <div style="flex:1;height:8px;border-radius:4px;background:rgba(42,29,18,.15);overflow:hidden"><div style="height:100%;width:{{ mpv.pct }};background:#b5372a;border-radius:4px;transition:width 1s linear"></div></div>
         </div>
         <span style="font:500 16px/1.35 Rubik;text-wrap:pretty">{{ mpv.qText }}</span>
@@ -831,7 +831,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </div>
     </sc-if>
     <div class="rk-card" style="padding:16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12;box-shadow:inset 0 0 0 4px #f6eedb,inset 0 0 0 5px #b5372a,0 5px 0 rgba(10,30,20,.45)">
-      <span style="font:400 18px/1.15 'Alfa Slab One',serif;color:#8a2215">{{ cpuHead }}</span>
+      <span style="font:400 18px/1.15 'Saira Stencil One',sans-serif;color:#8a2215">{{ cpuHead }}</span>
       <sc-if value="{{ cpuHasQ }}" hint-placeholder-val="{{ true }}">
         <span style="font:500 16px/1.35 Rubik;text-wrap:pretty">{{ cpuQText }}</span>
         <span style="font-size:14px;color:#4a3d2a">{{ t.theyAnswered }} <b style="color:{{ cpuAnsColor }}">{{ cpuAns }}</b></span>
@@ -854,7 +854,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     </sc-if>
     <div class="rk-screen" style="display:flex;flex-direction:column;gap:12px">
       <div class="rk-card rk-flip" style="padding:20px 16px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;color:#2a1d12">
-        <span class="{{ rEndCls }}" style="font:400 34px/1 'Alfa Slab One',serif;color:{{ rEndColor }}">{{ rEndTitle }}</span>
+        <span class="{{ rEndCls }}" style="font:400 34px/1 'Saira Stencil One',sans-serif;color:{{ rEndColor }}">{{ rEndTitle }}</span>
         <span style="font-size:15px;color:#4a3d2a">{{ rEndSub }}</span>
         <span style="font:500 14px/1.4 Rubik;color:#2a1d12">{{ endMine }}</span>
         <span style="font:500 14px/1.4 Rubik;color:#8a2215">{{ endCpu }}</span>
@@ -865,7 +865,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </div>
       <sc-if value="{{ rIsDaily }}" hint-placeholder-val="{{ false }}">
         <div class="rk-card" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12">
-          <span style="font:400 17px/1.1 'Alfa Slab One',serif">{{ t.dailyResult }}</span>
+          <span style="font:400 17px/1.1 'Saira Stencil One',sans-serif">{{ t.dailyResult }}</span>
           <span style="white-space:pre-wrap;font:500 13px/1.5 Rubik;color:#4a3d2a;overflow-wrap:anywhere">{{ dailyText }}</span>
           <span style="font:600 13px/1.4 Rubik;color:#b8860b">{{ dailyStreak }}</span>
           <button class="rk-btn" onClick="{{ dailyShare }}" style="height:50px">{{ t.share }}</button>
@@ -893,9 +893,9 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <sc-if value="{{ aHd.on }}" hint-placeholder-val="{{ true }}">
       <div class="rk-askhd" style="border-radius:14px;background:rgba(10,30,20,.38);border:1.5px solid rgba(243,234,210,.22);padding:9px 12px;display:flex;flex-direction:column;gap:7px;color:#f3ead2">
         <div style="display:flex;align-items:center;gap:10px">
-          <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:9px;background:{{ aHd.bg }};border:2px {{ aHd.bs }} {{ aHd.bc }};box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:400 15px/1 'Alfa Slab One',serif;color:{{ aHd.fg }}">{{ aHd.n }}</span>
+          <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:9px;background:{{ aHd.bg }};border:2px {{ aHd.bs }} {{ aHd.bc }};box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:400 15px/1 'Saira Stencil One',sans-serif;color:{{ aHd.fg }}">{{ aHd.n }}</span>
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
-            <span style="font:400 18px/1.05 'Alfa Slab One',serif">{{ aHd.name }}</span>
+            <span style="font:400 18px/1.05 'Saira Stencil One',sans-serif">{{ aHd.name }}</span>
             <span style="font:500 12.5px/1.2 Rubik;color:#cfe0cc">{{ aHd.kind }} · {{ aHd.who }}</span>
           </div>
           <div style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px">
@@ -915,7 +915,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </sc-if>
       <sc-if value="{{ rTimerOn }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;align-items:center;gap:12px">
-        <span class="{{ rTimerCls }}" style="font:400 36px/1 'Alfa Slab One',serif;width:46px;color:{{ rTimerColor }}">{{ rTime }}</span>
+        <span class="{{ rTimerCls }}" style="font:400 36px/1 'Saira Stencil One',sans-serif;width:46px;color:{{ rTimerColor }}">{{ rTime }}</span>
         <div style="flex:1;height:10px;border-radius:5px;background:rgba(0,0,0,.28);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)">
           <div style="height:100%;width:{{ rTimerPct }};background:{{ rTimerColor }};border-radius:5px;transition:width 1s linear, background .3s"></div>
         </div>
@@ -934,7 +934,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </sc-if>
       <sc-if value="{{ rNotWho }}" hint-placeholder-val="{{ true }}">
       <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12">
-        <span class="rk-qtext" style="font:400 23px/1.18 'Alfa Slab One',serif;text-wrap:pretty">{{ rQ.text }}</span>
+        <span class="rk-qtext" style="font:400 23px/1.18 'Saira Stencil One',sans-serif;text-wrap:pretty">{{ rQ.text }}</span>
         <sc-if value="{{ rIsXI }}" hint-placeholder-val="{{ false }}">
           <div class="rk-xi" role="img" aria-label="{{ rQ.text }}">
             <sc-for list="{{ rXIRows }}" as="row" hint-placeholder-count="4">
@@ -954,11 +954,11 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </sc-if>
       <sc-if value="{{ rIsWho }}" hint-placeholder-val="{{ false }}">
       <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:12px;color:#2a1d12">
-        <span style="font:400 30px/1 'Alfa Slab One',serif;letter-spacing:.5px">{{ t.whoAmI }}</span>
+        <span style="font:400 30px/1 'Saira Stencil One',sans-serif;letter-spacing:.5px">{{ t.whoAmI }}</span>
         <div style="display:flex;flex-direction:column;gap:9px">
           <sc-for list="{{ rClues }}" as="c" hint-placeholder-count="4">
             <div style="display:flex;align-items:flex-start;gap:10px;opacity:{{ c.op }};transform:{{ c.tf }};transition:opacity .5s ease,transform .5s ease">
-              <span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ c.badge }};color:#f3ead2;display:flex;align-items:center;justify-content:center;font:400 12px/1 'Alfa Slab One',serif;transition:background .5s">{{ c.n }}</span>
+              <span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ c.badge }};color:#f3ead2;display:flex;align-items:center;justify-content:center;font:400 12px/1 'Saira Stencil One',sans-serif;transition:background .5s">{{ c.n }}</span>
               <span style="font:{{ c.style }} {{ c.weight }} 16px/1.35 Rubik;text-wrap:pretty">{{ c.text }}</span>
             </div>
           </sc-for>
@@ -968,7 +968,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <div style="display:flex;flex-direction:column;gap:8px">
         <sc-for list="{{ rOpts }}" as="o" hint-placeholder-count="4">
           <button onClick="{{ o.onPick }}" style="min-height:52px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};opacity:{{ o.opacity }};display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;box-shadow:0 3px 0 rgba(10,30,20,.4);transition:background .2s,border-color .2s,opacity .2s">
-            <span style="width:28px;height:28px;border-radius:50%;background:{{ o.chip }};color:{{ o.chipInk }};display:flex;align-items:center;justify-content:center;font:400 14px/1 'Alfa Slab One',serif">{{ o.letter }}</span>
+            <span style="width:28px;height:28px;border-radius:50%;background:{{ o.chip }};color:{{ o.chipInk }};display:flex;align-items:center;justify-content:center;font:400 14px/1 'Saira Stencil One',sans-serif">{{ o.letter }}</span>
             <span class="rk-otext" style="flex:1;font:500 16px/1.25 Rubik">{{ o.text }}</span>
             <span style="font:700 18px/1 Rubik">{{ o.mark }}</span>
           </button>
@@ -990,7 +990,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
           <sc-if value="{{ rGotCard }}" hint-placeholder-val="{{ false }}">
             <div style="border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;background:#2a1d12;color:#f3ead2;box-shadow:inset 0 0 0 3px #2a1d12,inset 0 0 0 4.5px #e3b341,0 5px 0 rgba(10,30,20,.45)">
               <div style="display:flex;flex-direction:column;gap:3px">
-                <span style="font:400 19px/1.15 'Alfa Slab One',serif;color:#f0d48a">{{ rCardTitle }}</span>
+                <span style="font:400 19px/1.15 'Saira Stencil One',sans-serif;color:#f0d48a">{{ rCardTitle }}</span>
                 <span style="font-size:14px;line-height:1.35;color:#e6dcc2">{{ rCardText }}</span>
               </div>
               <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
@@ -998,13 +998,13 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
                   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:{{ d.opacity }}">
                     <sc-if value="{{ d.back }}" hint-placeholder-val="{{ true }}">
                       <button class="rk-deal" onClick="{{ d.on }}" aria-label="Pick {{ d.label }}" style="width:100%;aspect-ratio:5/7;max-height:150px;border:0;border-radius:12px;background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center">
-                        <span style="width:46px;height:46px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 22px/1 'Alfa Slab One',serif">?</span>
+                        <span style="width:46px;height:46px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 22px/1 'Saira Stencil One',sans-serif">?</span>
                       </button>
                     </sc-if>
                     <sc-if value="{{ d.face }}" hint-placeholder-val="{{ false }}">
                       <div class="rk-flip" style="width:100%;aspect-ratio:5/7;max-height:150px;border-radius:12px;background:#f6eedb;color:#2a1d12;box-shadow:inset 0 0 0 5px #f6eedb,inset 0 0 0 6.5px #cdb98d,0 0 0 3px {{ d.ring }},0 5px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;box-sizing:border-box;text-align:center">
                         <span aria-hidden="true" style="font-size:30px;line-height:1">{{ d.icon }}</span>
-                        <span style="font:400 16px/1.1 'Alfa Slab One',serif">{{ d.label }}</span>
+                        <span style="font:400 16px/1.1 'Saira Stencil One',sans-serif">{{ d.label }}</span>
                         <span style="font:500 11px/1.2 Rubik;color:#6b5a3e">{{ d.who }}</span>
                       </div>
                     </sc-if>
@@ -1017,12 +1017,12 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
           <sc-if value="{{ cq.on }}" hint-placeholder-val="{{ false }}">
             <div class="rk-flip rk-conq" style="border-radius:16px;background:rgba(10,30,20,.38);border:1.5px solid rgba(243,234,210,.22);padding:12px 14px;display:flex;align-items:center;gap:14px;color:#f3ead2">
               <span aria-hidden="true" style="flex:none;width:64px;height:64px;border-radius:16px;background:#2f6bff;border:3px solid #f3ead2;box-sizing:border-box;box-shadow:0 0 0 4px rgba(227,179,65,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#ffffff">
-                <span style="font:400 26px/1 'Alfa Slab One',serif">{{ cq.n }}</span>
+                <span style="font:400 26px/1 'Saira Stencil One',sans-serif">{{ cq.n }}</span>
                 <span style="font:600 10.5px/1 Rubik">{{ cq.unit }}</span>
               </span>
               <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
                 <span style="font:600 11.5px/1 Rubik;letter-spacing:.08em;text-transform:uppercase;color:#f0d48a">{{ cq.kicker }}</span>
-                <span style="font:400 22px/1.05 'Alfa Slab One',serif">{{ cq.name }}</span>
+                <span style="font:400 22px/1.05 'Saira Stencil One',sans-serif">{{ cq.name }}</span>
                 <sc-if value="{{ cq.hasM }}" hint-placeholder-val="{{ true }}">
                   <span style="font:500 12.5px/1.3 Rubik;color:#cfe0cc;text-wrap:pretty">{{ cq.mText }}</span>
                   <div style="height:6px;border-radius:3px;background:rgba(0,0,0,.3);overflow:hidden"><div style="height:100%;width:{{ cq.pct }};background:#e3b341;border-radius:3px"></div></div>
@@ -1031,12 +1031,12 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
             </div>
           </sc-if>
           <div class="rk-card" style="padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:#2a1d12">
-            <span style="font:400 20px/1.1 'Alfa Slab One',serif;color:{{ rVerdictColor }}">{{ rVerdict }}</span>
+            <span style="font:400 20px/1.1 'Saira Stencil One',sans-serif;color:{{ rVerdictColor }}">{{ rVerdict }}</span>
             <span style="font:500 15px/1.35 Rubik;color:#2a1d12">{{ rVerdictSub }}</span>
             <sc-if value="{{ rSticker }}" hint-placeholder-val="{{ false }}">
               <div class="rk-flip" style="display:flex;align-items:center;gap:10px;margin-top:4px;padding:10px 12px;border-radius:12px;background:{{ rStickerBg }};box-shadow:inset 0 0 0 2px #e3b341">
                 <svg aria-hidden="true" viewBox="0 0 30 40" width="36" height="48" style="flex-shrink:0;border-radius:5px;box-shadow:0 0 0 2px #2a1d12,0 2px 0 3px rgba(42,29,18,.2);background:#fbf3df"><svg viewBox="0 0 30 20" width="30" height="10" preserveAspectRatio="none"><use href="{{ rStickerFlag }}" width="30" height="20"></use></svg><circle cx="15" cy="20" r="5" style="fill:#3f5f4a"></circle><path d="M5 40C5 31 9 28 15 28S25 31 25 40Z" style="fill:#3f5f4a"></path></svg>
-                <span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 12px/1 Rubik;color:#6b5a3e">{{ rStickerRare }} {{ t.addedAlbum }}</span><span style="font:400 17px/1.1 'Alfa Slab One',serif;color:#2a1d12">{{ rStickerName }}</span></span>
+                <span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 12px/1 Rubik;color:#6b5a3e">{{ rStickerRare }} {{ t.addedAlbum }}</span><span style="font:400 17px/1.1 'Saira Stencil One',sans-serif;color:#2a1d12">{{ rStickerName }}</span></span>
               </div>
             </sc-if>
             <sc-if value="{{ showFacts }}" hint-placeholder-val="{{ true }}">
@@ -1061,7 +1061,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   <sc-if value="{{ exitV.on }}" hint-placeholder-val="{{ false }}">
     <div style="position:absolute;inset:0;z-index:8;background:rgba(10,20,14,.62);display:flex;align-items:center;justify-content:center;padding:20px">
       <div class="rk-card" role="alertdialog" aria-modal="true" aria-label="{{ exitV.title }}" style="width:100%;max-width:340px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;color:#2a1d12">
-        <span style="font:400 22px/1.15 'Alfa Slab One',serif">{{ exitV.title }}</span>
+        <span style="font:400 22px/1.15 'Saira Stencil One',sans-serif">{{ exitV.title }}</span>
         <span style="font-size:15px;line-height:1.45;color:#4a3d2a;text-wrap:pretty">{{ exitV.text }}</span>
         <button class="rk-btn" onClick="{{ exitV.stay }}" style="height:50px">{{ exitV.stayLabel }}</button>
         <button onClick="{{ exitV.leave }}" style="height:46px;border-radius:12px;border:2px solid #8a2215;background:transparent;color:#8a2215;font:600 15px/1 Rubik">{{ exitV.leaveLabel }}</button>
@@ -1072,7 +1072,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     <sc-if value="{{ coA }}" hint-placeholder-val="{{ false }}">
         <div class="rk-co" style="display:flex;justify-content:center">
           <div style="background:{{ coBg }};color:{{ coColor }};padding:9px 20px 8px;border:2.5px solid #f6eedb;border-radius:6px;transform:skewX(-7deg) rotate(-2deg);box-shadow:0 5px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:4px;max-width:290px;text-align:center">
-            <span class="rk-stamp" style="font:400 26px/1 'Alfa Slab One',serif;text-shadow:0 2px 0 rgba(0,0,0,.18)">{{ coText }}</span>
+            <span class="rk-stamp" style="font:400 26px/1 'Saira Stencil One',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.18)">{{ coText }}</span>
             <span style="font:600 13px/1.2 Rubik">{{ coSub }}</span>
           </div>
         </div>
@@ -1080,7 +1080,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
     <sc-if value="{{ coB }}" hint-placeholder-val="{{ false }}">
         <div class="rk-co" style="display:flex;justify-content:center">
           <div style="background:{{ coBg }};color:{{ coColor }};padding:9px 20px 8px;border:2.5px solid #f6eedb;border-radius:6px;transform:skewX(-7deg) rotate(-2deg);box-shadow:0 5px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:4px;max-width:290px;text-align:center">
-            <span class="rk-stamp" style="font:400 26px/1 'Alfa Slab One',serif;text-shadow:0 2px 0 rgba(0,0,0,.18)">{{ coText }}</span>
+            <span class="rk-stamp" style="font:400 26px/1 'Saira Stencil One',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.18)">{{ coText }}</span>
             <span style="font:600 13px/1.2 Rubik">{{ coSub }}</span>
           </div>
         </div>
@@ -1093,7 +1093,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 </div>
 </x-dc>
 <section class="gq-about" style="max-width:640px;margin:0 auto;padding:28px 20px 40px;color:#d3dfd0;font:400 15px/1.55 Rubik,system-ui,sans-serif">
-<h1 style="font:400 24px/1.15 'Alfa Slab One',serif;color:#f3ead2;margin:0 0 8px">Goalquista: il quiz di calcio per conquistare l’Europa</h1>
+<h1 style="font:400 24px/1.15 'Saira Stencil One',sans-serif;color:#f3ead2;margin:0 0 8px">Goalquista: il quiz di calcio per conquistare l’Europa</h1>
 <p style="margin:0 0 10px">Goalquista è un gioco gratuito di quiz e strategia sul calcio europeo, in italiano e in inglese. Scegli una base sulla mappa dell’Europa, attacca i territori vicini rispondendo a domande di calcio a tre livelli di difficoltà e completa la tua missione segreta prima del rivale. Puoi giocare contro il computer, fare la sfida del giorno o sfidare un amico online con un codice. Non serve un account.</p>
 <p style="margin:0 0 10px" lang="en">Goalquista is a free football quiz and strategy game: conquer Europe one football question at a time, in Italian or English.</p>
 <p style="margin:0"><a href="come-si-gioca.html" style="color:#e3b341;font-weight:600">Come si gioca e domande frequenti</a> · <a href="come-si-gioca.html#en" style="color:#e3b341">How to play</a> · <a href="privacy.html" style="color:#e3b341">Privacy</a></p>

@@ -53,9 +53,9 @@ WIDE_CSS = ('@media (min-width: 900px) and (min-aspect-ratio: 5/4){'
             '.rk-coslot{top:46px!important;left:0!important;right:clamp(444px,calc(32vw + 24px),564px)!important}}')
 
 # Fonts served from the site itself (no requests to Google: simpler for privacy).
-FONTS = "".join(f"@font-face{{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-{sub}-400-normal.woff2) format('woff2');{rng}}}" for sub, rng in [('latin', ''), ('latin-ext', 'unicode-range:U+0100-02AF,U+1E00-1EFF;')])
+FONTS = "".join(f"@font-face{{font-family:'Saira Stencil One';font-weight:400;font-display:swap;src:url(fonts/saira-stencil-one-{sub}-400-normal.woff2) format('woff2');{rng}}}" for sub, rng in [('latin', ''), ('latin-ext', 'unicode-range:U+0100-02AF,U+1E00-1EFF;')])
 FONTS += "".join(f"@font-face{{font-family:Rubik;font-weight:{w};font-display:swap;src:url(fonts/rubik-{sub}-{w}-normal.woff2) format('woff2');{rng}}}" for w in (400, 500, 600, 700) for sub, rng in [('latin', ''), ('latin-ext', 'unicode-range:U+0100-02AF,U+1E00-1EFF;')])
-rep('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>\n',
+rep('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&amp;family=Rubik:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>\n',
     '<style>\n' + FONTS + '\n' + WIDE_CSS + '\n')
 # A link to the privacy and credits page, under the home screen.
 rep('<span style="font:500 12px/1.4 Rubik,sans-serif;color:#cfe0cc;opacity:.85">{{ t.updated }}</span>',
@@ -120,7 +120,7 @@ rep('<html lang="en">', '<html lang="it">')
 # 1c. A few lines readable without JavaScript, under the game: what Goalquista is, with links (Leonardo, 21 December 2026).
 rep('</x-dc>', '''</x-dc>
 <section class="gq-about" style="max-width:640px;margin:0 auto;padding:28px 20px 40px;color:#d3dfd0;font:400 15px/1.55 Rubik,system-ui,sans-serif">
-<h1 style="font:400 24px/1.15 'Alfa Slab One',serif;color:#f3ead2;margin:0 0 8px">Goalquista: il quiz di calcio per conquistare l’Europa</h1>
+<h1 style="font:400 24px/1.15 'Saira Stencil One',sans-serif;color:#f3ead2;margin:0 0 8px">Goalquista: il quiz di calcio per conquistare l’Europa</h1>
 <p style="margin:0 0 10px">Goalquista è un gioco gratuito di quiz e strategia sul calcio europeo, in italiano e in inglese. Scegli una base sulla mappa dell’Europa, attacca i territori vicini rispondendo a domande di calcio a tre livelli di difficoltà e completa la tua missione segreta prima del rivale. Puoi giocare contro il computer, fare la sfida del giorno o sfidare un amico online con un codice. Non serve un account.</p>
 <p style="margin:0 0 10px" lang="en">Goalquista is a free football quiz and strategy game: conquer Europe one football question at a time, in Italian or English.</p>
 <p style="margin:0"><a href="come-si-gioca.html" style="color:#e3b341;font-weight:600">Come si gioca e domande frequenti</a> · <a href="come-si-gioca.html#en" style="color:#e3b341">How to play</a> · <a href="privacy.html" style="color:#e3b341">Privacy</a></p>
@@ -194,10 +194,10 @@ howto = f'''<!DOCTYPE html>
 <style>
 @font-face{{font-family:Rubik;font-weight:400;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2')}}
 @font-face{{font-family:Rubik;font-weight:600;src:url(fonts/rubik-latin-600-normal.woff2) format('woff2')}}
-@font-face{{font-family:'Alfa Slab One';src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format('woff2')}}
+@font-face{{font-family:'Saira Stencil One';src:url(fonts/saira-stencil-one-latin-400-normal.woff2) format('woff2')}}
 body{{margin:0;background:#0f2a1f;color:#e7efe4;font:400 16px/1.6 Rubik,system-ui,sans-serif}}
 main{{max-width:680px;margin:0 auto;padding:32px 20px 56px}}
-h1{{font:400 32px/1.1 'Alfa Slab One',serif;color:#f3ead2;margin:0 0 10px}}
+h1{{font:400 32px/1.1 'Saira Stencil One',sans-serif;color:#f3ead2;margin:0 0 10px}}
 h2{{font:600 20px/1.3 Rubik,sans-serif;color:#e3b341;margin:34px 0 10px}}
 h3{{font:600 16px/1.35 Rubik,sans-serif;color:#f3ead2;margin:20px 0 4px}}
 p,li{{color:#d3dfd0}} li{{margin:0 0 10px}} p{{margin:0 0 10px}}
@@ -239,7 +239,7 @@ json.dump({
 
 files = ['./', 'index.html', 'support.js', 'vendor/react.production.min.js', 'vendor/react-dom.production.min.js',
          'questions-extra.json', 'audio/goal-cheer.mp3', 'audio/crowd-oooh.mp3', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
-         'fonts/alfa-slab-one-latin-400-normal.woff2', 'fonts/rubik-latin-400-normal.woff2', 'fonts/rubik-latin-500-normal.woff2', 'fonts/rubik-latin-600-normal.woff2', 'privacy.html', 'come-si-gioca.html']
+         'fonts/saira-stencil-one-latin-400-normal.woff2', 'fonts/rubik-latin-400-normal.woff2', 'fonts/rubik-latin-500-normal.woff2', 'fonts/rubik-latin-600-normal.woff2', 'privacy.html', 'come-si-gioca.html']
 open(os.path.join(OUT, 'sw.js'), 'w').write(f'''// Offline cache for Goalquista. A new version name makes phones fetch the new files.
 const CACHE = 'goalquista-{VERSION}';
 const FILES = {json.dumps(files)};
