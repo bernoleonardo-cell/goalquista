@@ -96,6 +96,19 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 @keyframes rk-take{0%{opacity:0;stroke-width:1}25%{opacity:1;stroke-width:14}100%{opacity:.6}}
 .rk-take{animation:rk-take .9s ease-out both}
 .rk-continue{scroll-margin-bottom:18px;scroll-margin-top:18px}
+.rk-xi{position:relative;border-radius:12px;padding:12px 6px 10px;display:flex;flex-direction:column;gap:10px;background:repeating-linear-gradient(180deg,#3f8a4e 0 34px,#378046 34px 68px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 0 4px #2f6e3c;overflow:hidden}
+.rk-xi::before{content:'';position:absolute;left:50%;top:-34px;width:96px;height:68px;transform:translateX(-50%);border:2px solid rgba(255,255,255,.5);border-radius:0 0 50% 50%/0 0 100% 100%;pointer-events:none}
+.rk-xi::after{content:'';position:absolute;left:50%;bottom:-2px;width:130px;height:34px;transform:translateX(-50%);border:2px solid rgba(255,255,255,.5);border-bottom:0;pointer-events:none}
+.rk-xi-row{position:relative;z-index:1;display:flex;justify-content:space-evenly;gap:2px}
+.rk-xi-p{flex:0 1 66px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.rk-xi-dot{width:22px;height:22px;border-radius:50%;background:#f6eedb;box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 0 0 2px #2a1d12}
+.rk-xi-name{max-width:100%;font:600 11px/1.15 Rubik;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.rk-xi-role{font:500 10px/1.1 Rubik;color:#f0d48a;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.rk-xi-role:empty{display:none}
+.rk-xi-gap .rk-xi-dot{background:rgba(0,0,0,.18);box-shadow:none;border:2px dashed #f0d48a;box-sizing:border-box}
+.rk-xi-gap .rk-xi-name{font:400 14px/1 'Alfa Slab One',serif;color:#f0d48a}
+.rk-xi-done .rk-xi-dot{background:#e3b341;border-style:solid}
+.rk-xi-done .rk-xi-name{font:700 11.5px/1.15 Rubik;color:#ffe9a8}
 @keyframes rk-homeglow{0%,100%{box-shadow:0 0 0 3px #e3b341,0 0 14px 2px rgba(255,211,77,.45)}50%{box-shadow:0 0 0 3px #ffd75e,0 0 26px 6px rgba(255,211,77,.75)}}
 .rk-homepage{background:linear-gradient(160deg,#fff6d6,#f3dc8e)!important;box-shadow:0 0 0 3px #e3b341,0 0 14px 2px rgba(255,211,77,.45)!important;animation:rk-homeglow 2.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.rk-homepage{animation:none}}
@@ -893,6 +906,21 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <sc-if value="{{ rNotWho }}" hint-placeholder-val="{{ true }}">
       <div class="rk-card" style="padding:18px 16px;display:flex;flex-direction:column;gap:10px;color:#2a1d12">
         <span class="rk-qtext" style="font:400 23px/1.18 'Alfa Slab One',serif;text-wrap:pretty">{{ rQ.text }}</span>
+        <sc-if value="{{ rIsXI }}" hint-placeholder-val="{{ false }}">
+          <div class="rk-xi" role="img" aria-label="{{ rQ.text }}">
+            <sc-for list="{{ rXIRows }}" as="row" hint-placeholder-count="4">
+              <div class="rk-xi-row">
+                <sc-for list="{{ row.players }}" as="p" hint-placeholder-count="4">
+                  <div class="{{ p.cls }}">
+                    <span class="rk-xi-dot">{{ p.num }}</span>
+                    <span class="rk-xi-name">{{ p.name }}</span>
+                    <span class="rk-xi-role">{{ p.role }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
       </div>
       </sc-if>
       <sc-if value="{{ rIsWho }}" hint-placeholder-val="{{ false }}">
@@ -3132,6 +3160,18 @@ const soldiers = n => n + (n === 1 ? ' tank' : ' tanks');
 
 // "Put in order" options: the chip shows the position given by the player's taps. Once answered, it shows the
 // right position, with ✓ where the player had it right and ✕ where not.
+// "Complete the XI": the nine starters on a pitch by line (forwards at the top), two dashed holes for the missing
+// players with the line they play in; once answered, the holes show the two names (Leonardo, 26/12/2026).
+const XI_LINE = { it: { DF: 'Difensore', MF: 'Centrocampista', FW: 'Attaccante' }, en: { DF: 'Defender', MF: 'Midfielder', FW: 'Forward' } };
+function xiBoard(q, answered, lang) {
+  const xi = q && q.xi; if (!xi) return [];
+  const L = XI_LINE[lang === 'it' ? 'it' : 'en'];
+  return ['FW', 'MF', 'DF', 'GK'].filter(r => (xi.rows[r] || []).length).map(r => ({ players: xi.rows[r].map(name => {
+    const g = xi.gaps.indexOf(name);
+    if (g < 0) return { name, cls: 'rk-xi-p', num: '', role: '' };
+    return { name: answered ? name : '?', cls: answered ? 'rk-xi-p rk-xi-gap rk-xi-done' : 'rk-xi-p rk-xi-gap', num: '', role: L[xi.lines[g]] };
+  }) }));
+}
 function seqOptsFor(Q, list, answered, onTap) {
   return Q.o.map((text, i) => {
     const mine = list.indexOf(i), right = Q.seq.indexOf(i), good = mine === right;
@@ -3318,7 +3358,7 @@ class Component extends DCLogic {
   T() { return this.props.timerSeconds ?? 15; }
   // "Who am I?" cards get 20 seconds, so all the clues have time to turn over.
   // Longer questions get more time: "Who am I?" 20 s, putting four items in order +10 s, a line-up to read +5 s.
-  qT(q) { return q && q.clues && q.clues.length ? 20 : q && q.seq ? this.T() + 10 : q && q.fmt === 'XI' ? this.T() + 5 : this.T(); }
+  qT(q) { return q && q.clues && q.clues.length ? 20 : q && q.seq ? this.T() + 10 : q && q.fmt === 'XI' ? this.T() + 10 : this.T(); }
   componentDidMount() {
     loadExtra().then(() => this.forceUpdate());
     try { if (window.GQ_WEB) window.matchMedia(WIDE_Q).addEventListener('change', () => { this.mapSeen = null; this.forceUpdate(); }); } catch (e) {}
@@ -4326,7 +4366,7 @@ class Component extends DCLogic {
   riskVals() {
     const rk = this.state.rk;
     const base = { majority: MAJORITY, playableCount: COUNTRIES.length };
-    if (!rk) return { ...base, isRisk: false, shapes: [], labels: [], labelGlyphs: [], troopTags: [], tanks: [], links: [], stars: [], rOpts: [], targetChips: [], levelBtns: [], streakDots: [], rQ: { text: '', fact: '' }, rIsWho: false, rNotWho: true, rClues: [] };
+    if (!rk) return { ...base, isRisk: false, shapes: [], labels: [], labelGlyphs: [], troopTags: [], tanks: [], links: [], stars: [], rOpts: [], targetChips: [], levelBtns: [], streakDots: [], rQ: { text: '', fact: '' }, rIsXI: false, rXIRows: [], rIsWho: false, rNotWho: true, rClues: [] };
     const G = rk.G, c = counts(G), phase = rk.phase, T = this.qT(rk.q);
     const { shapes, labels, labelGlyphs, troopTags, tanks, links, stars, z } = this.mapVals(rk);
     const tgt = phase === 'map' ? targets(G, 'me') : [];
@@ -4541,6 +4581,7 @@ class Component extends DCLogic {
       rOpts: rk.q && rk.q.seq ? seqOptsFor(qLang(rk.q, this.lang()), this.seqList(rk), rk.picked !== null, i => this.rSeqTap(i))
         : rk.q ? optsFor(qLang(rk.q, this.lang()), rk.picked, i => this.rPick(i)).map((o, i) => (rk.hide || []).includes(i) && rk.picked === null ? { ...o, opacity: 0.15, mark: rk.hideMark || '🥄', onPick: () => {} } : o) : [],
       rAnswered: rk.picked !== null,
+      rIsXI: !!(rk.q && rk.q.xi), rXIRows: xiBoard(rk.q, rk.picked !== null, this.lang()),
       rGotCard: !!(rk.out && rk.out.card),
       rMustPick: !!G.deal, rCanContinue: !G.deal,
       rShowShop: phase === 'ask' && rk.picked === null && !rk.kick,
