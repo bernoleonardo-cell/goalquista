@@ -2387,6 +2387,10 @@ function mergeExtra(X) {
   Object.keys(X.PLAYERS_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.PLAYERS_Q[t]); });
   // True or false, mostly at level 1: 10 per territory (Leonardo, 26 December 2026).
   Object.keys(X.TF_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.TF_Q[t]); });
+  // More 'put in order' questions, Serie A first (Leonardo, 26 December 2026).
+  Object.keys(X.OR2_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.OR2_Q[t]); });
+  // Who opened the scoring: Serie A first, plus historic matches of the last 15 years elsewhere (26/12/2026).
+  Object.keys(X.OPENER_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.OPENER_Q[t]); });
   const IT = X.RQ_IT || {};
   Object.values(RQ).forEach(list => list.forEach(q => { const t = IT[q.text]; if (t && !q.it) q.it = { text: t[0], o: t[1] || q.o, fact: t[2], clues: t[3] || null }; }));
   curateBank();
@@ -2430,7 +2434,7 @@ const eraText = s => String(s || '').replace(NOTE_RE, '').replace(/\b(up to|unti
 // questions can be about any era (Leonardo, 24 November 2026).
 const RESULT_RE = /\b(won|win|winners?|champions?|title|finished (first|second|top)|second behind|runners?-up|beat in the|lost the final|final)\b/i;
 // Generated questions (no id, or a "T-" id) all come from result tables: match scores, how far a team went, top scorers.
-const isResultQ = q => !(q.clues && q.clues.length) && !/^(TR[MH]?|SA|PM|OR|XI|RS|PL|TF)-/.test(String(q.id || '')) && (!q.id || /^T-/.test(String(q.id)) || RESULT_RE.test(q.text || ''));
+const isResultQ = q => !(q.clues && q.clues.length) && !/^(TR[MH]?|SA|PM|OR|XI|RS|PL|TF|OP)-/.test(String(q.id || '')) && (!q.id || /^T-/.test(String(q.id)) || RESULT_RE.test(q.text || ''));
 const qOldOnly = q => { if (!isResultQ(q)) return false; const ys = qYears(eraText(q.text) + ' ' + (q.o ? q.o[q.a] : '')); return ys.length > 0 && Math.max(...ys) < QYEAR_FROM; };
 const namedIn = (name, text) => name && name.length >= 4 && new RegExp('(^|[^\\p{L}])' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u').test(text);
 function curateBank() {

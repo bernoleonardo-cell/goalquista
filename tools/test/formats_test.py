@@ -58,7 +58,7 @@ with sync_playwright() as p:
     st = ev("(() => { const rk = __C().state.rk; return { seq: rk.q.seq, hide: rk.hide, spoon: rk.G.spoon, time: rk.time }; })()")
     check('a put-in-order question shows all four items', st['hide'] == [], st)
     check('Il Cucchiaio waits for the next question', st['spoon'] is True, st)
-    check('put in order gets 10 more seconds', st['time'] == 25, st)
+    check('put in order gets 10 more seconds', st['time'] in (24, 25), st)  # 25 s; one tick may pass while the test searches the larger ESP pool
     body = A.inner_text('body')
     check('the 50:50 is off for put in order', 'non per le domande da ordinare' in body)
     A.screenshot(path='/tmp/fmt-order-0.png')
