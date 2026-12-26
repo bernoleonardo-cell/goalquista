@@ -52,8 +52,17 @@ CL = {'Cristiano Ronaldo': (140, 'F'), 'Lionel Messi': (129, 'F'), 'Robert Lewan
       'Fernando Morientes': (33, 'F'), 'Arjen Robben': (31, 'F'), 'Kaká': (30, 'F'), 'Patrick Kluivert': (29, 'F'), 'David Trezeguet': (29, 'F')}
 WC = {'Miroslav Klose': (16, 'F'), 'Ronaldo (Brazil)': (15, 'F'), 'Gerd Müller': (14, 'F'), 'Just Fontaine': (13, 'F'), 'Jürgen Klinsmann': (11, 'F')}
 BDO = {'Lionel Messi': (8, 'F'), 'Cristiano Ronaldo': (5, 'F'), 'Ronaldinho': (1, 'F'), 'Rodri': (1, 'F'), 'Kaká': (1, 'F'),
-       'Luka Modrić': (1, 'F'), 'Karim Benzema': (1, 'F')}
+       'Luka Modrić': (1, 'F'), 'Karim Benzema': (1, 'F'), 'Eusébio': (1, 'F'), 'Luís Figo': (1, 'F'), 'Rui Costa': (0, 'F')}
+# Goals for the national team, retired internationals only, from STICKER_INFO in the game file (Wikipedia, 24/12/2026).
+# Used where a question sits in the player's own territory, so that all four options are compatriots (Leonardo, 26/12/2026).
+import json as _json, os as _os, re as _re
+_game = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'game.dc.html'), encoding='utf-8').read() \
+    if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'game.dc.html')) else \
+    open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'game.dc.html'), encoding='utf-8').read()
+_SI = _json.loads(_re.search(r'const STICKER_INFO = (\{.*?\});\n', _game).group(1))
+NT = {n: (v[3][1], 'F') for n, v in _SI.items() if v[3] and not v[1].startswith('since')}
 COMP = {
+    'NT': (NT, 'goals for their national team', 'gol in nazionale', 'International goals (Wikipedia, player pages, 24/12/2026)'),
     'PL': (PL, 'Premier League goals', 'gol in Premier League', 'Premier League, all-time scorers (ESPN/NBC Sports, 2026)'),
     'SA': (SA, 'Serie A goals', 'gol in Serie A', 'Serie A all-time scorers (RSSSF, worldfootball.net)'),
     'BL': (BL, 'Bundesliga goals', 'gol in Bundesliga', 'Bundesliga all-time scorers (DFB, bundesliga.com)'),
@@ -81,28 +90,28 @@ PM = [  # (territory, level, competition, mode, four names)
     ('GER', 3, 'BL', 'least', ['Klaus Fischer', 'Jupp Heynckes', 'Manfred Burgsmüller', 'Ulf Kirsten']),
     ('GER', 3, 'BL', 'most', ['Jupp Heynckes', 'Manfred Burgsmüller', 'Claudio Pizarro', 'Stefan Kuntz']),
     ('GER', 2, 'WC', 'most', ['Miroslav Klose', 'Ronaldo (Brazil)', 'Gerd Müller', 'Jürgen Klinsmann']),
-    ('GER', 3, 'CL', 'most', ['Thomas Müller', 'Ruud van Nistelrooy', 'Thierry Henry', 'Arjen Robben']),
+    ('GER', 3, 'NT', 'most', ['Miroslav Klose', 'Gerd Müller', 'Jürgen Klinsmann', 'Lothar Matthäus']),
     ('GER', 2, 'CL', 'most', ['Harry Kane', 'Thierry Henry', 'Didier Drogba', 'Andriy Shevchenko']),
-    ('POR', 1, 'CL', 'most', ['Cristiano Ronaldo', 'Lionel Messi', 'Karim Benzema', 'Raúl']),
+    ('POR', 2, 'NT', 'most', ['Eusébio', 'Luís Figo', 'Rui Costa', 'Paulo Futre']),
     ('ESP', 2, 'CL', 'most', ['Raúl', 'Thierry Henry', 'Andriy Shevchenko', 'Fernando Morientes']),
     ('ESP', 1, 'CL', 'most', ['Lionel Messi', 'Karim Benzema', 'Raúl', 'Thomas Müller']),
     ('ESP', 3, 'CL', 'least', ['Cristiano Ronaldo', 'Raúl', 'Karim Benzema', 'Fernando Morientes']),
     ('FRA', 2, 'CL', 'most', ['Karim Benzema', 'Raúl', 'Thierry Henry', 'Ruud van Nistelrooy']),
     ('FRA', 3, 'CL', 'least', ['Thierry Henry', 'Didier Drogba', 'Alessandro Del Piero', 'David Trezeguet']),
     ('FRA', 2, 'CL', 'most', ['Kylian Mbappé', 'Raúl', 'Thierry Henry', 'Ruud van Nistelrooy']),
-    ('FRA', 3, 'WC', 'least', ['Miroslav Klose', 'Ronaldo (Brazil)', 'Gerd Müller', 'Just Fontaine']),
+    ('FRA', 3, 'NT', 'least', ['Thierry Henry', 'Michel Platini', 'Zinedine Zidane', 'Just Fontaine']),
     ('FRA', 3, 'PL', 'least', ['Thierry Henry', 'Nicolas Anelka', 'Frank Lampard', 'Robbie Fowler']),
     ('NED', 2, 'CL', 'most', ['Ruud van Nistelrooy', 'Thierry Henry', 'Didier Drogba', 'Patrick Kluivert']),
     ('NED', 3, 'CL', 'least', ['Ruud van Nistelrooy', 'Arjen Robben', 'Patrick Kluivert', 'Thierry Henry']),
-    ('NED', 3, 'PL', 'least', ['Robin van Persie', 'Thierry Henry', 'Robbie Fowler', 'Michael Owen']),
-    ('REU', 3, 'CL', 'most', ['Andriy Shevchenko', 'Filippo Inzaghi', 'Didier Drogba', 'Alessandro Del Piero']),
-    ('SCA', 3, 'CL', 'most', ['Zlatan Ibrahimović', 'Didier Drogba', 'Sergio Agüero', 'Arjen Robben']),
-    ('SCA', 2, 'CL', 'most', ['Erling Haaland', 'Thierry Henry', 'Andriy Shevchenko', 'Didier Drogba']),
-    ('POL', 1, 'CL', 'most', ['Robert Lewandowski', 'Karim Benzema', 'Raúl', 'Thierry Henry']),
+    ('NED', 3, 'NT', 'most', ['Dennis Bergkamp', 'Johan Cruyff', 'Marco van Basten', 'Ruud Gullit']),
+    ('REU', 3, 'NT', 'most', ['Andriy Shevchenko', 'Oleg Blokhin', 'Gheorghe Hagi', 'Gheorghe Popescu']),
+    ('SCA', 2, 'NT', 'most', ['Zlatan Ibrahimović', 'Henrik Larsson', 'Ole Gunnar Solskjær', 'Brian Laudrup']),
+    ('SCA', 3, 'NT', 'least', ['Michael Laudrup', 'Ole Gunnar Solskjær', 'Brian Laudrup', 'Zlatan Ibrahimović']),
+    ('POL', 2, 'NT', 'most', ['Grzegorz Lato', 'Kazimierz Deyna', 'Zbigniew Boniek', 'Jakub Błaszczykowski']),
 ]
 BDO_PM = [  # Ballon d'Or wins: 2009-12, 2015, 2019, 2021, 2023 Messi; 2008, 2013-14, 2016-17 Ronaldo (France Football)
     ('ESP', 1, ['Lionel Messi', 'Cristiano Ronaldo', 'Ronaldinho', 'Rodri']),
-    ('POR', 1, ['Cristiano Ronaldo', 'Kaká', 'Luka Modrić', 'Karim Benzema']),
+    ('POR', 1, ['Cristiano Ronaldo', 'Eusébio', 'Luís Figo', 'Rui Costa']),
 ]
 IT_NAME = {'Ronaldo (Brazil)': 'Ronaldo (Brasile)'}
 def num(table, n, en):
