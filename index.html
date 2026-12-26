@@ -2290,6 +2290,8 @@ function mergeExtra(X) {
   Object.keys(X.FORMATS_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.FORMATS_Q[t]); });
   // Where famous players of the 14 smaller territories played, and where they never did: 25 per territory.
   Object.keys(X.PLAYERS_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.PLAYERS_Q[t]); });
+  // True or false, mostly at level 1: 10 per territory (Leonardo, 26 December 2026).
+  Object.keys(X.TF_Q || {}).forEach(t => { if (RQ[t]) RQ[t].push(...X.TF_Q[t]); });
   const IT = X.RQ_IT || {};
   Object.values(RQ).forEach(list => list.forEach(q => { const t = IT[q.text]; if (t && !q.it) q.it = { text: t[0], o: t[1] || q.o, fact: t[2], clues: t[3] || null }; }));
   curateBank();
@@ -2333,7 +2335,7 @@ const eraText = s => String(s || '').replace(NOTE_RE, '').replace(/\b(up to|unti
 // questions can be about any era (Leonardo, 24 November 2026).
 const RESULT_RE = /\b(won|win|winners?|champions?|title|finished (first|second|top)|second behind|runners?-up|beat in the|lost the final|final)\b/i;
 // Generated questions (no id, or a "T-" id) all come from result tables: match scores, how far a team went, top scorers.
-const isResultQ = q => !(q.clues && q.clues.length) && !/^(TR[MH]?|SA|PM|OR|XI|RS|PL)-/.test(String(q.id || '')) && (!q.id || /^T-/.test(String(q.id)) || RESULT_RE.test(q.text || ''));
+const isResultQ = q => !(q.clues && q.clues.length) && !/^(TR[MH]?|SA|PM|OR|XI|RS|PL|TF)-/.test(String(q.id || '')) && (!q.id || /^T-/.test(String(q.id)) || RESULT_RE.test(q.text || ''));
 const qOldOnly = q => { if (!isResultQ(q)) return false; const ys = qYears(eraText(q.text) + ' ' + (q.o ? q.o[q.a] : '')); return ys.length > 0 && Math.max(...ys) < QYEAR_FROM; };
 const namedIn = (name, text) => name && name.length >= 4 && new RegExp('(^|[^\\p{L}])' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u').test(text);
 function curateBank() {
@@ -2986,7 +2988,12 @@ function nextQ(G, id, lvl, rand = Math.random, seen = null) {
   const left = pool.filter(x => !used.includes(x.i));
   // Prefer questions this player has never seen in any game; repeat only once a pool is exhausted.
   const fresh = seen ? left.filter(x => !seen.has(qKey(x.q))) : left;
-  const from = fresh.length ? fresh : left;
+  let from = fresh.length ? fresh : left;
+  // No true or false right after a legend card is picked, nor while Il Cucchiaio or the Hand of God waits for a
+  // question: cards and helps cannot be used on them (Leonardo, 26 December 2026).
+  if (G.justCard || G.spoon || G.hand) { const noTF = from.filter(x => !x.q.tf); if (noTF.length) from = noTF; }
+  // Where true or false questions are many (the easy levels of smaller territories), they come up about 3 times in 10.
+  else if (from.some(x => x.q.tf) && from.some(x => !x.q.tf)) { const tfOnly = rand() < 0.3; from = from.filter(x => !!x.q.tf === tfOnly); }
   // "Who am I?" cards are few among thousands of questions: when one is available, it comes up 1 time in 3.
   const cards = from.filter(x => x.q.clues && x.q.clues.length);
   // Variety: avoid two questions of the same kind in a row, and keep "who came second" questions rare.
@@ -2997,7 +3004,7 @@ function nextQ(G, id, lvl, rand = Math.random, seen = null) {
   const fmts = from.filter(x => x.q.fmt), fmtsV = fmts.filter(x => kind(x.q) !== G.lastKind);
   const pick = cards.length && cards.length < from.length && rand() < 1 / 3 ? cards[Math.floor(rand() * cards.length)]
     : fmtsV.length && fmts.length < from.length && rand() < 0.375 ? fmtsV[Math.floor(rand() * fmtsV.length)] : base[Math.floor(rand() * base.length)];
-  return [pick.q, { ...G, used: { ...G.used, [key]: [...used, pick.i] }, lastKind: kind(pick.q) }];
+  return [pick.q, { ...G, used: { ...G.used, [key]: [...used, pick.i] }, lastKind: kind(pick.q), justCard: false }];
 }
 // Hat-trick: two face-down cards are dealt, one extra turn and one gift of 1–3 tanks, in random order.
 // Hat-trick cards are football legends, each with a power named after what made them famous.
@@ -3025,6 +3032,7 @@ function chooseCard(G, idx) {
   const card = G.deal[idx];
   const next = { ...G, deal: null };
   if (card.type === 'gift') next.toPlace = G.toPlace + card.n; else next[card.type] = true;
+  next.justCard = true;   // the next question is not a true or false
   return [next, card];
 }
 // What an attack of level `lvl` does if answered right (ok) or wrong.
@@ -3358,7 +3366,7 @@ class Component extends DCLogic {
   T() { return this.props.timerSeconds ?? 15; }
   // "Who am I?" cards get 20 seconds, so all the clues have time to turn over.
   // Longer questions get more time: "Who am I?" 20 s, putting four items in order +10 s, a line-up to read +5 s.
-  qT(q) { return q && q.clues && q.clues.length ? 20 : q && q.seq ? this.T() + 10 : q && q.fmt === 'XI' ? this.T() + 10 : this.T(); }
+  qT(q) { return q && q.tf ? 10 : q && q.clues && q.clues.length ? 20 : q && q.seq ? this.T() + 10 : q && q.fmt === 'XI' ? this.T() + 10 : this.T(); }
   componentDidMount() {
     loadExtra().then(() => this.forceUpdate());
     try { if (window.GQ_WEB) window.matchMedia(WIDE_Q).addEventListener('change', () => { this.mapSeen = null; this.forceUpdate(); }); } catch (e) {}
@@ -3603,7 +3611,7 @@ class Component extends DCLogic {
     this.markSeen(q);
     // Il Cucchiaio takes two wrong options off this question, the Hand of God one.
     // A "put in order" question needs all four items: the card stays for the next question.
-    const cut = q.seq ? 0 : G0.spoon ? 2 : G0.hand ? 1 : 0, hideMark = G0.spoon ? '🥄' : '✋';
+    const cut = q.seq || q.tf ? 0 : G0.spoon ? 2 : G0.hand ? 1 : 0, hideMark = G0.spoon ? '🥄' : '✋';
     const hide = cut ? [0, 1, 2, 3].filter(x => x !== q.a).sort(() => Math.random() - 0.5).slice(0, cut) : [];
     const G = !cut ? G0 : G0.spoon ? { ...G0, spoon: false } : G0.hand ? { ...G0, hand: false } : G0;
     this.setState({ rk: { ...rk, G, phase: 'ask', target: id, lvl, q, hide, hideMark, helpUsed: false, preG: null, buyPlace: false, sticker: null, picked: null, out: null, dealt: null, chosen: null, time: this.qT(q) } });
@@ -3681,7 +3689,7 @@ class Component extends DCLogic {
   }
   // Shop: spend points on a help for the question on screen (one per question).
   buyHelp(id) {
-    const rk = this.state.rk; if (!rk || rk.phase !== 'ask' || rk.picked !== null || rk.kick || rk.helpUsed) return;
+    const rk = this.state.rk; if (!rk || rk.phase !== 'ask' || rk.picked !== null || rk.kick || rk.helpUsed || (rk.q && rk.q.tf)) return;
     const cost = SHOP[id], G = rk.G; if (G.myPts < cost || (G.helps || {})[id]) return;
     const G2 = { ...G, myPts: G.myPts - cost, helps: { ...(G.helps || {}), [id]: true } };
     if (id === 'time') { this.say('good', '+5 seconds', `−${cost.toLocaleString()} pts`); return this.setState({ rk: { ...rk, G: G2, time: rk.time + 5, helpUsed: true } }); }
@@ -3695,7 +3703,7 @@ class Component extends DCLogic {
   // VAR: once a game, replay a lost attack with a new question; the board goes back to how it was.
   canVar() {
     const rk = this.state.rk;
-    return !!(rk && rk.phase === 'ask' && rk.picked !== null && !rk.ok && !rk.kick && !rk.defend && rk.preG && !rk.preG.varUsed && rk.preG.myPts >= SHOP.var && !rk.G.deal);
+    return !!(rk && rk.phase === 'ask' && rk.picked !== null && !rk.ok && !rk.kick && !rk.defend && rk.preG && !rk.preG.varUsed && rk.preG.myPts >= SHOP.var && !rk.G.deal && !(rk.q && rk.q.tf));
   }
   rVar() {
     if (!this.canVar()) return;
@@ -4587,18 +4595,18 @@ class Component extends DCLogic {
       rShowShop: phase === 'ask' && rk.picked === null && !rk.kick,
       shop: [['time', '⏱ +5 s'], ['half', '½ 50:50']].map(([id, label]) => {
         const used = !!(G.helps || {})[id];
-        const noHalf = id === 'half' && rk.q && rk.q.seq;
+        const noTF = !!(rk.q && rk.q.tf), noHalf = noTF || id === 'half' && rk.q && rk.q.seq;
         const ok = phase === 'ask' && rk.picked === null && !rk.kick && !rk.helpUsed && !used && !noHalf && G.myPts >= SHOP[id] && (id !== 'half' || [0, 1, 2, 3].filter(x => rk.q && x !== rk.q.a && !(rk.hide || []).includes(x)).length >= 3);
         const price = this.tx(itN(SHOP[id].toLocaleString('en')) + ' pt', SHOP[id].toLocaleString('en') + ' pts');
         // Affordable helps glow so nobody misses them; used or too expensive ones stay visible, dimmed, with the reason.
-        return { id, cost: SHOP[id], ok, label, sub: used ? this.tx('già usato', 'already used') : noHalf ? this.tx('non per le domande da ordinare', 'not for putting in order') : ok ? price : this.tx(`${price} · ti mancano ${itN(Math.max(0, SHOP[id] - G.myPts).toLocaleString('en'))}`, `${price} · ${Math.max(0, SHOP[id] - G.myPts).toLocaleString('en')} to go`),
+        return { id, cost: SHOP[id], ok, label, sub: used ? this.tx('già usato', 'already used') : noTF ? this.tx('non per il vero o falso', 'not for true or false') : noHalf ? this.tx('non per le domande da ordinare', 'not for putting in order') : ok ? price : this.tx(`${price} · ti mancano ${itN(Math.max(0, SHOP[id] - G.myPts).toLocaleString('en'))}`, `${price} · ${Math.max(0, SHOP[id] - G.myPts).toLocaleString('en')} to go`),
           op: ok ? 1 : 0.5, cls: ok ? 'rk-help rk-help-on' : 'rk-help', bg: ok ? '#e3b341' : 'rgba(227,179,65,.12)', color: ok ? '#2a1d12' : '#f3ead2', buy: () => this.buyHelp(id) };
       }),
       shopTitle: this.tx('Aiuti · uno per tipo a partita', 'Helps · one of each per game'),
       rCanVar: this.canVar(), rVar: () => this.rVar(),
       // After a lost attack the VAR is always shown (once a game): glowing when you can afford it, dimmed with the missing points otherwise.
       ...(() => {
-        const show = !!(rk.phase === 'ask' && rk.picked !== null && !rk.ok && !rk.kick && !rk.defend && rk.preG && !rk.preG.varUsed && !G.deal);
+        const show = !!(rk.phase === 'ask' && rk.picked !== null && !rk.ok && !rk.kick && !rk.defend && rk.preG && !rk.preG.varUsed && !G.deal && !(rk.q && rk.q.tf));
         const ok = this.canVar(), have = rk.preG ? rk.preG.myPts : G.myPts, price = this.tx(itN(SHOP.var.toLocaleString('en')) + ' pt', SHOP.var.toLocaleString('en') + ' pts');
         return { rShowVar: show, varLabel: this.tx('📺 VAR: ripeti l’attacco', '📺 VAR: replay this attack'),
           varSub: ok ? this.tx(`${price} · una volta a partita`, `${price} · once a game`) : this.tx(`${price} · ti mancano ${itN(Math.max(0, SHOP.var - have).toLocaleString('en'))}`, `${price} · ${Math.max(0, SHOP.var - have).toLocaleString('en')} to go`),
