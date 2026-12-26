@@ -595,6 +595,48 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <button onClick="{{ hsQuit }}" style="border:0;background:transparent;color:#cfe0cc;font:500 14px/1 Rubik;padding:6px 0;text-decoration:underline">{{ hsQuitLabel }}</button>
     </div>
   </sc-if>
+  <sc-if value="{{ chat.hasPop }}" hint-placeholder-val="{{ false }}">
+    <button class="rk-chatpop" onClick="{{ chat.openPop }}" role="status" style="position:fixed;top:58px;left:16px;right:16px;z-index:85;border:2px solid #2a1d12;border-radius:14px;background:#f6eedb;color:#2a1d12;padding:10px 12px;text-align:left;display:flex;gap:10px;align-items:flex-start;box-shadow:0 8px 24px rgba(0,0,0,.35)">
+      <span aria-hidden="true" style="font-size:20px;line-height:1">💬</span>
+      <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font:700 13px/1 Rubik;color:#8a2215">{{ chat.popWho }}</span><span style="font:500 15px/1.35 Rubik;overflow-wrap:anywhere">{{ chat.pop }}</span></span>
+    </button>
+  </sc-if>
+  <sc-if value="{{ chat.open }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-label="{{ chat.title }}" style="position:fixed;inset:0;z-index:88;background:rgba(10,20,12,.55);display:flex;flex-direction:column;justify-content:flex-end">
+      <div style="flex:1" onClick="{{ chat.close }}"></div>
+      <div class="rk-chatsheet" style="background:#1f4d2e;border-top:2px solid #e3b341;border-radius:18px 18px 0 0;padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px;height:62%;box-sizing:border-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span style="font:400 20px/1.1 'Saira Stencil One',sans-serif;color:#f3ead2">{{ chat.title }}</span>
+          <button onClick="{{ chat.close }}" aria-label="{{ chat.closeLabel }}" style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(243,234,210,.16);color:#f3ead2;font-size:17px">✕</button>
+        </div>
+        <div class="rk-chatlist" aria-live="polite" style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px">
+          <sc-if value="{{ chat.has }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ chat.msgs }}" as="m" hint-placeholder-count="3">
+              <div style="align-self:{{ m.al }};max-width:82%;background:{{ m.bg }};color:{{ m.color }};border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;gap:2px">
+                <span style="font:700 11px/1 Rubik;color:{{ m.whoColor }}">{{ m.who }}</span>
+                <span style="font:500 15px/1.35 Rubik;overflow-wrap:anywhere">{{ m.t }}</span>
+              </div>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{ chat.none }}" hint-placeholder-val="{{ false }}">
+            <span style="margin:auto;font:500 15px/1.4 Rubik;color:#cfe0cc;text-align:center">{{ chat.empty }}</span>
+          </sc-if>
+        </div>
+        <sc-if value="{{ chat.hasErr }}" hint-placeholder-val="{{ false }}">
+          <span role="alert" style="font:600 13px/1.3 Rubik;color:#ffb4a6">{{ chat.err }}</span>
+        </sc-if>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input class="rk-chatin" type="text" value="{{ chat.draft }}" onChange="{{ chat.setDraft }}" onKeyDown="{{ chat.key }}" aria-label="{{ chat.ph }}" placeholder="{{ chat.ph }}" maxlength="140" enterkeyhint="send" autocomplete="off" style="flex:1;min-width:0;height:46px;border-radius:10px;border:2px solid #2a1d12;background:#fffaf0;padding:0 12px;font:500 16px/1 Rubik;color:#2a1d12;box-sizing:border-box">
+          <button class="rk-btn rk-cta rk-chatsend" onClick="{{ chat.send }}" disabled="{{ chat.cantSend }}" style="height:46px;padding:0 16px;font-size:16px">{{ chat.sendLabel }}</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+          <span style="font:500 12px/1.35 Rubik;color:#cfe0cc">{{ chat.note }}</span>
+          <span style="font:500 12px/1 Rubik;color:#cfe0cc;white-space:nowrap">{{ chat.left }}</span>
+        </div>
+        <button onClick="{{ chat.toggleMute }}" style="align-self:flex-start;border:0;background:transparent;color:#e3b341;font:600 13px/1 Rubik;padding:4px 0;text-decoration:underline">{{ chat.muteLabel }}</button>
+      </div>
+    </div>
+  </sc-if>
   <div class="rk-colA">
 
   <div class="rk-wood" style="border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;gap:8px">
@@ -604,6 +646,9 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       <span style="display:flex;align-items:center;gap:6px">
         <button onClick="{{ langToggle }}" aria-label="Lingua / Language" style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(243,234,210,.16);color:#f3ead2;display:flex;align-items:center;justify-content:center"><sc-if value="{{ langIsIt }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" style="display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></sc-if><sc-if value="{{ langIsEn }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 60 30" width="26" height="13" aria-hidden="true" style="display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)"><clipPath id="ukc2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukc2)" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></svg></sc-if></button>
         <button onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" style="width:36px;height:36px;border-radius:50%;border:0;background:rgba(243,234,210,.16);color:#f3ead2;font-size:16px">{{ soundIcon }}</button>
+        <sc-if value="{{ chat.on }}" hint-placeholder-val="{{ false }}">
+          <button class="rk-chatbtn" onClick="{{ chat.toggle }}" aria-label="{{ chat.btnLabel }}" style="position:relative;width:36px;height:36px;border-radius:50%;border:0;background:rgba(243,234,210,.16);color:#f3ead2;font-size:16px">💬<sc-if value="{{ chat.hasUnread }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#d8402c;color:#fff;font:700 11px/18px Rubik;padding:0 4px;box-sizing:border-box;text-align:center">{{ chat.unread }}</span></sc-if></button>
+        </sc-if>
         <span style="font:600 13px/1 Rubik;color:#f3ead2;padding:8px 9px;border-radius:999px;background:rgba(20,10,4,.3);white-space:nowrap">{{ rPts }}</span>
       </span>
     </div>
@@ -3397,6 +3442,13 @@ function mpNet() {
 // Online, your base must be free and must not border the other player's.
 const mpBlocked = (G, id) => G.own[id] !== null || ADJ[id].some(n => G.own[n] === 'cpu');
 const mpOther = side => side === 'a' ? 'b' : 'a';
+// Chat for the online challenge (Leonardo, 26 December 2026): free text between the two players, kept apart from the
+// room (chats/<code>) so that only the two of them can read it. Links and the worst words are masked on both phones,
+// at most one message every 2 seconds, 140 characters each.
+const CHAT_MAX = 140, CHAT_GAP = 2000;
+const CHAT_BAD = /\b(?:cazz\w*|vaffancul\w*|fancul\w*|stronz\w*|merd\w*|troi[ae]|puttan\w*|figa|coglion\w*|minchi\w*|froci\w*|ricchion\w*|negr[oiae]|porc[oa] ?(?:dio|madonna)|dio ?(?:cane|porco|maiale|bestia)|fuck\w*|shit\w*|bitch\w*|cunt|dick|nigg\w*|whore|slut|bastard\w*)\b/gi;
+const chatClean = s => String(s || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, CHAT_MAX)
+  .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link]').replace(CHAT_BAD, w => w[0] + '*'.repeat(w.length - 1));
 const mpFlipO = o => o === 'me' ? 'cpu' : o === 'cpu' ? 'me' : null;
 const mpCode = () => Array.from({ length: 4 }, () => MP_ABC[Math.floor(Math.random() * MP_ABC.length)]).join('');
 const mpCleanName = s => String(s || '').replace(/[\u0000-\u001f<>{}]/g, '').trim().slice(0, 20);
@@ -4022,7 +4074,7 @@ class Component extends DCLogic {
   mpCleanup(net) {
     try {
       net.db.ref('rooms').orderByChild('created').endAt(Date.now() - MP_STALE).once('value')
-        .then(s => { s.forEach(c => { c.ref.remove().catch(() => {}); }); }).catch(() => {});
+        .then(s => { s.forEach(c => { net.db.ref('chats/' + c.key).remove().catch(() => {}).then(() => c.ref.remove()).catch(() => {}); }); }).catch(() => {});
     } catch (e) {}
   }
   async mpCreate() {
@@ -4131,7 +4183,7 @@ class Component extends DCLogic {
     if (room.state) rk = this.mpRestore(rk, room.state); else if (side === 'a') gqTrack('partita-iniziata/online');
     clearInterval(this.iv);
     this.shownTip = null;
-    this.setState({ screen: 'risk', tipsOn: !this.tipsDone(), rk, mpM: null });
+    this.setState({ screen: 'risk', tipsOn: !this.tipsDone(), rk, mpM: null, chat: null });
     if (side === 'a' && !room.state) this.say('good', this.mpT('friendJoined', { n: rk.mp.name }), this.mpT('title'));
     this.startTimer();
     this.mpListen();
@@ -4155,12 +4207,78 @@ class Component extends DCLogic {
     }
     return { ...rk, G, mp, mOpen: true, phase: 'map' };
   }
+  chatRef() { return this.mpDb && this.mpCodeNow && !this.mpLocalOn ? this.mpDb.ref('chats/' + this.mpCodeNow) : null; }
+  chatListen() {
+    const r = this.chatRef(); if (!r) return;
+    const cb = s => this.chatOn(s.val());
+    r.on('value', cb, () => {}); (this.mpSubs = this.mpSubs || []).push(() => r.off('value', cb));
+  }
+  // Messages already there when the game (re)opens are shown in the panel but not announced.
+  chatOn(V) {
+    const rk = this.state.rk; if (!rk || !rk.mp || rk.mp.local) return;
+    const side = rk.mp.side, c = this.state.chat || {};
+    const msgs = Object.keys(V || {}).map(k => ({ ...V[k], k })).filter(m => m && typeof m.t === 'string' && (m.by === 'a' || m.by === 'b'))
+      .sort((x, y) => (x.at || 0) - (y.at || 0) || (x.k < y.k ? -1 : 1)).slice(-80);
+    const theirs = msgs.filter(m => m.by !== side), nNew = c.loaded ? Math.max(0, theirs.length - (c.nTheirs || 0)) : 0;
+    const last = nNew ? theirs[theirs.length - 1] : null, show = last && !c.open && !c.muted;
+    this.setState({ chat: { ...c, loaded: true, msgs, nTheirs: theirs.length, unread: c.open || c.muted ? 0 : (c.unread || 0) + nNew, pop: show ? { t: last.t, k: last.k } : c.pop } });
+    if (show) { clearTimeout(this.chatPopT); this.chatPopT = setTimeout(() => { const c2 = this.state.chat; if (c2 && c2.pop && c2.pop.k === last.k) this.setState({ chat: { ...c2, pop: null } }); }, 4500); try { this.sfx('tap'); } catch (e) {} }
+  }
+  chatToggle(open) {
+    const c = this.state.chat || {}, o = open === undefined ? !c.open : open;
+    this.setState({ chat: { ...c, open: o, unread: o ? 0 : c.unread || 0, pop: null, err: '' } });
+  }
+  chatSend() {
+    const c = this.state.chat || {}, rk = this.state.rk, code = this.mpCodeNow;
+    if (!rk || !rk.mp || rk.mp.local || !this.mpDb || !code) return;
+    const t = chatClean(c.draft); if (!t) return;
+    const now = Date.now();
+    if (now - (this.chatLast || 0) < CHAT_GAP) return this.setState({ chat: { ...c, err: this.tx('Aspetta un attimo prima del prossimo messaggio.', 'Wait a moment before the next message.') } });
+    this.chatLast = now;
+    const k = 'm' + now.toString(36) + rk.mp.side + Math.random().toString(36).slice(2, 6);
+    this.setState({ chat: { ...c, draft: '', err: '' } });
+    try {
+      this.mpDb.ref('chats/' + code + '/' + k).set({ by: rk.mp.side, t, at: firebase.database.ServerValue.TIMESTAMP })
+        .catch(() => { const c2 = this.state.chat || {}; this.setState({ chat: { ...c2, draft: c2.draft || t, err: this.tx('Messaggio non inviato: controlla la connessione.', 'Message not sent: check your connection.') } }); });
+    } catch (e) {}
+    gqTrack('sfida-online/chat');
+  }
+  chatVals() {
+    const rk = this.state.rk, on = !!(rk && rk.mp && !rk.mp.local && this.state.screen === 'risk'), c = this.state.chat || {};
+    const side = on ? rk.mp.side : 'a', n = on ? rk.mp.name : '', draft = c.draft || '', unread = c.muted ? 0 : c.unread || 0;
+    const msgs = (c.msgs || []).filter(m => !(c.muted && m.by !== side)).map(m => {
+      const me = m.by === side;
+      return { t: chatClean(m.t), who: me ? this.tx('Tu', 'You') : n, al: me ? 'flex-end' : 'flex-start', bg: me ? '#1d3f99' : '#f6eedb', color: me ? '#f6eedb' : '#2a1d12', whoColor: me ? '#cfe0ff' : '#8a2215' };
+    });
+    return {
+      on, open: on && !!c.open, msgs, has: msgs.length > 0, unread, hasUnread: unread > 0,
+      pop: on && !c.open && c.pop ? chatClean(c.pop.t) : '', hasPop: !!(on && !c.open && c.pop), popWho: n,
+      draft, left: `${draft.length}/${CHAT_MAX}`, err: c.err || '', hasErr: !!c.err, canSend: !!chatClean(draft), cantSend: !chatClean(draft), none: msgs.length === 0,
+      title: this.tx(`Chat con ${n}`, `Chat with ${n}`), empty: this.tx(`Ancora nessun messaggio. Scrivi qualcosa a ${n}!`, `No messages yet. Say something to ${n}!`),
+      ph: this.tx('Scrivi un messaggio…', 'Write a message…'), sendLabel: this.tx('Invia', 'Send'), closeLabel: this.tx('Chiudi la chat', 'Close chat'),
+      btnLabel: unread ? this.tx(`Chat: ${unread} nuovi messaggi`, `Chat: ${unread} new messages`) : this.tx('Apri la chat', 'Open chat'),
+      muteLabel: c.muted ? this.tx(`Mostra i messaggi di ${n}`, `Show messages from ${n}`) : this.tx(`Silenzia ${n}`, `Mute ${n}`),
+      note: this.tx('Vedete i messaggi solo voi due e spariscono a fine partita. Link e parolacce vengono nascosti.', 'Only the two of you see these messages, and they are deleted after the game. Links and swear words are hidden.'),
+      toggle: () => this.chatToggle(), close: () => this.chatToggle(false), openPop: () => this.chatToggle(true),
+      setDraft: e => { const v = String(e.target.value).slice(0, CHAT_MAX); this.setState({ chat: { ...(this.state.chat || {}), draft: v, err: '' } }); },
+      key: e => { if (e.key === 'Enter') { e.preventDefault(); this.chatSend(); } },
+      send: () => this.chatSend(), toggleMute: () => { const c2 = this.state.chat || {}; this.setState({ chat: { ...c2, muted: !c2.muted, unread: 0, pop: null } }); },
+    };
+  }
+  // Keeps the newest message in view while the panel is open.
+  chatScroll() {
+    const c = this.state.chat, n = c && c.open ? (c.msgs || []).length : -1;
+    if (n === this._chatN) return; this._chatN = n;
+    if (n < 0) return;
+    setTimeout(() => { const el = document.querySelector('.rk-chatlist'); if (el) el.scrollTop = el.scrollHeight; }, 30);
+  }
   mpListen() {
     const subs = [], sub = (p, fn) => { const r = this.mpRef(p), cb = s => fn(s.val()); r.on('value', cb, () => {}); subs.push(() => r.off('value', cb)); };
     sub('state', S => this.mpOnState(S));
     sub('live', L => this.mpOnLive(L));
     sub('on', O => this.mpOnPresence(O));
     this.mpSubs = subs;
+    this.chatListen();
     this.mpPresence();
   }
   // Sends the board and what happened; returns the new connection record for the game state.
@@ -4246,7 +4364,7 @@ class Component extends DCLogic {
     this.mpLiveSent = s;
     try { this.mpRef('live').set(L).catch(() => {}); } catch (e) {}
   }
-  componentDidUpdate() { if (this.state.rk && this.state.rk.mp) this.mpLiveTick(); else this.saveGame(); this.showContinue(); this.showQuestion(); }
+  componentDidUpdate() { if (this.state.rk && this.state.rk.mp) this.mpLiveTick(); else this.saveGame(); this.showContinue(); this.showQuestion(); this.chatScroll(); }
   // After an answer, the "Continue" button can sit below the edge of the screen (on the site, under the page footer
   // fold): scroll just enough to bring it into view, once per answer (Leonardo, 24 December 2026).
   // When a question appears, scroll so that its last answer is on screen, keeping the question itself in view:
@@ -4337,12 +4455,13 @@ class Component extends DCLogic {
     this.mpFinish(true);
     clearInterval(this.iv);
     this.hsEnd();
-    this.setState({ screen: 'home', rk: null, exitAsk: false });
+    this.setState({ screen: 'home', rk: null, exitAsk: false, chat: null });
   }
   // Game over: stop listening; the host removes the room a little later, once both phones have the result.
   mpFinish(now = false) {
     const side = this.mpSide, ref = this.mpDb && this.mpCodeNow ? this.mpRef('') : null;
-    const done = () => { this.mpDetach(); if (side === 'a' && ref) setTimeout(() => { try { ref.remove().catch(() => {}); } catch (e) {} }, 20000); };
+    const cref = this.chatRef();
+    const done = () => { this.mpDetach(); if (side === 'a' && ref) setTimeout(() => { try { (cref ? cref.remove() : Promise.resolve()).catch(() => {}).then(() => ref.remove()).catch(() => {}); } catch (e) {} }, 20000); };
     if (now) done(); else setTimeout(done, 1500);
   }
   // "Pass the phone" (Leonardo, 21 December 2026): two players on one device, no internet, with the rules of the
@@ -4966,7 +5085,7 @@ class Component extends DCLogic {
         return { on: !!x, label: x ? this.tx(`▶ Riprendi la partita · round ${Math.min(x.rk.G.round, MAX_ROUNDS)}`, `▶ Resume your game · round ${Math.min(x.rk.G.round, MAX_ROUNDS)}`) : '',
           note: this.tx('Se ne inizi una nuova, i punti di quella salvata vanno comunque nella tua carriera.', 'If you start a new one, the saved game’s points still go to your career.'), go: () => this.resumeGame() };
       })(),
-      mpOk: mpAvail(), mpOpen: () => this.mpOpen(), isMp: s.screen === 'mp', mpv: this.mpVals(), tutOpen: () => this.setState({ tut: { step: 0, play: false } }), ...this.tutVals(),
+      mpOk: mpAvail(), mpOpen: () => this.mpOpen(), isMp: s.screen === 'mp', mpv: this.mpVals(), chat: this.chatVals(), tutOpen: () => this.setState({ tut: { step: 0, play: false } }), ...this.tutVals(),
       homeViewBox: `0 0 ${MAP.W} ${MAP.H}`,
       homeShapes: MAP.shapes.map(m => { const c = byGeo(m.k), o = c ? home.own[c.id] : undefined; return { d: m.d, fill: !c ? '#b8ac8e' : '#efe2c2' }; }),
       streakDays: 12,
