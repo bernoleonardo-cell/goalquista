@@ -670,6 +670,12 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   <sc-if value="{{ mpv.gone }}" hint-placeholder-val="{{ false }}">
     <div role="alert" style="border-radius:12px;padding:9px 12px;background:#b5372a;color:#f6eedb;font:500 14px/1.35 Rubik;box-shadow:0 3px 0 rgba(10,30,20,.45)">{{ mpv.goneText }}</div>
   </sc-if>
+  <sc-if value="{{ mpv.blocked }}" hint-placeholder-val="{{ false }}">
+    <div class="rk-mpblocked" role="alert" style="border-radius:12px;padding:10px 12px;background:#b5372a;color:#f6eedb;font:500 14px/1.35 Rubik;box-shadow:0 3px 0 rgba(10,30,20,.45);display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+      <span>{{ mpv.blockedText }}</span>
+      <button onClick="{{ mpv.reload }}" style="border:0;border-radius:10px;background:#f6eedb;color:#2a1d12;font:700 14px/1 Rubik;padding:9px 14px">{{ mpv.reloadLabel }}</button>
+    </div>
+  </sc-if>
   <sc-if value="{{ hasEvent }}" hint-placeholder-val="{{ false }}">
     <div role="status" style="border-radius:12px;padding:9px 12px;background:#e3b341;color:#2a1d12;font:500 14px/1.35 Rubik;box-shadow:0 3px 0 rgba(10,30,20,.45)">{{ eventText }}</div>
   </sc-if>
@@ -3018,6 +3024,12 @@ const MISSIONS = [
   { id: 'iron', name: 'Iron wall', text: 'Hold any 5 territories at the same time, and have 26 tanks in total.', count: 5, army: 26 },
 ];
 const missionById = id => MISSIONS.find(m => m.id === id);
+// Online challenge (Leonardo, 28 December 2026): each player draws 3 mission cards from their own half, so the other
+// player cannot tell which 3 were offered. The halves were chosen by simulation for equal difficulty
+// (tools/mission_balance: 50.4% wins in both halves, 49.7% for half A head to head). Which half the host gets is
+// drawn per game. Keep in step with the halves in database.rules.json.
+const MP_HALVES = [['wc', 'euros', 'under', 'heart', 'chain', 'fort', 'ko', 'adriatic', 'atlantic', 'army'], ['ucl', 'isles', 'med', 'north', 'east', 'total', 'corners', 'danube', 'twelve', 'iron']];
+const mpHalf = (room, side) => MP_HALVES[((room && room.half) === 1) === (side === 'a') ? 1 : 0];
 function dealMissions(rand = Math.random) {
   const a = Math.floor(rand() * MISSIONS.length);
   let b = Math.floor(rand() * (MISSIONS.length - 1)); if (b >= a) b++;
@@ -3365,7 +3377,11 @@ const BOOM = Array.from({ length: 36 }, (_, i) => {
 // Online challenge: two friends, each on their own phone. Moves travel through Firebase Realtime Database.
 // Each phone plays its own turn with the usual engine and sends the board when the turn ends.
 // The board is stored from the host's side ('me' = host, 'cpu' = guest); the guest flips it on the way in and out.
-const MP_GRACE = 60;                // seconds a player may drop out before the other wins
+// Version of the online challenge, written in every room and move (Leonardo, 28 December 2026). The database rules
+// accept only this version: a page still open on an older one cannot write, and is told to reload. Raise it, together
+// with the rules, whenever phones of two versions could not play together.
+const MP_V = 2;
+const MP_GRACE = 120;               // seconds a player may drop out before the other wins (Leonardo, 28 December 2026: was 60)
 const MP_STALE = 25 * 3600 * 1000;  // rooms older than this are cleaned up
 const MP_WAIT = 3600 * 1000;        // a code nobody joined within an hour no longer works (Leonardo, 25 November 2026)
 // Anonymous game statistics with GoatCounter (Leonardo, 21 December 2026): only on the website (window.GQ_WEB),
@@ -3382,6 +3398,9 @@ const MPT = {
     shareBtn: 'Condividi il link', copied: 'Link copiato', waitingFriend: 'In attesa del tuo amico…', cancel: 'Annulla',
     errName: 'Scrivi il tuo nome per iniziare.', errCode: 'Il codice ha 4 lettere.', errNoRoom: 'Nessuna sfida con questo codice. Controlla le lettere o chiedi un nuovo link.', errExpired: 'Codice scaduto: nessuno è entrato entro un’ora. Creane uno nuovo.',
     errFull: 'Questa sfida ha già due giocatori.', errNet: 'Connessione non riuscita. Controlla la rete e riprova.',
+    errOldRoom: 'Questa sfida è stata creata con una versione precedente del gioco. Chiedi al tuo amico di ricaricare la pagina e di crearne una nuova.',
+    errUpdate: 'È uscita una versione nuova del gioco: ricarica la pagina e riprova.',
+    blocked: 'Il server non ha accettato la tua mossa: probabilmente il gioco è stato aggiornato. Ricarica la pagina e rientra nella sfida con lo stesso codice.', reload: 'Ricarica la pagina',
     shareText: 'Ti sfido a Goalquista! Entra con il codice {c}:',
     waitHead: 'Turno di {n}', waitPick: '{n} sta scegliendo la mossa…', waitBase: '{n} sta scegliendo la sua base…',
     watchKick: '{n} vuole partire da {t}', watchAtk: '{n} attacca {t}, livello {l}', watchSave: '{n} prova a parare su {t}', timeUp: 'Tempo scaduto',
@@ -3404,6 +3423,9 @@ const MPT = {
     shareBtn: 'Share the link', copied: 'Link copied', waitingFriend: 'Waiting for your friend…', cancel: 'Cancel',
     errName: 'Type your name to start.', errCode: 'The code has 4 letters.', errNoRoom: 'No challenge with this code. Check the letters or ask for a new link.', errExpired: 'Code expired: nobody joined within an hour. Create a new one.',
     errFull: 'This challenge already has two players.', errNet: 'Could not connect. Check your connection and try again.',
+    errOldRoom: 'This challenge was created with an earlier version of the game. Ask your friend to reload the page and create a new one.',
+    errUpdate: 'A new version of the game is out: reload the page and try again.',
+    blocked: 'The server did not accept your move: the game has probably been updated. Reload the page and rejoin the challenge with the same code.', reload: 'Reload the page',
     shareText: 'I challenge you to Goalquista! Join with code {c}:',
     waitHead: '{n}’s turn', waitPick: '{n} is choosing a move…', waitBase: '{n} is choosing a base…',
     watchKick: '{n} wants to kick off in {t}', watchAtk: '{n} attacks {t}, level {l}', watchSave: '{n} tries a save in {t}', timeUp: 'Time’s up',
@@ -3442,6 +3464,8 @@ function mpNet() {
 // Online, your base must be free and must not border the other player's.
 const mpBlocked = (G, id) => G.own[id] !== null || ADJ[id].some(n => G.own[n] === 'cpu');
 const mpOther = side => side === 'a' ? 'b' : 'a';
+// Server time of a write: real server time online, the phone's clock in the shared-phone game.
+const mpStamp = () => { try { return firebase.database.ServerValue.TIMESTAMP; } catch (e) { return Date.now(); } };
 // Chat for the online challenge (Leonardo, 26 December 2026): free text between the two players, kept apart from the
 // room (chats/<code>) so that only the two of them can read it. Links and the worst words are masked on both phones,
 // at most one message every 2 seconds, 140 characters each.
@@ -3454,12 +3478,12 @@ const mpCode = () => Array.from({ length: 4 }, () => MP_ABC[Math.floor(Math.rand
 const mpCleanName = s => String(s || '').replace(/[\u0000-\u001f<>{}]/g, '').trim().slice(0, 20);
 // The shared part of the board, as one side sends it. Firebase drops empty values, so free territories are left out.
 function mpPack(G, flip) {
-  const f = flip ? mpFlipO : (o => o || null), own = {}, troops = {}, m = G.missions || {};
+  // The missions are not in the board any more: they are kept apart, secret (missions/<code>/<side>).
+  const f = flip ? mpFlipO : (o => o || null), own = {}, troops = {};
   COUNTRIES.forEach(c => { const o = f(G.own[c.id]); if (o) own[c.id] = o; troops[c.id] = G.troops[c.id] || 0; });
   return {
     own, troops, round: G.round,
     myPts: (flip ? G.cpuPts : G.myPts) || 0, cpuPts: (flip ? G.myPts : G.cpuPts) || 0,
-    missions: { me: (flip ? m.cpu : m.me) || '', cpu: (flip ? m.me : m.cpu) || '' },
     last: f(G.last) || '', event: G.event || null, wall: G.wall ? f('me') : '',
   };
 }
@@ -3610,9 +3634,10 @@ class Component extends DCLogic {
   }
   rOver(G, patch = {}) {
     const rk0 = this.state.rk, mpOn = !!(rk0 && rk0.mp);
-    // Online: tell the other phone the game is over (unless the news came from there).
-    if (mpOn && !patch.mpNoPush) patch = { ...patch, mp: this.mpPush(patch.mpKind || 'over', G, { turn: rk0.mp.side }) };
     const w = patch.mpWin || winner(G);
+    // Online: tell the other phone the game is over (unless the news came from there), with the winner: each phone
+    // sees only its own mission, so the phone that ends the game says who won (Leonardo, 28 December 2026).
+    if (mpOn && !patch.mpNoPush) patch = { ...patch, mpWin: w, mp: this.mpPush(patch.mpKind || 'over', G, { mp: patch.mp || rk0.mp, turn: rk0.mp.side, win: w === 'me' ? rk0.mp.side : w === 'cpu' ? mpOther(rk0.mp.side) : 'd' }) };
     if (!(rk0 && rk0.phase === 'over')) this.profGame(G, w, rk0);
     if (!(rk0 && rk0.phase === 'over')) gqTrack(`partita-finita/${w === 'me' ? 'vinta' : w === 'cpu' ? 'persa' : 'pari'}/${mpOn ? (rk0.mp.local ? 'stesso-telefono' : 'online') : gqMode(G)}`);
     if (G.daily) this.saveDaily({ day: G.daily, won: w === 'me', round: Math.min(G.round, MAX_ROUNDS), pts: G.myPts });
@@ -3627,7 +3652,7 @@ class Component extends DCLogic {
     this.setState({ rk: { ...this.state.rk, ...patch, G, phase: 'over', sel: null, careerGain, mpDone: mpOn } });
     const hsN = rk0 && rk0.mp && rk0.mp.local && this.hs ? { me: this.hs.names[rk0.mp.side], cpu: rk0.mp.name } : null;
     this.say(w === 'me' ? 'good' : w === 'cpu' ? 'bad' : 'neutral', 'Full time!', hsN && hsN[w] ? this.tx(`Vince ${hsN[w]}`, `${hsN[w]} wins`) : w === 'me' ? 'Europe is yours' : w === 'cpu' ? 'Your rival takes Europe' : 'Honours even');
-    if (mpOn) this.mpFinish();
+    if (mpOn) { this.mpFinish(); if (!rk0.mp.local) this.mpReveal(); }
   }
   startTimer() {
     clearInterval(this.iv);
@@ -3978,6 +4003,14 @@ class Component extends DCLogic {
   rPickMission(i) {
     const rk = this.state.rk; if (!rk || rk.phase !== 'mission' || rk.mOpen) return;
     this.setState({ rk: { ...rk, mOpen: true, G: { ...rk.G, missions: { ...rk.G.missions, me: rk.mOffer[i] } } } });
+    // Online the pick is stored at once and cannot change; if one was already stored (another tab), that one stays.
+    if (rk.mp && !rk.mp.local && this.mpDb) {
+      try {
+        this.mpSecRef(rk.mp.side, 'pick').set(rk.mOffer[i]).catch(() => this.mpSecRef(rk.mp.side, 'pick').once('value').then(s => {
+          const id = s.val(), r = this.state.rk; if (id && missionById(id) && r && r.G.missions) this.setState({ rk: { ...r, G: { ...r.G, missions: { ...r.G.missions, me: id } } } });
+        }).catch(() => {}));
+      } catch (e) {}
+    }
   }
   rToggleMission() { const rk = this.state.rk; if (rk) this.setState({ rk: { ...rk, showMission: !rk.showMission } }); }
   rSkip() { this.seenTip(); const rk = this.state.rk; if (rk.mp) return this.mpEndTurn(rk.G); this.rCpuTurn(rk.G); }
@@ -4074,7 +4107,7 @@ class Component extends DCLogic {
   mpCleanup(net) {
     try {
       net.db.ref('rooms').orderByChild('created').endAt(Date.now() - MP_STALE).once('value')
-        .then(s => { s.forEach(c => { net.db.ref('chats/' + c.key).remove().catch(() => {}).then(() => c.ref.remove()).catch(() => {}); }); }).catch(() => {});
+        .then(s => { s.forEach(c => { Promise.all([net.db.ref('chats/' + c.key).remove().catch(() => {}), net.db.ref('missions/' + c.key).remove().catch(() => {})]).then(() => c.ref.remove()).catch(() => {}); }); }).catch(() => {});
     } catch (e) {}
   }
   async mpCreate() {
@@ -4086,8 +4119,7 @@ class Component extends DCLogic {
       const net = await mpNet();
       this.mpDb = net.db; this.mpUid = net.uid;
       this.mpCleanup(net);
-      const ids = MISSIONS.map(x => x.id).sort(() => Math.random() - 0.5);
-      const room = { created: firebase.database.ServerValue.TIMESTAMP, host: { uid: net.uid, name }, offers: { a: ids.slice(0, 3), b: ids.slice(3, 6) } };
+      const room = { created: firebase.database.ServerValue.TIMESTAMP, host: { uid: net.uid, name }, half: Math.random() < 0.5 ? 0 : 1, v: MP_V };
       let code = null;
       for (let i = 0; i < 8 && !code; i++) {
         const c = mpCode();
@@ -4101,7 +4133,7 @@ class Component extends DCLogic {
       r.on('value', cb);
       this.mpSubs = [() => r.off('value', cb)];
       this.mpExpireLobby(this.mpRoom.created);
-    } catch (e) { this.mpSetErr('errNet'); }
+    } catch (e) { this.mpSetErr(/permission/i.test(String((e && (e.code || e.message)) || '')) ? 'errUpdate' : 'errNet'); }
   }
   // Nobody joined within the hour: close the waiting room, delete it and say so.
   mpExpireLobby(created) {
@@ -4122,6 +4154,9 @@ class Component extends DCLogic {
       this.mpDb = net.db; this.mpUid = net.uid;
       const room = (await net.db.ref('rooms/' + code).once('value')).val();
       if (!room || !room.host) return this.mpSetErr('errNoRoom');
+      // A room from another version of the game: the two phones could not play together.
+      if ((room.v || 1) < MP_V) return this.mpSetErr('errOldRoom');
+      if ((room.v || 1) > MP_V) return this.mpSetErr('errUpdate');
       // A challenge still waiting for its second player after an hour has expired, for the host too. A game already under way is not affected.
       if (!room.guest && Date.now() - (room.created || 0) > MP_WAIT) return this.mpSetErr('errExpired');
       this.mpCodeNow = code;
@@ -4166,46 +4201,101 @@ class Component extends DCLogic {
     (this.mpSubs || []).forEach(f => { try { f(); } catch (e) {} });
     this.mpSubs = [];
     if (this.mpMe) { try { this.mpMe.onDisconnect().cancel(); this.mpMe.remove(); } catch (e) {} this.mpMe = null; }
-    this.mpGoneAt = null; this.mpSeenOther = false; this.mpStarted = false; this.mpLiveSent = '';
+    this.mpGoneAt = null; this.mpBlocked = false; this.mpSeenOther = false; this.mpStarted = false; this.mpLiveSent = ''; this.mpDoneL = null; this.mpReplay = null; this.mpPendKick = null;
   }
   async mpBegin(side, room) {
     if (this.mpStarted) return;
     this.mpStarted = true;
     this.mpDetach(); this.mpStarted = true;
     if (!EXTRA_READY) await loadExtra();
-    const other = side === 'a' ? room.guest : room.host;
+    const other = side === 'a' ? room.guest : room.host, sec = await this.mpSecret(side, room);
     let rk = {
       G: { ...newGame(null, null, { me: null, cpu: null }), goldOK: this.albumDone(), diff: 'pro' },
-      mOffer: (room.offers && room.offers[side]) || MISSIONS.slice(0, 3).map(x => x.id), mOpen: false, phase: 'mission', sel: null, zoom: wideLayout() ? 0 : ZOOM_START, note: '',
+      mOffer: sec.offers, mOpen: !!sec.pick, phase: 'mission', sel: null, zoom: wideLayout() ? 0 : ZOOM_START, note: '',
       target: null, lvl: 0, q: null, picked: null, ok: false, out: null, dealt: null, chosen: null, time: this.T(), cpu: null,
       mp: { side, code: this.mpCodeNow, name: mpCleanName(other && other.name) || '?', seq: 0, turn: 'a' }, mpLive: null, mpMove: null,
     };
-    if (room.state) rk = this.mpRestore(rk, room.state); else if (side === 'a') gqTrack('partita-iniziata/online');
+    this.mpOff = 0;
+    try { const o = (await this.mpDb.ref('.info/serverTimeOffset').once('value')).val(); if (typeof o === 'number') this.mpOff = o; } catch (e) {}
+    if (sec.pick) rk = { ...rk, G: { ...rk.G, missions: { me: sec.pick, cpu: null } } };
+    if (room.state) rk = this.mpRestore(rk, room.state, room.live);
+    else { this.mpKeepKick(side, room.live); if (side === 'a' && !this.mpPendKick) gqTrack('partita-iniziata/online'); }
     clearInterval(this.iv);
     this.shownTip = null;
     this.setState({ screen: 'risk', tipsOn: !this.tipsDone(), rk, mpM: null, chat: null });
     if (side === 'a' && !room.state) this.say('good', this.mpT('friendJoined', { n: rk.mp.name }), this.mpT('title'));
     this.startTimer();
     this.mpListen();
+    this.mpReplayNow();
+  }
+  // Back in with the answer already given: the same answer is played again, with the clock as it was then.
+  mpReplayNow() { if (!this.mpReplay) return; const p = this.mpReplay.p; this.mpReplay = null; setTimeout(() => { const r = this.state.rk; if (r && r.phase === 'ask' && r.picked === null) this.rPick(p); }, 0); }
+  // A kick-off question on screen before the mission was sent: it comes back right after the mission card.
+  mpKeepKick(side, L) { this.mpPendKick = L && L.by === side && L.k === 'kick' ? L : null; }
+  mpNow() { return Date.now() + (this.mpOff || 0); }
+  // The server refused a move: usually a page left open on an older version after an update. Say so, with a reload.
+  mpRejected(e) {
+    if (!/permission/i.test(String((e && (e.code || e.message)) || ''))) return;
+    this.mpBlocked = true; this.forceUpdate();
+  }
+  // Secret missions: missions/<code>/<side> holds the 3 cards offered and the one picked, both written once. Only the
+  // owner reads them until the game is over, then both phones do (database.rules.json).
+  mpSecRef(side, p = '') { return this.mpDb.ref('missions/' + this.mpCodeNow + '/' + side + (p ? '/' + p : '')); }
+  async mpSecret(side, room) {
+    const ok = a => Array.isArray(a) && a.length === 3 && a.every(id => missionById(id));
+    let v = null;
+    try { v = (await this.mpSecRef(side).once('value')).val(); } catch (e) {}
+    if (!v || !ok(v.offers)) {
+      const offers = [...mpHalf(room, side)].sort(() => Math.random() - 0.5).slice(0, 3);
+      try { await this.mpSecRef(side, 'offers').set(offers); v = { offers }; }
+      catch (e) { try { v = (await this.mpSecRef(side).once('value')).val(); } catch (e2) {} }
+    }
+    const offers = v && ok(v.offers) ? v.offers : [...mpHalf(room, side)].slice(0, 3);
+    return { offers, pick: v && offers.includes(v.pick) ? v.pick : null };
+  }
+  // At the end both missions are shown: the other player's is read once the room says the game is over.
+  mpReveal(tries = 4) {
+    const rk = this.state.rk; if (!rk || !rk.mp || rk.mp.local || !this.mpDb || !this.mpCodeNow || (rk.G.missions && rk.G.missions.cpu)) return;
+    const other = mpOther(rk.mp.side);
+    this.mpSecRef(other, 'pick').once('value').then(s => {
+      const id = s.val(), r = this.state.rk;
+      if (id && missionById(id) && r && r.phase === 'over') this.setState({ rk: { ...r, G: { ...r.G, missions: { ...(r.G.missions || {}), cpu: id } } } });
+      else if (!id && tries > 1) setTimeout(() => this.mpReveal(tries - 1), 800);
+    }).catch(() => { if (tries > 1) setTimeout(() => this.mpReveal(tries - 1), 800); });
+  }
+  // A move of the other player can complete your mission (a wrong answer that hands you the tanks you needed).
+  mpMineDone(G) { const m = G.missions && G.missions.me; return !!(m && missionStatus(G, 'me', m).done); }
+  // The question this phone had on screen when the page closed, if the turn was not sent yet.
+  mpResumeQ(rk, G, mp, L, extra) {
+    const q = L && L.by === mp.side ? mpFindQ(L.terr, L.key) : null; if (!q) return null;
+    this.markSeen(q);
+    const done = L.p !== -2, gone = typeof L.at === 'number' ? Math.max(0, Math.floor((this.mpNow() - L.at) / 1000)) : 0;
+    if (done) this.mpReplay = { p: L.p };
+    return { ...rk, G, mp, mOpen: true, phase: 'ask', kick: false, defend: null, ...extra, target: L.terr, lvl: L.lvl, q, hide: L.hide || [], hideMark: L.hm || '', helpUsed: false, preG: null, picked: null, out: null, time: done ? L.t : Math.max(0, L.t - gone) };
   }
   // Rebuilds a game in progress from the last move stored in the room.
-  mpRestore(rk, S) {
+  mpRestore(rk, S, L = null) {
     const side = rk.mp.side, R = mpUnpack(S.G, side === 'b');
-    const mp = { ...rk.mp, seq: S.seq || 0, turn: S.turn || 'a' };
-    const G = { ...rk.G, ...R };
+    const mp = { ...rk.mp, seq: S.seq || 0, turn: S.turn || 'a' }, M = rk.G.missions || {};
+    const G = { ...rk.G, ...R, missions: { me: M.me || R.missions.me, cpu: M.cpu || R.missions.cpu } };
     if (['over', 'quit', 'forfeit'].includes(S.kind)) {
-      const mpWin = S.kind === 'over' ? null : (S.by === side) === (S.kind === 'forfeit') ? 'me' : 'cpu';
+      const sw = S.win === side ? 'me' : S.win === mpOther(side) ? 'cpu' : S.win === 'd' ? 'draw' : null;
+      const mpWin = S.kind === 'over' ? sw : (S.by === side) === (S.kind === 'forfeit') ? 'me' : 'cpu';
+      setTimeout(() => this.mpReveal(), 0);
       return { ...rk, G, mp, phase: 'over', mpWin, mpDone: true };
     }
-    if (!G.missions.me) return { ...rk, G, mp };
+    if (!G.missions.me) { this.mpKeepKick(side, L); return { ...rk, G, mp }; }
     const hasBase = COUNTRIES.some(c => G.own[c.id] === 'me');
     if (mp.turn !== side) return { ...rk, G, mp, mOpen: true, phase: 'wait' };
-    if (!hasBase) return { ...rk, G, mp, mOpen: true, phase: 'setup' };
+    if (!hasBase) return (L && L.k === 'kick' && this.mpResumeQ(rk, G, mp, L, { kick: true })) || { ...rk, G, mp, mOpen: true, phase: 'setup' };
     if (S.kind === 'shot' && S.by !== side && S.move) {
+      const defend = { id: S.move.id, lvl: S.move.lvl, before: { own: 'me', troops: G.troops[S.move.id] } };
+      const back = L && L.k === 'save' && L.terr === S.move.id && this.mpResumeQ(rk, G, mp, L, { defend });
+      if (back) return { ...back, lvl: S.move.lvl };
       const [dq, G1] = nextQ(G, S.move.id, 3, Math.random, this.seenQ());
       return { ...rk, G: G1, mp, mOpen: true, phase: 'ask', defend: { id: S.move.id, lvl: S.move.lvl, before: { own: 'me', troops: G.troops[S.move.id] } }, target: S.move.id, lvl: S.move.lvl, q: dq, hide: [], time: this.qT(dq) };
     }
-    return { ...rk, G, mp, mOpen: true, phase: 'map' };
+    return (L && L.k === 'atk' && this.mpResumeQ(rk, G, mp, L, {})) || { ...rk, G, mp, mOpen: true, phase: 'map' };
   }
   chatRef() { return this.mpDb && this.mpCodeNow && !this.mpLocalOn ? this.mpDb.ref('chats/' + this.mpCodeNow) : null; }
   chatListen() {
@@ -4283,17 +4373,20 @@ class Component extends DCLogic {
   }
   // Sends the board and what happened; returns the new connection record for the game state.
   mpPush(kind, G, o = {}) {
-    const mp = this.state.rk.mp, seq = (mp.seq || 0) + 1, turn = o.turn || mp.side;
-    const S = { seq, by: mp.side, kind, turn, G: mpPack(G, mp.side === 'b'), at: mp.local ? Date.now() : firebase.database.ServerValue.TIMESTAMP };
+    const mp = o.mp || this.state.rk.mp, seq = (mp.seq || 0) + 1, turn = o.turn || mp.side;
+    const S = { seq, by: mp.side, kind, turn, v: MP_V, G: mpPack(G, mp.side === 'b'), at: mp.local ? Date.now() : firebase.database.ServerValue.TIMESTAMP };
     const move = mpMovePack(o.move); if (move) S.move = move;
-    try { this.mpRef('state').set(S).catch(() => {}); this.mpRef('live').remove().catch(() => {}); } catch (e) {}
-    this.mpLiveSent = 'null';
+    if (o.win) S.win = o.win;
+    // On a shared phone the missions still travel with the board (each player sees only theirs, behind the hand-over card).
+    if (mp.local) { const m = G.missions || {}, f = mp.side === 'b'; S.G.missions = { me: (f ? m.cpu : m.me) || '', cpu: (f ? m.me : m.cpu) || '' }; }
+    try { this.mpRef('state').set(S).catch(e => this.mpRejected(e)); this.mpRef('live').remove().catch(() => {}); } catch (e) {}
+    this.mpLiveSent = 'null'; this.mpDoneL = null;
     return { ...mp, seq, turn };
   }
   // The other phone's board, with this phone's private details (cards in hand, questions seen, help used) kept.
   mpMerge(S) {
-    const rk = this.state.rk, R = mpUnpack(S.G, rk.mp.side === 'b'), mine = rk.G.missions && rk.G.missions.me;
-    return { ...rk.G, ...R, missions: { me: mine || R.missions.me, cpu: R.missions.cpu }, wall: false };
+    const rk = this.state.rk, R = mpUnpack(S.G, rk.mp.side === 'b'), M = rk.G.missions || {};
+    return { ...rk.G, ...R, missions: { me: M.me || R.missions.me, cpu: M.cpu || R.missions.cpu }, wall: false };
   }
   mpOnState(S) {
     const rk = this.state.rk;
@@ -4302,7 +4395,8 @@ class Component extends DCLogic {
     const reset = { sel: null, target: null, q: null, picked: null, out: null, hide: [], sticker: null, dealt: null, chosen: null, mpLive: null, mpNote: '' };
     if (S.kind === 'quit') return this.rOver(G, { mp, mpWin: 'me', mpNoPush: true, mpEnd: this.mpT('quitWin', { n }) });
     if (S.kind === 'forfeit') return this.rOver(G, { mp, mpWin: 'cpu', mpNoPush: true, mpEnd: this.mpT('lostForfeit', { n }) });
-    if (S.kind === 'over') return this.rOver(G, { mp, mpNoPush: true, ...reset });
+    const sw = S.win === mp.side ? 'me' : S.win === mpOther(mp.side) ? 'cpu' : S.win === 'd' ? 'draw' : null;
+    if (S.kind === 'over') return this.rOver(G, { mp, mpNoPush: true, ...reset, ...(sw ? { mpWin: sw } : {}) });
     if (S.kind === 'base') {
       const id = COUNTRIES.map(c => c.id).find(x => G.own[x] === 'cpu'), t = id ? this.mpTerr(id) : '';
       if (mp.side === 'b') return this.setState({ rk: { ...rk, ...reset, G, mp, phase: rk.phase === 'wait' ? 'setup' : rk.phase, note: this.mpT('hostBase', { n, t }) } });
@@ -4321,6 +4415,7 @@ class Component extends DCLogic {
       const t = this.mpTerr(mv.id), x = this.mpTanks(mv.troops);
       const note = mv.kind === 'miss' ? this.mpT('savedBy', { n, t }) : mv.kind === 'hit' ? this.mpT('saveHit', { n, t, x }) : this.mpT('saveConq', { n, t, x });
       if (mv.kind === 'miss') { this.sfx('groan'); this.say('bad', this.mpT('savedBy', { n, t }), ''); } else { this.sfx('cheer', mv.id); this.say('good', note, ''); }
+      if (this.mpMineDone(G)) return this.rOver(G, { mp, mpWin: 'me', ...reset });
       return this.setState({ rk: { ...rk, G, mp, mpNote: note } });
     }
     // The other player's turn is over: show their move, then it is yours.
@@ -4336,6 +4431,7 @@ class Component extends DCLogic {
       } else if (mv.kind !== 'miss') this.say('neutral', 'Rival on the move', `${nm} taken`);
     }
     if (G.event && G.event.title !== (rk.G.event && rk.G.event.title)) { this.say('neutral', `${G.event.icon} ${G.event.title}`, G.event.text); this.sfx('whistle'); }
+    if (this.mpMineDone(G)) return this.rOver(G, { mp, mpWin: 'me', ...reset, cpu, defend: null });
     this.setState({ rk: { ...rk, ...reset, G, mp, phase: 'cpu', cpu, defend: null } });
   }
   mpOnLive(L) {
@@ -4349,7 +4445,7 @@ class Component extends DCLogic {
     else if (this.mpSeenOther && !this.mpGoneAt && rk.phase !== 'over') this.mpGoneAt = Date.now();
     this.forceUpdate();
   }
-  // Called every second: a player away for more than a minute loses the game.
+  // Called every second: a player away for more than MP_GRACE seconds loses the game.
   mpTick() {
     const rk = this.state.rk; if (!rk || !rk.mp || !this.mpGoneAt || rk.phase === 'over') return;
     if (Date.now() - this.mpGoneAt >= MP_GRACE * 1000) { this.mpGoneAt = null; return this.rOver(rk.G, { mpWin: 'me', mpKind: 'forfeit', mpEnd: this.mpT('goneWin', { n: rk.mp.name }) }); }
@@ -4358,8 +4454,13 @@ class Component extends DCLogic {
   // While you answer, the other phone sees your question, your clock and your answer.
   mpLiveTick() {
     const rk = this.state.rk; if (!rk || !rk.mp || !this.mpDb || this.state.screen !== 'risk') return;
+    // The question is stored as soon as it is on screen, with the clock and, once given, the answer, and it stays
+    // until the turn is sent: whoever reloads the page finds the same question, with the clock gone on meanwhile,
+    // or the answer already given (Leonardo, 28 December 2026).
     let L = null;
-    if (rk.phase === 'ask' && rk.q && rk.target) L = { by: rk.mp.side, terr: rk.target, key: qKey(rk.q), lvl: rk.lvl || 0, k: rk.kick ? 'kick' : rk.defend ? 'save' : 'atk', t: rk.time, p: rk.picked === null ? -2 : rk.picked, hide: rk.hide || [] };
+    if (rk.phase === 'ask' && rk.q && rk.target) L = { by: rk.mp.side, terr: rk.target, key: qKey(rk.q), lvl: rk.lvl || 0, k: rk.kick ? 'kick' : rk.defend ? 'save' : 'atk', t: rk.time, p: rk.picked === null ? -2 : rk.picked, hide: rk.hide || [], hm: rk.hideMark || '', s: rk.mp.seq || 0, at: mpStamp() };
+    else if (this.mpDoneL && rk.mp.turn === rk.mp.side && rk.phase !== 'wait' && rk.phase !== 'over') L = this.mpDoneL;
+    if (L && L.p !== -2) this.mpDoneL = L;
     const s = JSON.stringify(L); if (s === this.mpLiveSent) return;
     this.mpLiveSent = s;
     try { this.mpRef('live').set(L).catch(() => {}); } catch (e) {}
@@ -4426,6 +4527,9 @@ class Component extends DCLogic {
   }
   mpAfterMission() {
     const rk = this.state.rk, mp = rk.mp, mine = mp.turn === mp.side;
+    const L = this.mpPendKick; this.mpPendKick = null;
+    const back = mine && L && this.mpResumeQ(rk, rk.G, mp, L, { kick: true });
+    if (back) { this.setState({ rk: back }); return this.mpReplayNow(); }
     this.setState({ rk: { ...rk, phase: mine ? 'setup' : 'wait' } });
   }
   // End of your turn: the guest also closes the round (round count and match events), then the board goes over.
@@ -4461,7 +4565,8 @@ class Component extends DCLogic {
   mpFinish(now = false) {
     const side = this.mpSide, ref = this.mpDb && this.mpCodeNow ? this.mpRef('') : null;
     const cref = this.chatRef();
-    const done = () => { this.mpDetach(); if (side === 'a' && ref) setTimeout(() => { try { (cref ? cref.remove() : Promise.resolve()).catch(() => {}).then(() => ref.remove()).catch(() => {}); } catch (e) {} }, 20000); };
+    const mref = this.mpDb && this.mpCodeNow && !this.mpLocalOn ? this.mpDb.ref('missions/' + this.mpCodeNow) : null;
+    const done = () => { this.mpDetach(); if (side === 'a' && ref) setTimeout(() => { try { Promise.all([cref ? cref.remove().catch(() => {}) : 0, mref ? mref.remove().catch(() => {}) : 0]).then(() => ref.remove()).catch(() => {}); } catch (e) {} }, 20000); };
     if (now) done(); else setTimeout(done, 1500);
   }
   // "Pass the phone" (Leonardo, 21 December 2026): two players on one device, no internet, with the rules of the
@@ -4605,7 +4710,8 @@ class Component extends DCLogic {
     v.sub = started ? this.mpT('waitPick', { n }) : this.mpT('waitBase', { n });
     v.note = rk.mpNote || ''; v.hasNote = !!rk.mpNote;
     const q = live ? mpFindQ(live.terr, live.key) : null;
-    if (v.wait && live && q) {
+    // A question frozen by a player who went away is hidden after a few seconds (a short blip on the line keeps it).
+    if (v.wait && live && q && !(this.mpGoneAt && Date.now() - this.mpGoneAt > 3000)) {
       const Q = qLang(q, this.lang()), t = this.mpTerr(live.terr), done = live.p !== -2;
       v.hasQ = true;
       v.sub = live.k === 'kick' ? this.mpT('watchKick', { n, t }) : live.k === 'save' ? this.mpT('watchSave', { n, t }) : this.mpT('watchAtk', { n, t, l: live.lvl });
@@ -4618,6 +4724,7 @@ class Component extends DCLogic {
         return { t: t2, bg: right ? '#2f6b47' : wrong ? '#b5372a' : '#f6eedb', color: right || wrong ? '#f6eedb' : '#2a1d12', op: hid ? 0.25 : 1 };
       });
     }
+    v.blocked = !!this.mpBlocked && !rk.mp.local; v.blockedText = this.mpT('blocked'); v.reloadLabel = this.mpT('reload'); v.reload = () => { try { location.reload(); } catch (e) {} };
     if (this.mpGoneAt && rk.phase !== 'over') { v.gone = true; v.goneText = this.mpT('goneText', { n, s: Math.max(0, MP_GRACE - Math.floor((Date.now() - this.mpGoneAt) / 1000)) }); }
     return v;
   }

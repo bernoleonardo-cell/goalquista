@@ -92,7 +92,8 @@ with sync_playwright() as p:
     sa, sb = st(A), st(B)
     check('the host plays first', sa['phase'] == 'map' and sb['phase'] == 'wait', (sa, sb))
     check('both boards agree', sorted(sa['own'].replace('me', 'X').replace('cpu', 'Y').split()) == sorted(sb['own'].replace('cpu', 'X').replace('me', 'Y').split()), (sa['own'], sb['own']))
-    check('missions are known to both', sa['missions']['cpu'] == sb['missions']['me'] and sb['missions']['cpu'] == sa['missions']['me'], (sa['missions'], sb['missions']))
+    # Since 28/12/2026 each mission is secret until the end (it used to travel with the board).
+    check('each phone knows only its own mission', sa['missions']['me'] and sb['missions']['me'] and not sa['missions']['cpu'] and not sb['missions']['cpu'], (sa['missions'], sb['missions']))
     A.screenshot(path=f'{SHOTS}/07-host-map.png')
 
     # Host attacks a free neighbour, right answer.
@@ -185,7 +186,7 @@ with sync_playwright() as p:
     C.close(run_before_unload=True); A.wait_for_timeout(1200)
     check('host sees the disconnection', ev(A, "!!__C().mpGoneAt"))
     A.screenshot(path=f'{SHOTS}/14-gone.png')
-    ev(A, "__C().mpGoneAt = Date.now() - 59500"); A.wait_for_timeout(1800)
+    ev(A, "__C().mpGoneAt = Date.now() - 119500"); A.wait_for_timeout(1800)   # 120 s since 28/12/2026
     check('host wins by forfeit after the grace time', st(A)['phase'] == 'over' and ev(A, "__C().state.rk.mpWin") == 'me')
     A.screenshot(path=f'{SHOTS}/15-forfeit.png')
     # A code nobody joined within an hour no longer works, neither for a friend nor for the host's waiting room.

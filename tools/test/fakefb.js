@@ -23,23 +23,25 @@
   };
   const fire = () => listeners.forEach(L => { const v = get(load(), L.path), j = JSON.stringify(v ?? null); if (j !== L.last) { L.last = j; L.cb(snap(L.path, v)); } });
   window.__fakefbN = 0; window.__fakefbE = [];
-  bc.onmessage = m => { window.__fakefbN++; if (m.data && m.data.tree) TREE = m.data.tree; try { fire(); } catch (e) { window.__fakefbE.push(String(e.stack)); throw e; } };
-  const changed = () => { bc.postMessage({ tree: TREE }); setTimeout(fire, 0); };
+  // Each write travels as (path, value) and the other pages apply it to their own tree: sending the whole tree made two
+  // writes at the same moment from two pages overwrite each other (28 December 2026).
+  bc.onmessage = m => { window.__fakefbN++; const d = m.data || {}; if (d.w) d.w.forEach(([p, v]) => put(p, v)); else if (d.tree) TREE = d.tree; try { fire(); } catch (e) { window.__fakefbE.push(String(e.stack)); throw e; } };
+  const changed = (...w) => { bc.postMessage({ w }); setTimeout(fire, 0); };
   const snap = (path, v) => ({ val: () => (v === undefined ? null : JSON.parse(JSON.stringify(v))), exists: () => v !== undefined && v !== null,
     forEach: fn => { Object.keys(v || {}).forEach(k => fn({ key: k, val: () => v[k], ref: ref(path + '/' + k) })); }, key: parts(path).pop() });
   const lag = () => new Promise(r => setTimeout(r, 30));
   const disc = [];
-  window.addEventListener('pagehide', () => { disc.forEach(p => put(p, null)); bc.postMessage({ tree: TREE }); });
+  window.addEventListener('pagehide', () => { disc.forEach(p => put(p, null)); bc.postMessage({ w: disc.map(p => [p, null]) }); });
   function ref(path) {
     return {
       path,
       async set(v) {
         await lag();
         if (/^rooms\/[A-Z]{4}$/.test(path) && v && get(load(), path)) throw new Error('PERMISSION_DENIED');
-        put(path, v); changed();
+        put(path, v); changed([path, norm(v)]);
       },
-      async update(o) { await lag(); Object.keys(o).forEach(k => put(path + '/' + k, o[k])); changed(); },
-      async remove() { await lag(); put(path, null); changed(); },
+      async update(o) { await lag(); Object.keys(o).forEach(k => put(path + '/' + k, o[k])); changed(...Object.keys(o).map(k => [path + '/' + k, norm(o[k])])); },
+      async remove() { await lag(); put(path, null); changed([path, null]); },
       async once() { await lag(); return snap(path, get(load(), path)); },
       on(ev, cb) { const L = { path, cb, last: undefined }; listeners.push(L); setTimeout(() => { const v = get(load(), path); L.last = JSON.stringify(v ?? null); cb(snap(path, v)); }, 10); return cb; },
       off(ev, cb) { const i = listeners.findIndex(L => L.path === path && L.cb === cb); if (i >= 0) listeners.splice(i, 1); },
