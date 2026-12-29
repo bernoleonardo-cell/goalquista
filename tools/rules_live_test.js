@@ -53,7 +53,7 @@
   await t('attacker ends the game after the save (its mission done)', true, () => H.db.ref(`rooms/${R1}/state`).set(S(5, 'a', 'over', 'a', { win: 'a' })));
   await t('a move after the end refused', false, () => G.db.ref(`rooms/${R1}/state`).set(S(6, 'b', 'turn', 'a')));
   await t('guest reads the host mission after the end', true, () => G.db.ref(`missions/${R1}/a/pick`).once('value'));
-  await t('outsider reads the host mission refused', false, () => X.db.ref(`missions/${R1}/a/pick`).once('value'));
+  await t('outsider reads the host mission after the end refused', false, () => X.db.ref(`missions/${R1}/a/pick`).once('value'));
   // Forfeit and quit
   await t('guest quits out of turn in a third room', true, async () => { await H.db.ref('rooms/QZRD').set(room(H.uid)); await G.db.ref('rooms/QZRD/guest').set({ uid: G.uid, name: 'Guest' }); await H.db.ref('rooms/QZRD/state').set(S(1, 'a', 'base', 'b')); await G.db.ref('rooms/QZRD/state').set(S(2, 'b', 'base', 'a')); await G.db.ref('rooms/QZRD/state').set(S(3, 'b', 'quit', 'a')); await H.db.ref('rooms/QZRD').remove(); });
   await t('second room', true, () => H.db.ref('rooms/' + R2).set(room(H.uid, 1)));

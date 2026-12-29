@@ -115,7 +115,7 @@
       "$code": {
         ".write": "auth != null && !newData.exists() && (root.child('rooms/' + $code + '/host/uid').val() === auth.uid || !root.child('rooms/' + $code).exists() || root.child('rooms/' + $code + '/created').val() < now - 86400000)",
         "$side": {
-          ".read": "auth != null && ((($side === 'a' && root.child('rooms/' + $code + '/host/uid').val() === auth.uid) || ($side === 'b' && root.child('rooms/' + $code + '/guest/uid').val() === auth.uid)) || (root.child('rooms/' + $code + '/state/kind').val() === 'over' || root.child('rooms/' + $code + '/state/kind').val() === 'quit' || root.child('rooms/' + $code + '/state/kind').val() === 'forfeit'))",
+          ".read": "auth != null && ((($side === 'a' && root.child('rooms/' + $code + '/host/uid').val() === auth.uid) || ($side === 'b' && root.child('rooms/' + $code + '/guest/uid').val() === auth.uid)) || ((root.child('rooms/' + $code + '/host/uid').val() === auth.uid || root.child('rooms/' + $code + '/guest/uid').val() === auth.uid) && (root.child('rooms/' + $code + '/state/kind').val() === 'over' || root.child('rooms/' + $code + '/state/kind').val() === 'quit' || root.child('rooms/' + $code + '/state/kind').val() === 'forfeit')))",
           ".validate": "$side.matches(/^[ab]$/)",
           "offers": {
             ".write": "auth != null && !data.exists() && (($side === 'a' && root.child('rooms/' + $code + '/host/uid').val() === auth.uid) || ($side === 'b' && root.child('rooms/' + $code + '/guest/uid').val() === auth.uid))",
