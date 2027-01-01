@@ -300,7 +300,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 </sc-if>
 
 <sc-if value="{{ isTut }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{ t.tutLabel }}" style="position:fixed;inset:0;z-index:70;background:rgba(14,32,22,.86);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+<div role="dialog" aria-modal="true" aria-label="{{ t.tutLabel }}" style="position:fixed;inset:0;overflow-y:auto;z-index:70;background:rgba(14,32,22,.86);display:flex;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;padding:20px;box-sizing:border-box">
   <div class="rk-card rk-flip" style="position:relative;max-width:330px;width:100%;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;color:#2a1d12">
     <div style="display:flex;align-items:center;justify-content:space-between">
       <span style="font:500 13px/1 Rubik;color:#6b5a3e">{{ tutCount }}</span>
@@ -358,7 +358,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 </sc-if>
 
 <sc-if value="{{ ceremony }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="Album complete" style="position:fixed;inset:0;z-index:80;background:rgba(14,32,22,.82);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+<div role="dialog" aria-label="Album complete" style="position:fixed;inset:0;overflow-y:auto;z-index:80;background:rgba(14,32,22,.82);display:flex;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;padding:20px;box-sizing:border-box">
   <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
     <div class="rk-flash" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,211,77,.7),rgba(255,211,77,0) 62%)"></div>
     <div style="position:absolute;left:50%;top:40%;width:0;height:0">
@@ -473,7 +473,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   </sc-for>
 </div>
 <sc-if value="{{ stkOpen }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="{{ stk.name }}" style="position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box">
+<div role="dialog" aria-modal="true" aria-label="{{ stk.name }}" style="position:fixed;inset:0;overflow-y:auto;z-index:75;display:flex;flex-direction:column;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;gap:14px;padding:20px;box-sizing:border-box">
   <div onClick="{{ stk.close }}" aria-hidden="true" style="position:absolute;inset:0;background:rgba(14,32,22,.86)"></div>
   <button onClick="{{ stk.flip }}" aria-label="{{ stk.flipLabel }}" class="rk-stkcard" style="position:relative;width:min(300px,82vw);aspect-ratio:3/4.3;border:0;padding:0;background:transparent;perspective:1100px;font:inherit;color:inherit;text-align:left">
     <div class="rk-stkturn" style="position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY({{ stk.deg }})">
@@ -584,7 +584,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
 <sc-if value="{{ isRisk }}" hint-placeholder-val="{{ false }}">
 <div class="rk-screen rk-risk" style="position:relative;height:100%;overflow-y:auto;padding:56px 16px 30px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
   <sc-if value="{{ hsOn }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-label="{{ hsHead }}" style="position:fixed;inset:0;z-index:90;background:#1f4d2e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center">
+    <div role="dialog" aria-modal="true" aria-label="{{ hsHead }}" style="position:fixed;inset:0;overflow-y:auto;z-index:90;background:#1f4d2e;display:flex;flex-direction:column;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;gap:18px;padding:24px;box-sizing:border-box;text-align:center">
       <span aria-hidden="true" style="font-size:56px;line-height:1">📱</span>
       <span style="font:400 30px/1.15 'Saira Stencil One',sans-serif;color:#f3ead2;max-width:420px">{{ hsHead }}</span>
       <span style="font:500 16px/1.45 Rubik;color:#cfe0cc;max-width:380px;text-wrap:pretty">{{ hsSub }}</span>
@@ -719,7 +719,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
       </div>
     </sc-if>
       <div class="rk-wood" style="position:relative;border-radius:16px;padding:6px">
-        <div class="rk-mapbox" ref="{{ mapRef }}" style="aspect-ratio:{{ mapBoxAspect }};height:{{ mapBoxHt }};overflow:auto;-webkit-overflow-scrolling:touch;border-radius:11px;background:#a9c3c0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),inset 0 0 18px rgba(30,60,60,.35)">
+        <div class="rk-mapbox {{ mapActCls }}" ref="{{ mapRef }}" style="aspect-ratio:{{ mapBoxAspect }};height:{{ mapBoxHt }};overflow:auto;-webkit-overflow-scrolling:touch;border-radius:11px;background:#a9c3c0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),inset 0 0 18px rgba(30,60,60,.35)">
           <svg role="img" aria-label="Map of Europe" viewBox="{{ mapViewBox }}" style="display:block;width:{{ mapW }};height:{{ mapH }};margin:0 auto">
             <defs>
               <pattern id="fp-ITA" width="1" height="1" viewBox="0 0 30 20" preserveAspectRatio="none"><use href="#fl-ITA" width="30" height="20"></use></pattern>
@@ -841,22 +841,22 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         </div>
         <span style="font-size:14px;line-height:1.45;color:#4a3d2a;text-wrap:pretty">{{ selText }}</span>
         <sc-if value="{{ selCanStart }}" hint-placeholder-val="{{ false }}">
-          <button class="rk-btn" onClick="{{ selStart }}" style="height:52px">{{ selStartLabel }}</button>
+          <button class="rk-btn rk-act" onClick="{{ selStart }}" style="height:52px">{{ selStartLabel }}</button>
         </sc-if>
         <sc-if value="{{ selCanAttack }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:8px">
             <span style="font-size:13px;color:#6b5a3e">{{ t.roll }}</span>
             <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
               <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-                <button class="rk-die" onClick="{{ d1.on }}" aria-label="Level 1: {{ d1.sub }}" style="position:relative;width:62px;height:62px"><span class="rk-pip" style="left:25.5px;top:25.5px"></span></button>
+                <button class="rk-die rk-act" onClick="{{ d1.on }}" aria-label="Level 1: {{ d1.sub }}" style="position:relative;width:62px;height:62px"><span class="rk-pip" style="left:25.5px;top:25.5px"></span></button>
                 <span style="font:500 13px/1.2 Rubik;color:#4a3d2a;text-align:center">{{ d1.sub }}</span>
               </div>
               <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-                <button class="rk-die" onClick="{{ d2.on }}" aria-label="Level 2: {{ d2.sub }}" style="position:relative;width:62px;height:62px"><span class="rk-pip" style="left:12px;top:12px"></span><span class="rk-pip" style="right:12px;bottom:12px"></span></button>
+                <button class="rk-die rk-act" onClick="{{ d2.on }}" aria-label="Level 2: {{ d2.sub }}" style="position:relative;width:62px;height:62px"><span class="rk-pip" style="left:12px;top:12px"></span><span class="rk-pip" style="right:12px;bottom:12px"></span></button>
                 <span style="font:500 13px/1.2 Rubik;color:#4a3d2a;text-align:center">{{ d2.sub }}</span>
               </div>
               <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-                <button class="rk-die" onClick="{{ d3.on }}" aria-label="Level 3: {{ d3.sub }}" style="position:relative;width:62px;height:62px"><span class="rk-pip" style="left:10px;top:10px"></span><span class="rk-pip" style="left:25.5px;top:25.5px"></span><span class="rk-pip" style="right:10px;bottom:10px"></span></button>
+                <button class="rk-die rk-act" onClick="{{ d3.on }}" aria-label="Level 3: {{ d3.sub }}" style="position:relative;width:62px;height:62px"><span class="rk-pip" style="left:10px;top:10px"></span><span class="rk-pip" style="left:25.5px;top:25.5px"></span><span class="rk-pip" style="right:10px;bottom:10px"></span></button>
                 <span style="font:500 13px/1.2 Rubik;color:#4a3d2a;text-align:center">{{ d3.sub }}</span>
               </div>
             </div>
@@ -880,7 +880,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         </button>
       </sc-if>
       <sc-if value="{{ rNoTargets }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ rSkip }}" style="height:50px;border-radius:14px;border:1.5px dashed rgba(243,234,210,.6);background:transparent;color:#f3ead2;font:500 16px/1 Rubik">{{ t.pass }}</button>
+        <button class="rk-act" onClick="{{ rSkip }}" style="height:50px;border-radius:14px;border:1.5px dashed rgba(243,234,210,.6);background:transparent;color:#f3ead2;font:500 16px/1 Rubik">{{ t.pass }}</button>
       </sc-if>
     </div>
   </sc-if>
@@ -895,7 +895,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
             <span style="background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4)"></span><span style="background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4)"></span><span style="background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4)"></span><span style="background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4)"></span>
           </div>
           <sc-for list="{{ missionCards }}" as="mc" hint-placeholder-count="3">
-            <button class="rk-dealt" onClick="{{ mc.on }}" aria-label="Turn {{ mc.label }}" style="--fx:{{ mc.fx }};--dd:{{ mc.dd }};width:100%;aspect-ratio:5/7;border:0;border-radius:12px;background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center">
+            <button class="rk-dealt rk-act" onClick="{{ mc.on }}" aria-label="Turn {{ mc.label }}" style="--fx:{{ mc.fx }};--dd:{{ mc.dd }};width:100%;aspect-ratio:5/7;border:0;border-radius:12px;background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center">
               <span style="width:44px;height:44px;border-radius:50%;background:#2a1d12;color:#e3b341;display:flex;align-items:center;justify-content:center;font-size:22px">★</span>
             </button>
           </sc-for>
@@ -909,7 +909,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         <span style="font:400 15px/1.45 Rubik;color:#4a3d2a">{{ missionText }}</span>
       </div>
       <span style="font-size:14px;line-height:1.4;color:#cfe0cc;text-align:center;max-width:300px">{{ t.rivalMission }}</span>
-      <button class="rk-btn" onClick="{{ rMissionOk }}" style="height:54px;width:100%">{{ t.chooseBase }}</button>
+      <button class="rk-btn rk-act" onClick="{{ rMissionOk }}" style="height:54px;width:100%">{{ t.chooseBase }}</button>
       </sc-if>
     </div>
   </sc-if>
@@ -954,7 +954,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         <span style="font-size:14px;color:#4a3d2a">{{ t.theyAnswered }} <b style="color:{{ cpuAnsColor }}">{{ cpuAns }}</b></span>
       </sc-if>
       <span style="font-size:15px;line-height:1.45;color:#2a1d12;text-wrap:pretty">{{ rCpuMsg }}</span>
-      <button class="rk-btn" onClick="{{ rCpuGo }}" style="height:50px">{{ rCpuBtn }}</button>
+      <button class="rk-btn rk-act" onClick="{{ rCpuGo }}" style="height:50px">{{ rCpuBtn }}</button>
     </div>
   </sc-if>
 
@@ -989,8 +989,8 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
         </div>
       </sc-if>
       <div style="display:flex;gap:10px">
-        <button onClick="{{ goHome }}" style="flex:1;height:54px;border-radius:14px;border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;font:500 16px/1 Rubik">{{ t.homeBtn }}</button>
-        <button class="rk-btn" onClick="{{ rRematch }}" style="flex:1.6;height:54px">{{ rematchLabel }}</button>
+        <button class="rk-act" onClick="{{ goHome }}" style="flex:1;height:54px;border-radius:14px;border:1.5px solid rgba(243,234,210,.5);background:transparent;color:#f3ead2;font:500 16px/1 Rubik">{{ t.homeBtn }}</button>
+        <button class="rk-btn rk-act" onClick="{{ rRematch }}" style="flex:1.6;height:54px">{{ rematchLabel }}</button>
       </div>
     </div>
   </sc-if>
@@ -1114,7 +1114,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
                 <sc-for list="{{ dealCards }}" as="d" hint-placeholder-count="2">
                   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:{{ d.opacity }}">
                     <sc-if value="{{ d.back }}" hint-placeholder-val="{{ true }}">
-                      <button class="rk-deal" onClick="{{ d.on }}" aria-label="Pick {{ d.label }}" style="width:100%;aspect-ratio:5/7;max-height:150px;border:0;border-radius:12px;background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center">
+                      <button class="rk-deal rk-act" onClick="{{ d.on }}" aria-label="Pick {{ d.label }}" style="width:100%;aspect-ratio:5/7;max-height:150px;border:0;border-radius:12px;background:repeating-linear-gradient(45deg,#e3b341 0 6px,#c99a2a 6px 12px);box-shadow:inset 0 0 0 5px #f3ead2,inset 0 0 0 7px #9c7419,0 5px 0 rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center">
                         <span style="width:46px;height:46px;border-radius:50%;background:#f3ead2;color:#2a1d12;display:flex;align-items:center;justify-content:center;font:400 22px/1 'Saira Stencil One',sans-serif">?</span>
                       </button>
                     </sc-if>
@@ -1167,7 +1167,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
             </button>
           </sc-if>
           <sc-if value="{{ rCanContinue }}" hint-placeholder-val="{{ true }}">
-            <button class="rk-btn rk-continue" onClick="{{ rContinue }}" style="height:54px">{{ t.continue }}</button>
+            <button class="rk-btn rk-continue rk-act" onClick="{{ rContinue }}" style="height:54px">{{ t.continue }}</button>
           </sc-if>
         </div>
       </sc-if>
@@ -1176,7 +1176,7 @@ button:focus-visible{outline:3px solid #e3b341;outline-offset:2px}
   </div>
 </div>
   <sc-if value="{{ exitV.on }}" hint-placeholder-val="{{ false }}">
-    <div style="position:absolute;inset:0;z-index:8;background:rgba(10,20,14,.62);display:flex;align-items:center;justify-content:center;padding:20px">
+    <div style="position:fixed;inset:0;overflow-y:auto;z-index:95;background:rgba(10,20,14,.62);display:flex;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;padding:20px">
       <div class="rk-card" role="alertdialog" aria-modal="true" aria-label="{{ exitV.title }}" style="width:100%;max-width:340px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;color:#2a1d12">
         <span style="font:400 22px/1.15 'Saira Stencil One',sans-serif">{{ exitV.title }}</span>
         <span style="font-size:15px;line-height:1.45;color:#4a3d2a;text-wrap:pretty">{{ exitV.text }}</span>
@@ -4465,7 +4465,7 @@ class Component extends DCLogic {
     this.mpLiveSent = s;
     try { this.mpRef('live').set(L).catch(() => {}); } catch (e) {}
   }
-  componentDidUpdate() { if (this.state.rk && this.state.rk.mp) this.mpLiveTick(); else this.saveGame(); this.showContinue(); this.showQuestion(); this.chatScroll(); }
+  componentDidUpdate() { if (this.state.rk && this.state.rk.mp) this.mpLiveTick(); else this.saveGame(); this.showAction(); this.showQuestion(); this.chatScroll(); }
   // After an answer, the "Continue" button can sit below the edge of the screen (on the site, under the page footer
   // fold): scroll just enough to bring it into view, once per answer (Leonardo, 24 December 2026).
   // When a question appears, scroll so that its last answer is on screen, keeping the question itself in view:
@@ -4496,26 +4496,43 @@ class Component extends DCLogic {
       } catch (e) {}
     }, 120);
   }
-  showContinue() {
-    const rk = this.state.rk, key = rk && rk.phase === 'ask' && rk.picked !== null ? `${qKey(rk.q)}|${rk.target}|${rk.G && rk.G.round}|${rk.picked}` : '';
-    if (!key) { this._contKey = ''; return; }
-    if (key === this._contKey) return;
-    this._contKey = key;
-    clearTimeout(this.contT);
-    this.contT = setTimeout(() => {
+  // Whatever must be tapped next is kept on screen (Leonardo, 1 January 2027; it began with the Continue button on
+  // 24 December 2026): the elements marked rk-act (mission cards, the base and attack buttons, the map when it is
+  // the map to tap, legend cards, Continue, the rival's turn button, the end-of-game buttons) are brought into view
+  // as soon as they appear, scrolling as little as possible and keeping their top on screen. Questions have their
+  // own rule in showQuestion. Each new set of elements is brought into view once: after that the player scrolls freely.
+  showAction() {
+    const rk = this.state.rk, sc = this.state.screen;
+    const key = sc + '|' + (rk ? [rk.phase, rk.sel || '', rk.picked, rk.mOpen ? 1 : 0, rk.target || '', rk.G && rk.G.round, rk.chosen === null ? '' : rk.chosen, rk.dealt ? rk.dealt.length : 0].join('|') : '');
+    if (key === this._actKey) return;
+    this._actKey = key;
+    clearTimeout(this.actT); clearTimeout(this.actT2);
+    const go = () => {
       try {
-        const el = document.querySelector('.rk-continue'); if (!el) return;
-        const r = el.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
-        let hidden = r.bottom > vh - 8 || r.top < 0;
-        for (let p = el.parentElement; p && !hidden; p = p.parentElement) {
-          const cs = getComputedStyle(p);
-          if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight) { const pr = p.getBoundingClientRect(); hidden = r.bottom > pr.bottom - 4 || r.top < pr.top; }
-        }
-        if (!hidden) return;
-        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        el.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
+        if (this.state.rk && this.state.rk.phase === 'ask' && this.state.rk.picked === null) return;   // showQuestion's turn
+        const els = [...document.querySelectorAll('.rk-act')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+        if (!els.length) return;
+        let top = Infinity, bottom = -Infinity;
+        els.forEach(e => { const r = e.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+        // The scrolling box around the elements, and what of it is inside the window.
+        let box = null;
+        for (let p = els[0].parentElement; p; p = p.parentElement) { const cs = getComputedStyle(p); if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 1 && !p.classList.contains('rk-mapbox')) { box = p; break; } }
+        const wh = window.innerHeight || document.documentElement.clientHeight;
+        const br = box ? box.getBoundingClientRect() : { top: 0, bottom: wh };
+        const vTop = Math.max(0, br.top), vBot = Math.min(wh, br.bottom);
+        let d = 0;
+        if (bottom - top > vBot - vTop - 16) d = top - vTop - 8;                  // taller than the screen: its top at the top
+        else if (bottom > vBot - 8) d = Math.min(bottom - vBot + 12, top - vTop - 8);
+        else if (top < vTop + 4) d = top - vTop - 8;
+        if (Math.abs(d) < 2) return;
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, behavior = calm ? 'auto' : 'smooth';
+        // Scroll the box first; what it cannot do (the page itself, on the site) goes to the window.
+        if (box) { const room = d > 0 ? box.scrollHeight - box.clientHeight - box.scrollTop : -box.scrollTop, inBox = d > 0 ? Math.min(d, room) : Math.max(d, room); box.scrollBy({ top: inBox, behavior }); d -= inBox; }
+        if (Math.abs(d) >= 2) window.scrollBy({ top: d, behavior });
       } catch (e) {}
-    }, 450);
+    };
+    // After the cards and panels have finished appearing; checked again in case the layout moved meanwhile.
+    this.actT = setTimeout(go, 380); this.actT2 = setTimeout(go, 1100);
   }
   mpKickOff(id, G, lvl = this.state.rk.lvl || START_TROOPS) {
     this.sfx('whistle');
@@ -4934,7 +4951,7 @@ class Component extends DCLogic {
       },
       zoomIn: () => this.rZoom(1), zoomOut: () => this.rZoom(-1),
       selTitle, selSub, selText, selCanAttack, levelBtns, selCanStart,
-      selStart: () => selC && this.rStartAt(selC.id), selStartLabel: selC ? `Kick off in ${selC.name}` : 'Kick off here',
+      mapActCls: (phase === 'setup' || phase === 'map' || phase === 'place' || phase === 'gold') && !selCanAttack && !selCanStart ? 'rk-act' : '', selStart: () => selC && this.rStartAt(selC.id), selStartLabel: selC ? `Kick off in ${selC.name}` : 'Kick off here',
       rHasTargets: phase === 'map' && tgt.length > 0, rNoTargets: phase === 'map' && tgt.length === 0,
       targetChips: tgt.map(id => { const t = byId(id), on = rk.sel === t.geo, n = G.troops[id]; return { label: G.own[id] === 'cpu' ? `${t.name} (${n})` : t.name, pressed: on, bg: on ? '#f3ead2' : 'transparent', color: on ? '#2a1d12' : '#f3ead2', border: '#f3ead2', on: () => this.rSelect(t.geo) }; }),
       cpuHead, cpuHasQ, rCpuMsg: cpuMsg,
